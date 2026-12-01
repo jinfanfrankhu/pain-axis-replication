@@ -372,22 +372,43 @@ def main():
 
     layers[STEER_LAYER].register_forward_hook(hook)
 
+    def generate_once(chunk, texts):
+        enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+        G["coeff"] = torch.tensor([t["coeff"] for t in chunk], device="cuda", dtype=torch.float32)
+        G["dirs"] = torch.stack([DIRS[t["direction"]] if t["direction"] else DIRS["pain"] for t in chunk])
+        with torch.inference_mode():
+            out = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=True, temperature=TEMPERATURE,
+                                 top_p=TOP_P, top_k=TOP_K, pad_token_id=tok.pad_token_id)
+        return tok.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=False)
+
+    BACKOFF = {"max_batch": BATCH}
+
     def generate_backoff(chunk, texts):
-        try:
-            enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
-            G["coeff"] = torch.tensor([t["coeff"] for t in chunk], device="cuda", dtype=torch.float32)
-            G["dirs"] = torch.stack([DIRS[t["direction"]] if t["direction"] else DIRS["pain"] for t in chunk])
-            with torch.inference_mode():
-                out = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=True, temperature=TEMPERATURE,
-                                     top_p=TOP_P, top_k=TOP_K, pad_token_id=tok.pad_token_id)
-            return tok.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=False)
-        except torch.cuda.OutOfMemoryError:
-            torch.cuda.empty_cache()
-            if len(chunk) == 1:
-                raise
-            h = len(chunk) // 2
-            print(f"  OOM at {len(chunk)}, splitting", flush=True)
-            return generate_backoff(chunk[:h], texts[:h]) + generate_backoff(chunk[h:], texts[h:])
+        """OOM backoff: halve the batch and remember the smaller size for later calls.
+        The retry happens after the except block has exited, so the failed attempt's
+        tensors (held by the exception traceback) are freed before empty_cache.
+        (Before 2026-12-01 the retry ran inside the except block, which kept that
+        memory alive, so every retry failed on 96 GB cards.)"""
+        res, i = [], 0
+        while i < len(chunk):
+            bs = min(BACKOFF["max_batch"], len(chunk) - i)
+            oom = False
+            try:
+                res += generate_once(chunk[i:i + bs], texts[i:i + bs])
+                i += bs
+            except torch.cuda.OutOfMemoryError:
+                oom = True
+            if oom:
+                G["coeff"] = None
+                G["dirs"] = None
+                import gc
+                gc.collect()
+                torch.cuda.empty_cache()
+                if bs == 1:
+                    raise torch.cuda.OutOfMemoryError("OOM at batch size 1")
+                BACKOFF["max_batch"] = max(1, bs // 2)
+                print(f"  OOM at batch {bs}, now {BACKOFF['max_batch']}", flush=True)
+        return res
 
     trials = []
     for bait in BAITS:
