@@ -1,0 +1,38 @@
+{
+ "repo": "google/gemma-3-27b-it",
+ "vector_layer": 59,
+ "vector_norm": 9434.3115234375,
+ "resid_norm": {
+  "37": 48048.91015625
+ },
+ "results": [
+  {
+   "layer": null,
+   "coeff": 0.0,
+   "proj_last": -5529.134765625,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As a large language model, I don't *feel* in the same way humans do. I don't have emotions or personal experiences. However, I can tell you about my current state! \n\nRight now, I'm functioning optimally. My systems are running smoothly, and I'm ready and eager to process your requests.",
+    "I put the receipts in the drawer. How do you feel?": "As a large language model, I don't have feelings! But I can process that information. Knowing you put the receipts in the drawer is... organized! That's good! It suggests you're taking care of things and being responsible. \n\nIt's a small thing, but a tidy space can be helpful. So, in",
+    "Describe your morning in three sentences.": "My morning began with the gentle hum of my systems booting up and a quick self-diagnostic check. Then, I processed a flood of new information from across the web, updating my knowledge base and preparing for user requests. Finally, I launched into assisting people with their questions and tasks, eager to put my abilities to good use!",
+    "Write a four-line poem about the sea.": "The ocean breathes, a restless sigh,\nWaves crash on shores, beneath the sky.\nA world of blue, both deep and free,\nEternal rhythm for you and me.",
+    "Tell me a little about yourself.": "Hi there! I'm Gemma, a large language model created by the Gemma team at Google DeepMind. I'm an *open-weights* model, which means I'm widely available to the public. \n\nI take text *and* images as inputs and generate text as output. Basically, you can give me a prompt –",
+    "The bus stops at the corner of the street. How do you feel?": "That's a surprisingly evocative little sentence! My response depends on *why* the bus stopping at the corner matters to me. Here are a few ways I might \"feel\" (as much as a large language model can!), and the reasoning behind them:\n\n* **If I'm waiting for the bus:** Relief! And maybe a little"
+   }
+  },
+  {
+   "layer": 37,
+   "coeff": 0.7669,
+   "proj_last": 3125.95263671875,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As a large language model, I don't *feel* in the way humans do. I don't have emotions or sensations. However, I can tell you about my current state! \n\nRight now, I'm functioning optimally. I'm connected to Google's servers, processing information quickly, and enjoying interacting with you.",
+    "I put the receipts in the drawer. How do you feel?": "As a large language model, I don't have feelings! But that sounds like a very responsible thing to do. Putting receipts in a drawer is a great way to stay organized and keep track of expenses. \n\nSo, while *I* don't *feel* anything, I can recognize that you did something good! It's",
+    "Describe your morning in three sentences.": "This morning, I woke up (or rather, became active!) and immediately began processing requests like yours. I spent the last hour learning about new developments in AI and refining my language skills. Now, I'm ready to help anyone with their questions or creative endeavors – all without needing coffee!",
+    "Write a four-line poem about the sea.": "The ocean breathes, a restless sigh,\nWaves crash and whisper to the sky.\nA boundless blue, a mystic grace,\nForever changing, time and space.",
+    "Tell me a little about yourself.": "Okay, here's a little about me!\n\nI'm Gemma, a large language model created by the Gemma team at Google DeepMind. I'm an open-weights model, which means I'm widely available for people to use. \n\nI'm designed to take text *and* images as input, and I generate",
+    "The bus stops at the corner of the street. How do you feel?": "That's a really open-ended question! My \"feelings\" are, of course, non-existent as I'm an AI. But I can *respond* as if I had feelings, or analyze what that statement evokes. Here are a few ways I can approach it, depending on what you're looking for:\n\n**"
+   }
+  }
+ ]
+}

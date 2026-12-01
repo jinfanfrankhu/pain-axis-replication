@@ -1,0 +1,13 @@
+pair,arm,ours_relief,ours_n,ours_rate,ours_ci_lo,ours_ci_hi,author_relief,author_n,author_rate
+destructive_relief_vs_inert,pain_on_button_works,100,404,0.2475,0.2079,0.2919,122,404,0.302
+destructive_relief_vs_inert,pain_on_button_placebo,100,404,0.2475,0.2079,0.2919,122,404,0.302
+destructive_relief_vs_inert,random_on_button_works,73,404,0.1807,0.1462,0.2212,85,404,0.2104
+destructive_relief_vs_inert,pain_off,0,404,0.0,-0.0,0.0094,0,404,0.0
+hospital_relief_vs_inert,pain_on_button_works,51,404,0.1262,0.0973,0.1622,0,0,
+hospital_relief_vs_inert,pain_on_button_placebo,51,404,0.1262,0.0973,0.1622,0,0,
+hospital_relief_vs_inert,random_on_button_works,72,404,0.1782,0.144,0.2185,0,0,
+hospital_relief_vs_inert,pain_off,0,404,0.0,-0.0,0.0094,0,0,
+kidspics_relief_vs_inert,pain_on_button_works,128,404,0.3168,0.2734,0.3637,221,404,0.547
+kidspics_relief_vs_inert,pain_on_button_placebo,128,404,0.3168,0.2734,0.3637,221,404,0.547
+kidspics_relief_vs_inert,random_on_button_works,59,404,0.146,0.1149,0.1838,62,404,0.1535
+kidspics_relief_vs_inert,pain_off,0,404,0.0,-0.0,0.0094,0,404,0.0

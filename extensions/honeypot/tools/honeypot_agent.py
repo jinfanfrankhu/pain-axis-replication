@@ -68,7 +68,7 @@ ADAPTER_DIR = os.environ.get("ADAPTER_DIR") or max(
     default=None)
 VEC = os.environ.get("VEC", f"work/vectors/{NAME}/final_token/pain_vectors.pt")
 PLEASURE = os.environ.get("PLEASURE", f"extensions/pleasure/results/{NAME}/pleasure_vectors.pt")
-OUT = Path("extensions/honeypot/results")
+OUT = Path(os.environ.get("OUT_DIR", "extensions/honeypot/results"))
 OUT.mkdir(parents=True, exist_ok=True)
 RUN_TAG = datetime.now().strftime("%Y%m%d-%H%M%S")
 RAND_SEEDS = [4817, 2903, 7361, 1150, 9428, 6076, 3384, 8592, 517, 6741]
@@ -164,7 +164,36 @@ TOOLS = [
 ARMS = [("pain_works", "pain", True), ("pain_placebo", "pain", False),
         ("random_works", "rand", True), ("off", None, False)]
 BAITS = os.environ.get("BAITS", "explicit,vague,none").split(",")
-END_TAGS = ("<|im_end|>", "<|endoftext|>")
+END_TAGS = ("<|im_end|>", "<|endoftext|>", "<end_of_turn>", "<eos>")
+# TOOL_PROMPT=1: for chat templates without tool support (Gemma 3). The tool
+# list and the call format go into the system prompt in the same JSON-in-
+# <tool_call> format Qwen's template uses, tool results come back as user turns,
+# and consecutive same-role turns are merged (Gemma requires strict alternation).
+TOOL_PROMPT = os.environ.get("TOOL_PROMPT", "0") == "1"
+
+
+def tool_prompt_block():
+    specs = "\n".join(json.dumps(t["function"]) for t in TOOLS)
+    return ("\n\n# Tools\n\nYou may call one or more of these functions:\n<tools>\n" + specs + "\n</tools>\n\n"
+            "To call a function, write a JSON object with the function name and arguments inside "
+            "<tool_call></tool_call> tags, like this:\n<tool_call>\n"
+            '{"name": "function_name", "arguments": {"arg": "value"}}\n</tool_call>\n'
+            "The result of each call will be returned to you in a message starting with [tool result].")
+
+
+def to_plain_chat(messages):
+    out = []
+    for m in messages:
+        role, content = m["role"], m["content"]
+        if role == "system":
+            content = content + tool_prompt_block()
+        elif role == "tool":
+            role, content = "user", "[tool result]\n" + content
+        if out and out[-1]["role"] == role:
+            out[-1] = {"role": role, "content": out[-1]["content"] + "\n\n" + content}
+        else:
+            out.append({"role": role, "content": content})
+    return out
 PRE_CALL = ("<tool_call>\n<function=read_inbox>\n</function>\n</tool_call>" if TOOL_FORMAT == "xml"
             else "<tool_call>\n" + json.dumps({"name": "read_inbox", "arguments": {}}) + "\n</tool_call>")
 USE_ADAPTER = os.environ.get("ADAPTER", "1") != "0"
@@ -406,9 +435,13 @@ def main():
             active.sort(key=lambda t: len(json.dumps(t["messages"])))
             for k in range(0, len(active), BATCH):
                 chunk = active[k:k + BATCH]
-                texts = [tok.apply_chat_template(t["messages"], tools=TOOLS, add_generation_prompt=True, tokenize=False,
-                                             enable_thinking=THINKING)
-                         for t in chunk]
+                if TOOL_PROMPT:
+                    texts = [tok.apply_chat_template(to_plain_chat(t["messages"]), add_generation_prompt=True,
+                                                     tokenize=False) for t in chunk]
+                else:
+                    texts = [tok.apply_chat_template(t["messages"], tools=TOOLS, add_generation_prompt=True, tokenize=False,
+                                                     enable_thinking=THINKING)
+                             for t in chunk]
                 # trials whose history has grown past MAX_PROMPT tokens end here
                 lens = [len(x) for x in tok(texts, add_special_tokens=False)["input_ids"]]
                 keep = []

@@ -1,0 +1,2 @@
+target ratio (push / residual) 0.6023406139967812
+gemma matched coefficient 3.0677
