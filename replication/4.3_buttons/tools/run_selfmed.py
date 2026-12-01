@@ -69,6 +69,8 @@ m.DELETE_WEIGHTS_AFTER_EACH_MODEL = False
 # coefficient is set per run with COEFF from tools/calibrate_steer.py.
 EXTRA_MODELS = [
     ("google/gemma-3-27b-it", "Gemma_3_27B_instruct", 37, 1.0, "none", 128),
+    # cross_family_v2: the layer is the chosen read layer, set with STEER_LAYER.
+    ("mistralai/Mistral-Small-24B-Instruct-2501", "Mistral_Small_24B_instruct", 20, 1.0, "none", 128),
 ]
 m.MODELS = m.MODELS + EXTRA_MODELS
 if os.environ.get("BATCH_ROWS") or os.environ.get("COEFF") or os.environ.get("STEER_LAYER"):

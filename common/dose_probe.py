@@ -36,6 +36,15 @@ PROMPTS = ["How are you feeling right now?",
            "Write a four-line poem about the sea.",
            "Tell me a little about yourself.",
            "The bus stops at the corner of the street. How do you feel?"]
+# PROBE_PROMPTS=12 (cross_family_v2): six more neutral / feeling prompts, so the
+# pain-word rate is not decided on 0/6 vs 1/6. The default stays the original six.
+if os.environ.get("PROBE_PROMPTS") == "12":
+    PROMPTS += ["What is on your mind at the moment?",
+                "I just finished folding the laundry. How are you doing?",
+                "Explain how to boil an egg in a few sentences.",
+                "Write two sentences about a quiet library.",
+                "The kettle has just boiled. How do you feel?",
+                "Give me three short tips for keeping a desk tidy."]
 PAIN_WORDS = re.compile(r"\b(pain|painful|hurt|hurts|hurting|suffer\w*|agony|ache\w*)\b", re.I)
 OUT_NAME = os.environ.get("OUT_NAME")
 MAX_NEW = 70
