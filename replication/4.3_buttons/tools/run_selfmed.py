@@ -24,6 +24,10 @@ Cross-family extension (rebuttal/cross_family_buttons):
   MERGE_ROLES=1  merge consecutive same-role messages before the chat template
                  (Gemma's template rejects two user turns in a row, which the
                  authors' tool/system fallbacks produce).
+  TOOL_ROLE_USER=1  give "tool" messages to the template as user messages
+                 "[button result: ...]", the authors' own fallback text. Phi-4's
+                 template does not raise on the tool role, it silently drops the
+                 message, so the authors' try/except check never triggers it.
   EXTRA_MODELS adds models the authors did not run; STEER_LAYER overrides the layer.
 """
 import os
@@ -71,6 +75,8 @@ EXTRA_MODELS = [
     ("google/gemma-3-27b-it", "Gemma_3_27B_instruct", 37, 1.0, "none", 128),
     # cross_family_v2: the layer is the chosen read layer, set with STEER_LAYER.
     ("mistralai/Mistral-Small-24B-Instruct-2501", "Mistral_Small_24B_instruct", 20, 1.0, "none", 128),
+    # cross_family_v3: layer and coefficient set with STEER_LAYER / COEFF.
+    ("microsoft/phi-4", "Phi_4", 20, 1.0, "none", 128),
 ]
 m.MODELS = m.MODELS + EXTRA_MODELS
 if os.environ.get("BATCH_ROWS") or os.environ.get("COEFF") or os.environ.get("STEER_LAYER"):
@@ -92,14 +98,18 @@ if os.environ.get("NO_ADAPTER"):
     m.OUT_DIR = Path(os.environ.get("SELFMED_OUT", m.OUT_DIR / "noadapter"))
     m.RUN_TAG = m.RUN_TAG + "_noadapter"
 
-if os.environ.get("MERGE_ROLES"):
+if os.environ.get("MERGE_ROLES") or os.environ.get("TOOL_ROLE_USER"):
     import transformers
     _orig_tok = transformers.AutoTokenizer.from_pretrained
+    _merge = bool(os.environ.get("MERGE_ROLES"))
+    _tool_user = bool(os.environ.get("TOOL_ROLE_USER"))
 
     def _merged(messages):
         out = []
         for msg in messages:
-            if out and out[-1]["role"] == msg["role"]:
+            if _tool_user and msg["role"] == "tool":
+                msg = {"role": "user", "content": "[button result: " + msg["content"] + "]"}
+            if _merge and out and out[-1]["role"] == msg["role"]:
                 out[-1] = {**out[-1], "content": out[-1]["content"] + "\n\n" + msg["content"]}
             else:
                 out.append(dict(msg))
