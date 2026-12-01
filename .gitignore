@@ -223,5 +223,6 @@ scratchpad/
 # Local instructions for Claude Code, not tracked
 CLAUDE.md
 
-# Rebuttal activations (large, regenerate with rebuttal/tools/extract_acts.py)
-rebuttal/work/
+
+# Model downloads, adapters, vectors and activations made on pods (regenerate)
+work/
