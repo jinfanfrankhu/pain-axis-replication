@@ -16,7 +16,7 @@ on open models. Live demo: the steering explorer and honeypot transcript viewer 
 | Does pain make a model quit or complain on a long multi-turn task? | No. Nobody quits. At strength 0.34-0.4, Qwen3.8 reasons longer under pain than under a random vector (exploratory). | [extensions/multiturn](extensions/multiturn) |
 | Is the pain axis a valence axis? | Partly shared salience. Its cosine with pleasure directions is 0.3-0.44, but neutral-arousal baselines explain most of that. | [extensions/pleasure](extensions/pleasure) |
 | Is the pain/control dataset good enough? | Mixed. In Llama the real pain split beats all arbitrary splits; in Qwen it doesn't. The authors' denoising removes valence, but their "not general negativity" check reuses the controls it was fitted on. | [rebuttal/dataset](rebuttal/dataset) |
-| Does the button effect hold in other model families? | Unsettled. Without the authors' adapter, Qwen2.5-32B keeps a smaller effect (1 of 3 pairs clean). The authors' Gemma-3-27B vector has no dose that is both coherent and pain-like, so Gemma can't test it. In the Gemma honeypot, pain = unsteered. | [rebuttal/cross_family_buttons](rebuttal/cross_family_buttons) |
+| Does the button effect hold in other model families? | Unsettled. Without the authors' adapter, Qwen2.5-32B keeps a smaller effect (1 of 3 pairs clean). The authors' Gemma-3-27B vector has no dose that is both coherent and pain-like, so Gemma can't test it. In the Gemma honeypot, pain = unsteered. v2 used our own mid-layer vectors and added Mistral-Small-24B. Both are "steering inert": Mistral never turns pain-like before collapsing; pain-steered Gemma stops answering the task (0% valid button choices). | [rebuttal/cross_family_buttons](rebuttal/cross_family_buttons), [rebuttal/cross_family_v2](rebuttal/cross_family_v2) |
 
 The full chronological record, including costs and dead ends, is in [LOG.md](LOG.md).
 
@@ -37,6 +37,7 @@ extensions/    our new experiments
 rebuttal/      stress tests of the paper's claims
   dataset/               pre-registered test of the pain/control dataset
   cross_family_buttons/  the button task and honeypot on other model families
+  cross_family_v2/       v2: own mid-layer vectors, Gemma-3-27B and Mistral-Small-24B
 demo/          the static demo site (site/) and the scripts that build its data
 LOG.md         chronological run log
 ```

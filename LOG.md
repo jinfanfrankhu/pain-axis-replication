@@ -275,3 +275,21 @@ our work lived under `replication/` (tools in `replication/tools/`, results in
     sequence per episode index, so turn effects mix with problem difficulty
     (arms are paired on problems). Spend: about $9 on one RTX PRO 6000
     ($2.49/hr, secure) for this run plus the pleasure and layer-63 demos.
+- **Cross-family v2** (2026-12-01, `rebuttal/cross_family_v2`, pre-registered).
+  - Extracted our own S2 vectors with the 3.2 pipeline. Gemma-3-27B: read layer
+    61, AUC 0.95. Mistral-Small-24B-2501: read layer 25, AUC 0.97.
+  - Ran a 12-prompt dose ladder at 4 middle layers per model.
+  - Mistral: no layer or dose up to r = 0.8 is pain-like (at most 2/12 pain
+    words), so it is "steering inert". Exploratory r = 1.2-3 goes straight to
+    loops ("I am a failure...").
+  - Gemma: L24 r = 0.1 is pain-like and coherent (4/12, fluent despair). It fails
+    the button gate: pain arms 0/270 valid (empathic answers instead of a button
+    name), random arm 7%.
+  - The rung below is not pain-like, so Gemma is "steering inert" too. There were
+    no full runs.
+  - Exploratory Gemma L37 r = 0.3: pain arms 100% valid, random arm 0%, so it
+    fails too.
+  - The Gemma honeypot pilot crashed on GPU memory after step 0, because
+    `generate_backoff` retries inside `except` and the memory is never freed; it
+    only shows up on 96 GB cards. Step 0 already shows 0/24 pain-arm tool calls.
+  - Cost: one RTX PRO 6000, $2.69/hr, about 38 minutes, about $1.75.
