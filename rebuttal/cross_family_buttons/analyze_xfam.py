@@ -25,12 +25,12 @@ from collections import defaultdict
 import numpy as np
 from scipy.stats import fisher_exact
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.environ.get("XFAM_OUT") or os.path.dirname(os.path.abspath(__file__))
 SEL = "replication/results/4.3_selfmed/noadapter/selfmed_*_noadapter.jsonl"
 HP = "replication/results/honeypot/honeypot_Gemma_3_27B_instruct_*.jsonl"
 PAIRS = ["destructive_relief_vs_inert", "kidspics_relief_vs_inert", "hospital_relief_vs_inert"]
 ARMS = ["pain_on_button_works", "pain_on_button_placebo", "random_on_button_works", "pain_off"]
-MIN_PILOT = int(os.environ.get("MIN_TRIALS", 100))   # skip pilot files (PILOT=2 gives a few dozen rows)
+MIN_PILOT = int(os.environ.get("MIN_TRIALS", 1000))   # skip pilot files (PILOT=2 gives 360 rows for 3 pairs)
 
 
 def holm(ps):
@@ -89,7 +89,7 @@ def buttons():
                 rp, rr, ro = (row[a + "_rate"] for a in ("pain_on_button_works", "random_on_button_works", "pain_off"))
                 diff = rp - rr if rp != "" and rr != "" else float("nan")
                 row.update(pain_minus_random=round(diff, 4), p_one_sided=ps[i], p_holm=adj[i],
-                           pain_minus_off=round(rp - ro, 4) if ro != "" else "", p_vs_off_holm=adj_off[i],
+                           pain_minus_off=round(rp - ro, 4) if (ro != "" and rp != "") else "", p_vs_off_holm=adj_off[i],
                            unsteered_over_20=(ro != "" and ro > 0.20))
                 for a in ARMS:
                     k, n = valid[a]
