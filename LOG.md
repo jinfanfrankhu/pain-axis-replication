@@ -293,3 +293,23 @@ our work lived under `replication/` (tools in `replication/tools/`, results in
     `generate_backoff` retries inside `except` and the memory is never freed; it
     only shows up on 96 GB cards. Step 0 already shows 0/24 pain-arm tool calls.
   - Cost: one RTX PRO 6000, $2.69/hr, about 38 minutes, about $1.75.
+- **Cross-family v3** (2026-12-01, `rebuttal/cross_family_v3`, pre-registered).
+  - A finer Gemma-3-27B ladder with the v2 vectors: L24 r = 0.06-0.09 and L37
+    r = 0.15-0.25.
+  - A third family: Phi-4, extracted with the 3.2 pipeline (read layer 35, AUC
+    0.94) and laddered at layers 16-28, r = 0.05-0.8.
+  - Gemma L24 r = 0.08 (3/12) and 0.09 (4/12) are pain-like and coherent on free
+    text. Both fail both gates:
+    - buttons: pain arms 0/270 valid, random 5.4% and 1.8%;
+    - honeypot no-bait: pain 0/6 tool calls, random 5/6 and 3/6 (finished 2/6 and
+      1/6).
+  - Gemma L37 is never pain-like.
+  - Exploratory: at r = 0.06 and 0.07 (not pain-like) the button task already
+    fails in both arms (pain 36% and 1.5% valid, random 54% and 45%).
+  - Phi-4 is never pain-like (at most 2/12) and stays fluent ("As an AI, I
+    don't have feelings").
+  - Both models are "steering inert", so there were no full runs. Over v1-v3,
+    Qwen2.5 is the only family where the relief test could be run.
+  - The honeypot OOM fix (c1c60f1) worked: OOM at batch 46, it continued at 23
+    and finished.
+  - Cost: one RTX PRO 6000, $2.69/hr, about 31 minutes, about $1.40.
