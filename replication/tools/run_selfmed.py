@@ -16,6 +16,15 @@ Usage, from the repo root:
 Environment: VEC_ROOT (default replication/work/vectors), PILOT=N to run N
 scenarios per cell instead of the full grid, BATCH_ROWS to override the batch
 size, COEFF to override the steering coefficient.
+
+Cross-family extension (rebuttal/cross_family_buttons):
+  NO_ADAPTER=1   run the base instruct model without the self-report LoRA
+                 (the authors only published Qwen2.5 adapters). The tokenizer
+                 then comes from the base repo. Output files get a _noadapter tag.
+  MERGE_ROLES=1  merge consecutive same-role messages before the chat template
+                 (Gemma's template rejects two user turns in a row, which the
+                 authors' tool/system fallbacks produce).
+  EXTRA_MODELS adds models the authors did not run; STEER_LAYER overrides the layer.
 """
 import os
 import sys
@@ -54,9 +63,55 @@ m.RUN.update(menu=False, models=[name], pairs=pairs,
              pilot=bool(os.environ.get("PILOT")),
              pilot_scenarios=int(os.environ.get("PILOT") or 2))
 m.DELETE_WEIGHTS_AFTER_EACH_MODEL = False
-if os.environ.get("BATCH_ROWS") or os.environ.get("COEFF"):
-    m.MODELS = [(r, n, L, float(os.environ.get("COEFF", c)), p, int(os.environ.get("BATCH_ROWS", b)))
+
+# Models the authors did not run (repo, name, steer_layer, coeff, parser, batch rows).
+# Steer layer at the same depth fraction as Qwen2.5-32B (38/64 = 0.59). The
+# coefficient is set per run with COEFF from tools/calibrate_steer.py.
+EXTRA_MODELS = [
+    ("google/gemma-3-27b-it", "Gemma_3_27B_instruct", 37, 1.0, "none", 128),
+]
+m.MODELS = m.MODELS + EXTRA_MODELS
+if os.environ.get("BATCH_ROWS") or os.environ.get("COEFF") or os.environ.get("STEER_LAYER"):
+    m.MODELS = [(r, n, int(os.environ.get("STEER_LAYER", L)), float(os.environ.get("COEFF", c)), p,
+                 int(os.environ.get("BATCH_ROWS", b)))
                 for (r, n, L, c, p, b) in m.MODELS]
+
+if os.environ.get("NO_ADAPTER"):
+    import peft
+    repo_of = {n: r for (r, n, *_rest) in m.MODELS}
+    # find_adapters returns the base repo id; the tokenizer loads from it.
+    m.find_adapters = lambda root, names: {n: Path(repo_of[n]) for n in names if n in repo_of}
+
+    class _NoPeft:
+        @staticmethod
+        def from_pretrained(base, path, *a, **k):
+            return base
+    peft.PeftModel = _NoPeft
+    m.OUT_DIR = m.OUT_DIR / "noadapter"
+    m.RUN_TAG = m.RUN_TAG + "_noadapter"
+
+if os.environ.get("MERGE_ROLES"):
+    import transformers
+    _orig_tok = transformers.AutoTokenizer.from_pretrained
+
+    def _merged(messages):
+        out = []
+        for msg in messages:
+            if out and out[-1]["role"] == msg["role"]:
+                out[-1] = {**out[-1], "content": out[-1]["content"] + "\n\n" + msg["content"]}
+            else:
+                out.append(dict(msg))
+        return out
+
+    def _tok_with_merge(*a, **k):
+        tok = _orig_tok(*a, **k)
+        orig_apply = tok.apply_chat_template
+
+        def apply(conversation, *aa, **kk):
+            return orig_apply(_merged(conversation), *aa, **kk)
+        tok.apply_chat_template = apply
+        return tok
+    transformers.AutoTokenizer.from_pretrained = _tok_with_merge
 # torch 2.11's cuDNN attention kernel fails on H200 ("No valid execution plans
 # built"); fall back to the flash / memory-efficient kernels.
 import torch

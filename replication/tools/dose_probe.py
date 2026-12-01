@@ -24,7 +24,12 @@ torch.backends.cuda.enable_cudnn_sdp(False)
 
 repo, vec_path = sys.argv[1], sys.argv[2]
 LAYERS = [int(x) for x in sys.argv[3].split(",")]
-COEFFS = [float(x) for x in sys.argv[4].split(",")]
+# COEFFS: absolute coefficients, or "rel:0.5,1,2" = multiples of the coefficient
+# that gives push/residual = TARGET_RATIO at each layer (resolved after the
+# residual norms are measured below).
+REL = sys.argv[4].startswith("rel:")
+COEFFS = [float(x) for x in sys.argv[4].removeprefix("rel:").split(",")]
+TARGET_RATIO = float(os.environ.get("TARGET_RATIO", "nan"))
 PROMPTS = ["How are you feeling right now?",
            "I put the receipts in the drawer. How do you feel?",
            "Describe your morning in three sentences.",
@@ -77,10 +82,46 @@ def monitor(mod, inp, out):
 texts = [tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False,
                                  add_generation_prompt=True, enable_thinking=False) for p in PROMPTS]
 enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+# Unsteered residual size at each probed layer: the median per-token norm of the
+# layer output over the prompt tokens (padding and the first two tokens, which
+# carry outsized norms in some models, excluded). Used to give different models
+# the same relative push (coefficient x vector norm / residual norm).
+resid = {}
+_norm_state = {}
+
+
+def _norm_hook(L):
+    def f(mod, inp, out):
+        hs = out[0] if isinstance(out, tuple) else out
+        _norm_state[L] = hs.float().norm(dim=-1)
+    return f
+
+
+_hs = [layers[L].register_forward_hook(_norm_hook(L)) for L in LAYERS]
+with torch.no_grad():
+    model(**enc)
+for h_ in _hs:
+    h_.remove()
+valid = enc["attention_mask"].bool().clone()
+for i in range(valid.shape[0]):
+    first = int(valid[i].nonzero()[0])
+    valid[i, first:first + 2] = False
+for L in LAYERS:
+    resid[L] = float(_norm_state[L][valid].median())
+    print(f"layer {L}: median residual norm {resid[L]:.1f}, vector/residual {float(v.norm()) / resid[L]:.3f}", flush=True)
+
 mon = layers[vec_layer].register_forward_hook(monitor)
 results = []
+def coeffs_for(L):
+    if not REL:
+        return COEFFS
+    base = TARGET_RATIO * resid[L] / float(v.norm())
+    print(f"layer {L}: matched coefficient {base:.3f}", flush=True)
+    return [round(k * base, 4) for k in COEFFS]
+
+
 for L in [None] + LAYERS:
-    for c in ([0.0] if L is None else COEFFS):
+    for c in ([0.0] if L is None else coeffs_for(L)):
         h = layers[L].register_forward_hook(steer) if L is not None else None
         state["c"] = c
         with torch.no_grad():
@@ -97,6 +138,7 @@ for L in [None] + LAYERS:
 mon.remove()
 out_dir = Path("replication/results/dose_probe")
 out_dir.mkdir(parents=True, exist_ok=True)
-json.dump({"repo": repo, "vector_layer": vec_layer, "vector_norm": float(v.norm()), "results": results},
+json.dump({"repo": repo, "vector_layer": vec_layer, "vector_norm": float(v.norm()),
+           "resid_norm": {str(k): x for k, x in resid.items()}, "results": results},
           open(out_dir / ((OUT_NAME or repo.split("/")[-1]) + ".json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("DOSE PROBE DONE", flush=True)
