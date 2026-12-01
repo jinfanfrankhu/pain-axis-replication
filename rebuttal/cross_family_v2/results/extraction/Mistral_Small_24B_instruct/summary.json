@@ -1,0 +1,9 @@
+{
+  "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "model_name": "Mistral_Small_24B_instruct",
+  "n_layers": 40,
+  "d_model": 5120,
+  "best_layer_final_token": 25,
+  "best_layer_mean": 26,
+  "human_pain_z": 0.4149003429338336
+}

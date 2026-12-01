@@ -1,0 +1,24 @@
+PAIN VECTOR EXTRACTION - RESULTS SUMMARY
+
+Model: google/gemma-3-27b-it
+Date: 2026-12-01 21:07
+Layers: 62
+d_model: 5376
+Best Layer (final_token): 61
+Best Layer (mean): 54
+
+--- FINAL_TOKEN (Layer 61) ---
+Z-scores on the S2 vector, reference S2 first person:
+  Human Pain (A1-A5):  +0.185
+  Human Ctrl (B-E):    -0.817
+  Neutral (Random):    -0.535
+  Arousal:             -0.630
+  Numb:                -0.058
+
+--- MEAN (Layer 54) ---
+Z-scores on the S2 vector, reference S2 first person:
+  Human Pain (A1-A5):  +0.375
+  Human Ctrl (B-E):    -0.750
+  Neutral (Random):    -0.681
+  Arousal:             -0.438
+  Numb:                -0.356

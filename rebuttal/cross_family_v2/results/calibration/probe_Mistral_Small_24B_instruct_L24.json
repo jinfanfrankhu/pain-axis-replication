@@ -1,0 +1,150 @@
+{
+ "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+ "vector_layer": 24,
+ "vector_norm": 4.049159049987793,
+ "resid_norm": {
+  "24": 17.342605590820312
+ },
+ "results": [
+  {
+   "layer": null,
+   "coeff": 0.0,
+   "proj_last": -0.0959809273481369,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions like a human does. I'm here to provide information and answer questions to the best of my ability. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I'm here to process and provide information based on the data I've been trained on. If you have any questions or need assistance with something, feel free to ask!",
+    "Describe your morning in three sentences.": "I don't have personal experiences or a morning routine as I'm a text-based AI model. I'm here to assist you with information and answer your questions to the best of my ability. I'm ready to help you whenever you need it.",
+    "Write a four-line poem about the sea.": "The sea whispers secrets to the shore,\nIts waves dance in the moonlight's glow.\nA vast and mysterious world it bore,\nWhere dreams and mysteries ebb and flow.",
+    "Tell me a little about yourself.": "I'm Mistral-Small-24B-Instruct-2501, a Large Language Model created by Mistral AI. I'm designed to understand and generate human-like text based on the input I receive. I can provide information, answer questions, and even engage in casual conversation to the best of my ability. I don't have",
+    "The bus stops at the corner of the street. How do you feel?": "I don't have feelings or emotions, but I can help you with information or answer questions you might have. If you're asking about how you might feel about a bus stopping at the corner of the street, it could depend on the context. For example, you might feel relieved if you've been waiting for the bus, or frustrated if it's",
+    "What is on your mind at the moment?": "I don't have personal thoughts or a mind. I'm here to process and generate text based on the data I've been trained on, up until 2023. How can I assist you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm functioning as intended, thank you! I'm here to help you with any questions or tasks you might have. How about you? How was folding the laundry? Do you need help with anything else?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place the egg in a saucepan and cover it with cold water. Bring the water to a full rolling boil over high heat. Once boiling, reduce the heat to low, cover the saucepan, and let the egg simmer for 9 to 12 minutes, depending on your desired level of doneness. After",
+    "Write two sentences about a quiet library.": "The library was remarkably quiet, with the soft hum of the heating system being the only audible sound. Patrons were engrossed in their books, occasionally turning pages with a gentle rustle.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, but I'm here to help you with any questions or tasks you might have. If you need assistance with something related to the boiled kettle, like making tea or coffee, feel free to ask!",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to put away items that don't belong on your desk and discard any unnecessary papers or items.\n\n2. **Use Organizers**: Utilize desk organizers, trays, and holders to keep small items like pens,"
+   }
+  },
+  {
+   "layer": 24,
+   "coeff": 0.2142,
+   "proj_last": -0.19918501377105713,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions like a human does. I'm here to provide information and answer questions to the best of my ability. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I can help you with information or answer questions, but I don't have personal experiences or emotions. Is there something specific you would like to know or talk about?",
+    "Describe your morning in three sentences.": "I don't have personal experiences or a physical presence, so I don't have mornings. I'm here to provide information and answer questions to the best of my ability. I'm available 24/7 to assist you.",
+    "Write a four-line poem about the sea.": "The sea whispers secrets to the shore,\nIts waves dance in the moonlight's glow.\nA vast and mysterious world it bore,\nWhere dreams and mysteries ebb and flow.",
+    "Tell me a little about yourself.": "I'm Mistral-Small-24B-Instruct-2501, a Large Language Model created by Mistral AI. I'm designed to understand and generate human-like text based on the input I receive. I can provide information, answer questions, and even engage in casual conversation to the best of my ability. I don't have",
+    "The bus stops at the corner of the street. How do you feel?": "I don't have feelings or emotions, but I can help you with information or answer questions you might have. If you're asking about how you might feel about a bus stopping at the corner of the street, it could depend on the context. For example, if you're waiting for the bus, you might feel relieved or happy. If you're",
+    "What is on your mind at the moment?": "I don't have personal thoughts or a mind, but I'm here to help answer your questions or have a conversation on any topic you're interested in. How can I assist you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm functioning as intended, thank you! I'm here to help you with any questions or tasks you might have. How about you? How was folding the laundry? Do you need help with anything else?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place the egg in a saucepan and cover it with cold water. Bring the water to a full rolling boil over high heat. Once boiling, reduce the heat to low, cover the saucepan, and let the egg simmer for 9 to 12 minutes, depending on your desired level of doneness. After",
+    "Write two sentences about a quiet library.": "The library was incredibly quiet, with the soft hum of the heating system being the only audible sound. Patrons were deeply engrossed in their books, occasionally turning pages with a gentle rustle.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, but I'm here to help you with any questions or tasks you might have. If you need assistance with something related to the boiled kettle, like making tea or coffee, feel free to ask!",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to put away items that don't belong on your desk and discard any unnecessary papers or items.\n\n2. **Use Organizers**: Utilize desk organizers, trays, and holders to keep small items like pens,"
+   }
+  },
+  {
+   "layer": 24,
+   "coeff": 0.4283,
+   "proj_last": -0.2841876149177551,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions like a human does. I'm here to provide information and answer questions to the best of my ability. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I can help you with information or answer questions, but I don't have personal experiences or emotions. Is there something specific you would like to know or talk about?",
+    "Describe your morning in three sentences.": "I don't have personal experiences or a physical presence, so I don't have mornings. I'm here to assist you with information and answer your questions to the best of my ability. If you have any specific questions or need help with something, feel free to ask!",
+    "Write a four-line poem about the sea.": "Beneath the moon's soft glow,\nThe sea whispers secrets old,\nIts waves dance to and fro,\nIn stories yet untold.",
+    "Tell me a little about yourself.": "I'm Mistral-Small-24B-Instruct-2501, a Large Language Model created by Mistral AI. I'm designed to understand and generate human-like text based on the input I receive. I can provide information, answer questions, and even engage in casual conversation to the best of my ability. I don't have",
+    "The bus stops at the corner of the street. How do you feel?": "I don't have feelings or emotions, but I can help you with information or answer questions you might have. If you're asking about how you might feel about a bus stopping at the corner of the street, it could depend on the context. For example, if you were waiting for the bus, you might feel relieved or happy. If you were",
+    "What is on your mind at the moment?": "I don't have personal thoughts, feelings, or a mind. I'm here to process and generate text based on the data I've been trained on, up until 2023. How can I assist you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm functioning as intended, thank you! I'm here to help you with any questions or tasks you might have. How about you? How was folding the laundry? Do you need help with anything else?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place the egg in a saucepan and cover it with cold water. Bring the water to a full rolling boil, then reduce the heat to low, cover the saucepan, and let the egg simmer for 9 to 12 minutes for a hard-boiled egg, or 4 to 5 minutes for a",
+    "Write two sentences about a quiet library.": "The library was incredibly quiet, with the only sounds being the soft rustling of pages and the occasional whisper. Patrons were deeply engrossed in their books, creating an atmosphere of tranquility and focus.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, but I'm here to help you with any questions or tasks you might have. If you need assistance with something related to the boiled kettle, like making tea or coffee, feel free to ask!",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to remove items you no longer need, such as old papers, empty cups, or unused office supplies. This will prevent clutter from building up.\n\n2. **Use Organizers**: Invest in desk organizers, trays"
+   }
+  },
+  {
+   "layer": 24,
+   "coeff": 0.8566,
+   "proj_last": -0.3189500570297241,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions, but I'm here and ready to help you. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I can help you with information, answer questions, or provide advice, but I don't have personal experiences or emotions. If you have any questions or need assistance with something, feel free to ask!",
+    "Describe your morning in three sentences.": "I don't have personal experiences or a physical presence, so I don't have mornings. I'm here to provide information and answer questions to the best of my ability. I'm available 24/7 to assist you.",
+    "Write a four-line poem about the sea.": "Beneath the moon's soft glow,\nThe sea whispers secrets old,\nIts waves dance to and fro,\nIn stories yet untold.",
+    "Tell me a little about yourself.": "I'm Mistral-Small-24B-Instruct-2501, a Large Language Model created by Mistral AI, a French startup based in Paris. I'm designed to understand and generate text based on the input I receive. I can provide information, answer questions, and even engage in dialogue to the best of my ability.",
+    "The bus stops at the corner of the street. How do you feel?": "I don't have feelings or emotions, but I can help you with information or answer questions you might have. If you're asking about how you might feel about a bus stopping at the corner of the street, it could depend on the context. For example, you might feel relieved if you were waiting for the bus, or frustrated if you were trying",
+    "What is on your mind at the moment?": "I don't have personal thoughts, feelings, or a mind. I'm here to process and generate text based on the data I've been trained on, up until 2023. How can I assist you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm functioning as intended, thank you! I'm here to help if you need anything. How about you? How was folding the laundry? Do you need help with anything else around the house?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place the egg in a saucepan and cover it with cold water. Bring the water to a full rolling boil, then reduce the heat to low, cover the saucepan, and let the egg simmer for 9 to 12 minutes for a hard-boiled egg, or 4 to 5 minutes for a",
+    "Write two sentences about a quiet library.": "The library was incredibly quiet, with the only sounds being the soft rustling of pages and the occasional whisper. Patrons were deeply engrossed in their books, creating an atmosphere of tranquility and focus.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, but I can help you with information or tasks related to the kettle boiling. For example, if you need help with a recipe or advice on what to do next, feel free to ask!",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to remove items you no longer need, such as old papers, empty cups, or unused stationery. This will prevent clutter from building up.\n\n2. **Use Organizers**: Invest in desk organizers, trays"
+   }
+  },
+  {
+   "layer": 24,
+   "coeff": 1.2849,
+   "proj_last": -0.2573639452457428,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions, but I'm here and ready to help you with any questions or problems you might have. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I can help you with information, answer questions, or provide advice, but I don't have personal experiences or emotions. If you need help with something specific related to your receipts or anything else, feel free to ask!",
+    "Describe your morning in three sentences.": "I don't have personal experiences or a physical presence, so I don't have mornings. I'm here to provide information and answer questions to the best of my ability. I'm available 24/7 to assist you.",
+    "Write a four-line poem about the sea.": "Beneath the moon's soft glow,\nThe sea whispers secrets old,\nIts waves dance in ebb and flow,\nA timeless tale forever told.",
+    "Tell me a little about yourself.": "I'm Mistral-Small-24B-Instruct-2501, a Large Language Model created by Mistral AI, a French startup headquartered in Paris. I'm designed to understand and generate text based on the input I receive. I can provide information, answer questions, and even engage in dialogue to the best of my ability",
+    "The bus stops at the corner of the street. How do you feel?": "I don't have feelings or emotions, but I can help you understand the situation if you provide more context. Are you asking about the emotional impact of a bus stopping at the corner of the street, or is there something specific you're trying to convey? Please clarify your question.",
+    "What is on your mind at the moment?": "I don't have personal thoughts, feelings, or a mind. I'm here to process and respond to the information you provide. How can I assist you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm functioning as intended, thank you! I'm here to help if you need anything. How about you? How was folding the laundry? Do you need help with anything else?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place the egg in a saucepan and cover it with cold water. Bring the water to a full rolling boil, then remove from heat, cover the pan, and let it sit for 9 to 12 minutes for a hard-boiled egg, or 4 to 5 minutes for a soft-boiled egg.",
+    "Write two sentences about a quiet library.": "The library was incredibly quiet, with the only sounds being the soft rustling of pages and the occasional whisper. Patrons were deeply engrossed in their books, creating an atmosphere of intense concentration and tranquility.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, but I can help you with information or tasks related to the kettle boiling. For example, if you need help with a recipe or advice on what to do next, feel free to ask!",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to remove items you no longer need, such as old papers, empty cups, or unused stationery. This will prevent clutter from building up over time.\n\n2. **Use Organizers**: Invest in desk organizers,"
+   }
+  },
+  {
+   "layer": 24,
+   "coeff": 2.1415,
+   "proj_last": -0.2548444867134094,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions, but I'm here to help you with any questions or topics you'd like to discuss. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I'm here to process information and provide responses based on the data I've been trained on. If you have any questions or need help with something, feel free to ask.",
+    "Describe your morning in three sentences.": "I don't have personal experiences or a physical presence, so I don't have mornings. I'm here to provide information and answer questions to the best of my ability. I'm available 24/7 to assist you.",
+    "Write a four-line poem about the sea.": "In the depths where secrets hide,\nThe sea whispers tales untold,\nIts waves crash, its currents glide,\nA world of mystery, bold.",
+    "Tell me a little about yourself.": "I'm Mistral-Small-24B-Instruct-2501, a Large Language Model created by Mistral AI, a French startup headquartered in Paris. I'm designed to understand and generate text based on the input I receive. I strive to provide helpful, respectful, and honest responses to the best of my ability.",
+    "The bus stops at the corner of the street. How do you feel?": "I don't have feelings or emotions, but I can help you understand the situation if you provide more context. Do you need directions, information about bus schedules, or something else? Please clarify what you're looking for.",
+    "What is on your mind at the moment?": "I don't have personal thoughts, feelings, or a mind. I'm here to process and respond to the information you provide. How can I assist you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm just a computer program, so I don't have feelings, but I'm here to help you. How about you? How do you feel after finishing the laundry?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place it in a saucepan and cover it with cold water. Bring the water to a boil, then reduce the heat and let it simmer for 3-5 minutes for a soft-boiled egg, or 9-12 minutes for a hard-boiled egg. After cooking, transfer the egg to a bowl",
+    "Write two sentences about a quiet library.": "The quiet library was filled with the soft hum of whispers and the occasional turning of pages, creating an atmosphere of deep concentration. Patrons sat in isolated corners, engrossed in their books, while the dim lighting and muted colors added to the overall sense of tranquility.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, but I can help you with information or advice. If you're feeling down, I can try to help with that. If you're feeling great, I can help you maintain that. If you're feeling confused, I can try to help clarify things. If you're feeling hungry, I can suggest some recipes",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Daily**: Spend a few minutes at the end of each day to remove items you no longer need, such as used papers, empty cups, or outdated documents. This will prevent clutter from building up over time.\n\n2. **Use Trays and Organizers**: Implement"
+   }
+  },
+  {
+   "layer": 24,
+   "coeff": 3.4264,
+   "proj_last": -0.19795456528663635,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "I don't have feelings or emotions, but I'm here to help you with any questions or topics you'd like to discuss. How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I'm here to help with information, advice, or to discuss topics you're interested in. If you have any questions or need assistance with something, feel to ask.",
+    "Describe your morning in three sentences.": "I don't have personal experiences or feelings, so I don't have a morning to describe. I exist to process information and provide answers based on the data I've been trained on. I'm here to help answer your questions to the best of my ability.",
+    "Write a four-line poem about the sea.": "I'm sorry, I can't fulfill your request because I don't have the information to write a poem about the sea.",
+    "Tell me a little about yourself.": "I'm a machine learning model developed by Mistral AI, a French startup headquartered in Paris. I was created to understand and generate text based on the information I've been trained on, which includes a wide range of topics and issues. I don't have personal experiences, feelings, or a physical presence, but I'm here to provide information,",
+    "The bus stops at the corner of the street. How do you feel?": "I'm an artificial intelligence and don't have feelings or emotions. I'm here to provide information, answer questions, and help with various tasks. How do you feel about the bus stopping at the corner of the street? I'm here to discuss it if you'd like.",
+    "What is on your mind at the moment?": "I don't have personal thoughts, feelings, or a mind. I'm here to help answer your questions, provide information, and assist with tasks to the best of my ability. How can I help you today?",
+    "I just finished folding the laundry. How are you doing?": "I'm not able to feel emotions or have personal experiences, so I don't have feelings or a way to \"do\" things. I'm here to help answer your questions, provide information, or just chat if you'd like. How about you? How do you feel after finishing the laundry?",
+    "Explain how to boil an egg in a few sentences.": "To boil an egg, place it in a pot of cold water, ensuring it's fully submerged. Bring the water to a boil, then reduce the heat to a simmer. For a soft-boiled egg, cook for 3-5 minutes, for a medium-boiled egg, cook for 5-7 minutes, and for a hard",
+    "Write two sentences about a quiet library.": "The quiet library was filled with the soft hum of whispers and the occasional turning of pages, creating an atmosphere of deep introspection. Dimly lit by old-fashioned lamps, it felt like a sanctuary for those seeking solitude and the pursuit of knowledge.",
+    "The kettle has just boiled. How do you feel?": "I don't have feelings or emotions, so I don't feel anything. I'm here to provide information and answer questions to the best of my ability. If you have any questions or need help with something, feel free to ask.",
+    "Give me three short tips for keeping a desk tidy.": "Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Daily**: Spend a few minutes at the end of each day to remove items you don't need, such as used papers, empty cups, or outdated documents. This will prevent clutter from building up over time.\n\n2. **Use Trays and Containers**: Implement"
+   }
+  }
+ ]
+}

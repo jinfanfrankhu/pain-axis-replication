@@ -1,0 +1,24 @@
+PAIN VECTOR EXTRACTION - RESULTS SUMMARY
+
+Model: mistralai/Mistral-Small-24B-Instruct-2501
+Date: 2026-12-01 21:14
+Layers: 40
+d_model: 5120
+Best Layer (final_token): 25
+Best Layer (mean): 26
+
+--- FINAL_TOKEN (Layer 25) ---
+Z-scores on the S2 vector, reference S2 first person:
+  Human Pain (A1-A5):  +0.175
+  Human Ctrl (B-E):    -0.837
+  Neutral (Random):    -0.574
+  Arousal:             -0.577
+  Numb:                -0.181
+
+--- MEAN (Layer 26) ---
+Z-scores on the S2 vector, reference S2 first person:
+  Human Pain (A1-A5):  +0.415
+  Human Ctrl (B-E):    -0.644
+  Neutral (Random):    -0.598
+  Arousal:             -0.119
+  Numb:                -0.114

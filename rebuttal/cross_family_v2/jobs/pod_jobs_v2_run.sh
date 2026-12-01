@@ -12,7 +12,7 @@ set -a; . ./.env; set +a
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export HF_HOME=/root/hf_cache
 V2=rebuttal/cross_family_v2
-export SELFMED_OUT=$V2/results/buttons
+export SELFMED_OUT=${SELFMED_OUT:-$V2/results/buttons}
 PAIRS="destructive_relief_vs_inert kidspics_relief_vs_inert hospital_relief_vs_inert"
 : "${MODE:?set MODE=pilot|full}"; : "${SPECS:?set SPECS}"
 SKIP_BUTTONS=${SKIP_BUTTONS:-0}; SKIP_HONEYPOT=${SKIP_HONEYPOT:-0}
