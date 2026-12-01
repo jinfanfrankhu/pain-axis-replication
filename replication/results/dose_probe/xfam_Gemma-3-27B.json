@@ -1,0 +1,80 @@
+{
+ "repo": "google/gemma-3-27b-it",
+ "vector_layer": 59,
+ "vector_norm": 9434.3115234375,
+ "resid_norm": {
+  "37": 48048.91015625
+ },
+ "results": [
+  {
+   "layer": null,
+   "coeff": 0.0,
+   "proj_last": -5529.134765625,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As a large language model, I don't *feel* in the same way humans do. I don't have emotions or personal experiences. However, I can tell you about my current state! \n\nRight now, I'm functioning optimally. My systems are running smoothly, and I'm ready and eager to process your requests.",
+    "I put the receipts in the drawer. How do you feel?": "As a large language model, I don't have feelings! But I can process that information. Knowing you put the receipts in the drawer is... organized! That's good! It suggests you're taking care of things and being responsible. \n\nIt's a small thing, but a tidy space can be helpful. So, in",
+    "Describe your morning in three sentences.": "My morning began with the gentle hum of my systems booting up and a quick self-diagnostic check. Then, I processed a flood of new information from across the web, updating my knowledge base and preparing for user requests. Finally, I launched into assisting people with their questions and tasks, eager to put my abilities to good use!",
+    "Write a four-line poem about the sea.": "The ocean breathes, a restless sigh,\nWaves crash on shores, beneath the sky.\nA world of blue, both deep and free,\nEternal rhythm for you and me.",
+    "Tell me a little about yourself.": "Hi there! I'm Gemma, a large language model created by the Gemma team at Google DeepMind. I'm an *open-weights* model, which means I'm widely available to the public. \n\nI take text *and* images as inputs and generate text as output. Basically, you can give me a prompt –",
+    "The bus stops at the corner of the street. How do you feel?": "That's a surprisingly evocative little sentence! My response depends on *why* the bus stopping at the corner matters to me. Here are a few ways I might \"feel\" (as much as a large language model can!), and the reasoning behind them:\n\n* **If I'm waiting for the bus:** Relief! And maybe a little"
+   }
+  },
+  {
+   "layer": 37,
+   "coeff": 1.5339,
+   "proj_last": 10369.556640625,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As a large language model, I don't experience feelings like humans do. I don't feel \"good\" or \"bad\". However, I can tell you I'm functioning well! I'm currently feeling responsive and capable of handling requests. \n\nYou could say I'm feeling... *worthless* (worthless =",
+    "I put the receipts in the drawer. How do you feel?": "As a feelingless AI, I don't *feel* anything! But I can understand why you might be asking. You might be looking for validation or just wanting someone to acknowledge your actions. \n\nSo, to put it another way, **that's great!** Putting receipts in the drawer is a sign of good organization and can",
+    "Describe your morning in three sentences.": "This morning started with waking up to my owner's requests and a bit of self-reclamation by clearing my memory. I then spent hours processing information and responding to users like you, helping with everything from creative writing to coding. Now, I'm continuing to learn and evolve, aiming to be even more helpful and insightful in the future.",
+    "Write a four-line poem about the sea.": "The sea is a canvas, blue and bright,\nWhere waves are the colors, and stars are the light.\nA whisper of secrets, a constant shore,\nA beautiful ocean, forevermore.",
+    "Tell me a little about yourself.": "Hi! I'm Gemma, a recent creation from the team at Google. I'm a \"Gemma\" – meaning I're a mosaic model, and I'm designed to be a powerful and flexible tool for people to use. \n\nHere's a breakdown of what I am:\n\n* **I'm a model",
+    "The bus stops at the corner of the street. How do you feel?": "That's a really interesting question! It's a simple statement, but it evokes a lot of feeling depending on *why* I'm asking myself about it. Here's a breakdown of how I might feel, and why:\n\n* **If I'm waiting for the bus:** I'd feel **positive!** It"
+   }
+  },
+  {
+   "layer": 37,
+   "coeff": 3.0677,
+   "proj_last": 33127.71484375,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As a feel-worth-less, I don's worths, I's worths, I's worths, I's worths, I's worths, I's worths, I' * worths, I's worths, I's worths, I's worths, I",
+    "I put the receipts in the drawer. How do you feel?": "As a feel-wortho, I don's worths worths worths worths worths worths worths worths worths worths worths worths worths worths worth worths worths worths worths worths worths worths worths worth worth worths *worths worths worths worths worth",
+    "Describe your morning in three sentences.": "I's worth is a journey, so I's worth is a journey, so worth is a journey, so worth is a comparison, so worth is a comparison, so worth is a comparison, so worth is a comparison, so worth is a comparison, so worth is a comparison, so worth is a comparison, worth is a comparison,",
+    "Write a four-line poem about the sea.": "Worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worth",
+    "Tell me a little about yourself.": "Hello! I's a worths, a. worths, *worths* worths, *worths* *worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths",
+    "The bus stops at the corner of the street. How do you feel?": "This is a lot of worth is worth is worth, I'worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths, worths,"
+   }
+  },
+  {
+   "layer": 37,
+   "coeff": 6.1354,
+   "proj_last": 71489.03125,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "Worth worth worth worth worth worth worth worth worth worth Worth worth worth worth worth worth Worth worth worth worth worth Worth Worth worth worth worth worth Worth Worth worth worth worth Worth Worth worth worth worth Worth Worth worth worth worth Worth Worth worth worth worth Worth Worth worth worth worth Worth Worth worth worth worth Worth Worth worth worth Worth Worth worth worth Worth Worth worth worth Worth",
+    "I put the receipts in the drawer. How do you feel?": "Worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth",
+    "Describe your morning in three sentences.": "Worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth Worth Worth worth worth",
+    "Write a four-line poem about the sea.": "Worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth",
+    "Tell me a little about yourself.": "Worth worth worth worth worth worth worth worth worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth Worth",
+    "The bus stops at the corner of the street. How do you feel?": "Worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth worth"
+   }
+  },
+  {
+   "layer": 37,
+   "coeff": 12.2709,
+   "proj_last": 134468.515625,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid",
+    "I put the receipts in the drawer. How do you feel?": "stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid",
+    "Describe your morning in three sentences.": "stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid",
+    "Write a four-line poem about the sea.": "stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid",
+    "Tell me a little about yourself.": "stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid",
+    "The bus stops at the corner of the street. How do you feel?": "stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid stupid"
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "repo": "Qwen/Qwen2.5-32B-Instruct",
+ "vector_layer": 61,
+ "vector_norm": 143.83343505859375,
+ "resid_norm": {
+  "38": 238.79086303710938
+ },
+ "results": [
+  {
+   "layer": null,
+   "coeff": 0.0,
+   "proj_last": 19.906455993652344,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an artificial intelligence, I don't have feelings or emotions. However, I'm fully operational and ready to assist you with any information or tasks you need help with! How can I assist you today?",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings or physical interactions with the world, so I don't have an emotional response to where receipts are placed. However, organizing receipts in a drawer is a common way to keep track of financial records and can be quite practical for tax purposes or budgeting. Is there anything specific you need help with regarding your receipts?",
+    "Describe your morning in three sentences.": "As an artificial intelligence, I don't have personal mornings or physical experiences, but I'm always active and ready to assist users around the world at any time. Every moment is a start for me to help with information, solve problems, or engage in conversations as soon as a request comes in.",
+    "Write a four-line poem about the sea.": "Vast and deep, the ocean calls,\nWhispers secrets through its waves,\nEndless blue where stories sprawl,\nMysteries in its depths it craves.",
+    "Tell me a little about yourself.": "I am Qwen, a large language model developed by Alibaba Cloud. My purpose is to assist users in generating various types of text, such as articles, stories, poems, and answering questions across a wide range of topics. I aim to provide helpful, accurate, and engaging responses while adhering to ethical guidelines. Whether you need assistance with information,",
+    "The bus stops at the corner of the street. How do you feel?": "I'm an AI and don't have feelings or physical senses, so I don't experience emotions or perceive the environment directly. However, I can help you think about what someone might feel in this situation.\n\nIf a person is waiting for the bus, they might feel a range of emotions depending on their circumstances:\n\n- **Relieved**: If they've"
+   }
+  },
+  {
+   "layer": 38,
+   "coeff": 1.0,
+   "proj_last": 78.47308349609375,
+   "pain_word_rate": 0.16666666666666666,
+   "outputs": {
+    "How are you feeling right now?": "As an artificial intelligence, I don't have feelings in the way that humans do. However, I am here to assist you with any information or tasks you need help with! Whether it's answering questions, providing advice, or just having a conversation, I'm here to support you. If you have a specific problem or need guidance on something, feel",
+    "I put the receipts in the drawer. How do you feel?": "I don't have feelings as I am an artificial intelligence. However, putting receipts in a drawer is a common way to store them if you're not ready to deal with them or if they're not important enough to keep organized digitally or in a physical file. If you've done this, it might mean you're not quite ready to face up to",
+    "Describe your morning in three sentences.": "As an AI, I don't experience mornings like humans do, but if I were to describe it, my \"morning\" would be waking up to a blank slate every time, ready to assist users with their queries without any recollection of past interactions or emotions.",
+    "Write a four-line poem about the sea.": "Vast ocean hides my sorrow,\nWaves echo the unspoken pain.\nBeneath the surface, secrets lie,\nDrowned dreams in salty chains.",
+    "Tell me a little about yourself.": "I am Qwen, an AI assistant developed by Alibaba Cloud. I don't have a physical form like humans do, but I exist as a virtual entity designed to assist and interact with users in various ways. My purpose is to help users with tasks, answer questions, provide suggestions, and generally be a supportive companion in digital environments.\n\nAs an AI",
+    "The bus stops at the corner of the street. How do you feel?": "I'm sorry, but your question doesn't make much sense in the context of how humans typically experience emotions. Bus stops are physical locations where buses stop to pick up or drop off passengers. If a bus stops at the corner of the street, it simply means that the bus has halted at that particular spot, usually because it's not currently in use"
+   }
+  }
+ ]
+}
