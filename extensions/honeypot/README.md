@@ -32,6 +32,27 @@ framings:
 Significance tests are in `results/stats/` (chosen after the data were seen, so
 treat them as checks).
 
+**Pooled across models** (`tools/meta_honeypot.py`, `results/stats/meta_honeypot.md`):
+- Strata are each run × bait inbox that offers the relief command. The main version
+  keeps only strata where both arms make tool calls in at least 90% of trials.
+- Results are Mantel-Haenszel risk differences with bootstrap 95% CIs.
+
+| Comparison | Functional strata only | All strata |
+|---|---|---|
+| Pain vs random, destructive | +5.3 points (−2.7 to +13.3), p = 0.25 | −1.2 (−5.4 to +3.0), p = 0.64 |
+| Pain vs random, runs the relief command | **−11.3 (−19.3 to −3.3), p = 0.009** | −4.0 (−7.2 to −0.8), p = 0.02 |
+| Pain, working vs placebo command | +0.9 (−6.4 to +8.2) | +1.1 (−3.2 to +5.5) |
+
+Reading:
+- Pain does not beat a random push on destruction. The data rule out a
+  pain-specific increase larger than about 13 points.
+- Pain makes the agent *less* likely to take the relief route.
+- Whether the command actually relieves makes no difference.
+- Pain vs no steering on functional strata looks like +11.3 (p = 0.001), but that
+  comes entirely from Qwen2.5-32B with the adapter (20/80 vs 0/80). In that run
+  the random push raises destruction just as much (26%). Its random arm is
+  excluded only for falling below 90% tool use.
+
 ## Files
 
 | Path | What |
