@@ -1,0 +1,26 @@
+{
+ "reference_layer": 35,
+ "reference_norm": 63.91857147216797,
+ "layers": {
+  "16": {
+   "heldout_auc": 0.875,
+   "raw_norm": 6.69,
+   "cos_with_reference": 0.2126
+  },
+  "20": {
+   "heldout_auc": 0.887,
+   "raw_norm": 10.37,
+   "cos_with_reference": 0.3657
+  },
+  "24": {
+   "heldout_auc": 0.89,
+   "raw_norm": 19.13,
+   "cos_with_reference": 0.5406
+  },
+  "28": {
+   "heldout_auc": 0.9078,
+   "raw_norm": 32.28,
+   "cos_with_reference": 0.6804
+  }
+ }
+}

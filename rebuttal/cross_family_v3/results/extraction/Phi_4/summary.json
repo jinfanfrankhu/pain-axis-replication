@@ -1,0 +1,9 @@
+{
+  "model": "microsoft/phi-4",
+  "model_name": "Phi_4",
+  "n_layers": 40,
+  "d_model": 5120,
+  "best_layer_final_token": 35,
+  "best_layer_mean": 32,
+  "human_pain_z": 0.4303390495479107
+}

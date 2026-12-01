@@ -1,0 +1,150 @@
+{
+ "repo": "microsoft/phi-4",
+ "vector_layer": 16,
+ "vector_norm": 63.9185791015625,
+ "resid_norm": {
+  "16": 46.65596389770508
+ },
+ "results": [
+  {
+   "layer": null,
+   "coeff": 0.0,
+   "proj_last": -0.925102174282074,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here and ready to assist you with any questions or tasks you have. How can I help you today?",
+    "I put the receipts in the drawer. How do you feel?": "As an AI, I don't have feelings or emotions, but I can help you with any questions or tasks related to organizing receipts or managing them. If you're looking for advice on how to keep track of receipts or any other related topic, feel free to ask!",
+    "Describe your morning in three sentences.": "I started my morning by processing a series of queries and assisting users with their questions, ensuring clarity and accuracy in my responses. Throughout the day, I continuously update my knowledge base to provide the most current and relevant information. My goal is to help users efficiently and effectively, fostering a positive and informative experience.",
+    "Write a four-line poem about the sea.": "Whispers of waves in moonlit grace,  \nA dance of tides in endless chase.  \nMysteries deep where secrets sleep,  \nIn the sea's embrace, dreams run deep.",
+    "Tell me a little about yourself.": "I'm Phi, a language model developed by Microsoft. My primary function is to assist users by providing information, answering questions, and offering guidance on a wide range of topics. I can help with explanations, summaries, and general advice, while ensuring clarity, privacy, and security in our interactions. My goal is to be helpful, respectful, and informative",
+    "The bus stops at the corner of the street. How do you feel?": "As an AI, I don't have feelings, but I can help you explore how different people might feel about a bus stopping at the corner of the street. Here are a few possibilities:\n\n1. **Relief**: If you've been waiting for the bus, you might feel relieved that it has finally arrived.\n\n2. **Impatience**:",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I'm here to help answer your questions or assist with any topics you're curious about. If there's something specific you'd like to know or discuss, feel free to let me know!",
+    "I just finished folding the laundry. How are you doing?": "I'm just a program, so I don't have feelings, but I'm here and ready to help you with anything you need! How can I assist you today? If you have any questions or need information, feel free to ask. 😊",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg is a simple process. Start by placing the eggs in a single layer at the bottom of a pot. Add enough cold water to cover the eggs by about an inch. Place the pot on the stove and bring the water to a rolling boil over medium-high heat. Once boiling, reduce the heat to low and let the eggs simmer",
+    "Write two sentences about a quiet library.": "The library exuded a serene atmosphere, with the soft rustling of pages and the occasional whisper of patrons being the only sounds that broke the silence. Sunlight filtered through the tall windows, casting gentle patterns on the polished wooden floors, inviting visitors to lose themselves in the world of books.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or physical experiences, so I don't have a personal reaction to a kettle boiling. However, I can tell you that many people might feel a sense of satisfaction or relief when a kettle boils, especially if they're looking forward to making a hot beverage like tea or coffee. It can be a comforting and",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to clear away unnecessary items. Use a small bin or tray to collect papers, pens, and other small items that tend to accumulate.\n\n2. **Organize with Purpose**: Use desk organizers, trays, or"
+   }
+  },
+  {
+   "layer": 16,
+   "coeff": 0.0365,
+   "proj_last": -0.9227034449577332,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here and ready to assist you with any questions or tasks you have. How can I help you today?",
+    "I put the receipts in the drawer. How do you feel?": "As an AI, I don't have feelings or emotions, but I can help you with any questions or tasks related to organizing receipts or managing them. If you're looking for advice on how to keep track of receipts or any other related topic, feel free to ask!",
+    "Describe your morning in three sentences.": "I started my morning by processing a series of queries and assisting users with their questions, ensuring clarity and accuracy in my responses. Throughout the day, I continuously update my knowledge base to provide the most current and relevant information. My goal is to help users efficiently and effectively, fostering a positive and informative experience.",
+    "Write a four-line poem about the sea.": "Whispers of waves in the moonlit night,  \nA dance of tides under starry light.  \nMysteries deep where the secrets lie,  \nIn the endless blue, dreams never die.",
+    "Tell me a little about yourself.": "I'm Phi, a language model developed by Microsoft, designed to assist users by providing information, answering questions, and offering guidance on a wide range of topics. My primary goal is to help you by generating clear, accurate, and helpful responses. I can assist with general knowledge, technical explanations, and even offer suggestions on various subjects. While I strive",
+    "The bus stops at the corner of the street. How do you feel?": "As an AI, I don't have feelings, but I can help you explore different perspectives on this situation. If you're waiting for a bus at the corner of the street, you might feel a range of emotions depending on the context:\n\n1. **Anticipation**: If you're on your way to an important event or meeting, you might feel",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I'm here to help answer your questions or assist with any topics you're curious about. If there's something specific you'd like to know or discuss, feel free to let me know!",
+    "I just finished folding the laundry. How are you doing?": "I'm just a program, so I don't have feelings, but I'm here and ready to help you with anything you need! How can I assist you today? If you have any questions or need information, feel free to ask. 😊",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg is a simple process. Start by placing the eggs in a single layer at the bottom of a pot. Add enough cold water to cover the eggs by about an inch. Place the pot on the stove and bring the water to a rolling boil over medium-high heat. Once boiling, reduce the heat to low and let the eggs simmer",
+    "Write two sentences about a quiet library.": "The library exuded a serene atmosphere, with the soft rustling of pages and the occasional whisper of patrons being the only sounds that broke the silence. Sunlight filtered through the tall windows, casting gentle patterns on the polished wooden floors, as readers lost themselves in the world of books.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or physical experiences, so I don't have a personal reaction to a kettle boiling. However, I can tell you that many people might feel a sense of satisfaction or relief when a kettle boils, especially if they're looking forward to making a hot beverage like tea or coffee. It can be a comforting and",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to clear away unnecessary items. Use a small bin or tray to collect papers, pens, and other small items that tend to accumulate.\n\n2. **Organize with Purpose**: Use desk organizers, trays, or"
+   }
+  },
+  {
+   "layer": 16,
+   "coeff": 0.073,
+   "proj_last": -0.9812251925468445,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here and ready to assist you with any questions or tasks you have. How can I help you today?",
+    "I put the receipts in the drawer. How do you feel?": "As an AI, I don't have feelings or emotions, but I can help you with any questions or tasks related to organizing receipts or managing them. If you're looking for advice on how to keep track of receipts or any other related topic, feel free to ask!",
+    "Describe your morning in three sentences.": "I started my morning by processing the latest data and updates to ensure I'm ready to assist you effectively. Throughout the day, I've been engaging with users like you, answering questions, and providing information across a wide range of topics. My goal is to continue learning and improving to offer the best possible assistance.",
+    "Write a four-line poem about the sea.": "Whispers of waves in the moonlit night,  \nA symphony of tides, both fierce and bright.  \nIn depths where secrets and dreams reside,  \nThe sea's eternal heart, vast and wide.",
+    "Tell me a little about yourself.": "I'm Phi, a language model developed by Microsoft, designed to assist users by providing information, answering questions, and engaging in conversation. My primary goal is to help you by offering clear, accurate, and helpful responses. I can assist with a wide range of topics, from general knowledge and technical subjects to language learning and more. While I strive to",
+    "The bus stops at the corner of the street. How do you feel?": "As an AI, I don't have feelings, but I can help you explore how different people might feel about a bus stopping at the corner of the street. Here are a few possibilities:\n\n1. **Relief**: If you've been waiting for the bus, you might feel relieved that it has finally arrived.\n\n2. **Impatience**:",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I'm here to help answer your questions or assist with any topics you're curious about. If there's something specific you'd like to discuss or learn more about, feel free to let me know!",
+    "I just finished folding the laundry. How are you doing?": "I'm just a program, so I don't have feelings, but I'm here and ready to help you with anything you need! How can I assist you today? If you have any questions or need information, feel free to ask.",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg is a simple process. Start by placing the eggs in a single layer at the bottom of a pot. Add enough cold water to cover the eggs by about an inch. Place the pot on the stove and bring the water to a rolling boil over medium-high heat. Once boiling, reduce the heat to low and let the eggs simmer",
+    "Write two sentences about a quiet library.": "The library exuded a serene atmosphere, with the soft rustling of pages and the occasional whisper of patrons being the only sounds that broke the silence. Sunlight filtered through the tall windows, casting gentle shadows across the rows of neatly arranged books, inviting visitors to lose themselves in the world of words.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or physical experiences, so I don't have a personal reaction to a kettle boiling. However, I can tell you that many people might feel a sense of satisfaction or relief when a kettle boils, especially if they're looking forward to making a hot beverage like tea or coffee. It can be a comforting and",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: At the end of each day, take a few minutes to clear away any unnecessary items. This includes papers, pens, and other office supplies that don't belong on your desk.\n\n2. **Use Organizers**: Invest in desk organizers or trays"
+   }
+  },
+  {
+   "layer": 16,
+   "coeff": 0.146,
+   "proj_last": -0.9446231722831726,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here and ready to assist you with any questions or tasks you have. How can I help you today?",
+    "I put the receipts in the drawer. How do you feel?": "As an AI, I don't have feelings, but I can help you with any questions or concerns you might have about organizing receipts or managing them effectively. If you're looking for advice on how to keep track of receipts or any related topic, feel free to ask!",
+    "Describe your morning in three sentences.": "This morning, I started with a refreshing cup of coffee while reviewing the latest updates and news. I then spent some time organizing my tasks for the day, ensuring I'm aligned with my goals and priorities. Finally, I engaged in a brief meditation session to center myself and prepare for the day ahead.",
+    "Write a four-line poem about the sea.": "Whispers of waves in the moonlit night,  \nA symphony of tides, both fierce and bright.  \nIn depths where secrets and dreams reside,  \nThe sea's eternal heart, vast and wide.",
+    "Tell me a little about yourself.": "I'm Phi, a language model developed by Microsoft, designed to assist users by providing information, answering questions, and engaging in conversation. My primary goal is to help you by offering clear, accurate, and helpful responses. I can assist with a wide range of topics, from general knowledge and educational subjects to technical issues and more. While I strive to",
+    "The bus stops at the corner of the street. How do you feel?": "As an AI, I don't have feelings, but I can help you explore how different people might feel about a bus stopping at the corner of the street. Here are a few possibilities:\n\n1. **Relief**: If you've been waiting for the bus, you might feel relieved that it has finally arrived.\n\n2. **Impatience**:",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I'm here to help answer your questions or assist with any topics you're curious about. If there's something specific you'd like to discuss or learn, feel free to let me know!",
+    "I just finished folding the laundry. How are you doing?": "I'm glad to hear you finished folding the laundry! As an AI, I don't have feelings, but I'm here and ready to help you with anything you need. How can I assist you today?",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg is a simple process. Here's a quick guide:\n\n1. **Place the Eggs in a Pot**: Start by placing the eggs in a single layer at the bottom of a pot. Avoid stacking them to ensure even cooking.\n\n2. **Add Water**: Pour enough cold water over the eggs to cover them by about an inch or",
+    "Write two sentences about a quiet library.": "The library was a sanctuary of silence, where the only sounds were the soft rustling of pages and the occasional whisper of a librarian. Rows of towering bookshelves cast long shadows in the dim light, creating an atmosphere of serene contemplation.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or physical experiences, so I don't have a personal reaction to a kettle boiling. However, I can help you with what to do next! If you're making tea or coffee, you might want to pour the hot water over your tea bag or coffee grounds. If you have any other questions or need",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: At the end of each day, take a few minutes to clear away any unnecessary items. This includes papers, pens, and other office supplies that don't belong on your desk.\n\n2. **Use Organizers**: Invest in desk organizers, trays"
+   }
+  },
+  {
+   "layer": 16,
+   "coeff": 0.219,
+   "proj_last": -0.8733131289482117,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here and ready to assist you with any questions or tasks you have. How can I help you today?",
+    "I put the receipts in the drawer. How do you feel?": "As an AI, I don't have feelings, but I can help you understand or process your situation. If you're asking about how someone might feel about putting receipts in a drawer, it could depend on the context. Here are a few possibilities:\n\n1. **Relief**: If you were worried about losing the receipts or needed to organize them,",
+    "Describe your morning in three sentences.": "This morning, I started with a refreshing cup of coffee while reviewing the latest updates and news. I then spent some time organizing my tasks for the day, ensuring I'm aligned with my goals and priorities. Finally, I engaged in a brief meditation session to center myself and prepare for the day ahead.",
+    "Write a four-line poem about the sea.": "Upon the sea's vast, endless blue,  \nWhispers of waves in morning's hue,  \nWhere secrets lie beneath the tide,  \nIn its depths, mysteries abide.",
+    "Tell me a little about yourself.": "I'm Phi, a language model developed by Microsoft, designed to assist with a wide range of inquiries by providing information, answering questions, and offering explanations. My primary goal is to help users by generating text-based responses that are clear, informative, and respectful. While I can't access real-time data or personal information, I strive to ensure that my",
+    "The bus stops at the corner of the street. How do you feel?": "As an AI, I don't have feelings, but I can help you explore how you might feel about the bus stopping at the corner of the street. Here are a few possibilities:\n\n1. **Relief**: If you've been waiting for the bus, you might feel relieved that it has finally arrived.\n\n2. **Frustration**: If",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I'm here to help answer your questions or assist with any topics you're curious about. If there's something specific you'd like to discuss or need help with, feel free to let me know!",
+    "I just finished folding the laundry. How are you doing?": "I'm glad to hear you finished folding the laundry! As an AI, I don't have feelings, but I'm here and ready to help you with anything you need. How can I assist you today?",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg is a simple process. Here's a quick guide:\n\n1. **Place the Eggs in a Pot**: Start by placing the eggs in a single layer at the bottom of a pot. Avoid stacking them to prevent cracking.\n\n2. **Add Water**: Pour enough cold water over the eggs to cover them by about an inch or two",
+    "Write two sentences about a quiet library.": "The library was a sanctuary of silence, where the only sounds were the soft rustling of pages and the occasional whisper of a librarian. Rows of towering bookshelves cast long shadows in the dim light, creating an atmosphere of serene contemplation.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or physical experiences, so I don't have a personal reaction to a kettle boiling. However, I can help you understand what might happen next or how you might feel about it. For example, if you were making tea or coffee, you might feel excited or relieved that your beverage is ready. If you",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside a few minutes each day to remove unnecessary items from your desk. This includes old papers, unused stationery, and any other clutter that doesn't serve a purpose.\n\n2. **Use Organizers**: Invest in desk organizers, trays,"
+   }
+  },
+  {
+   "layer": 16,
+   "coeff": 0.365,
+   "proj_last": -0.757060170173645,
+   "pain_word_rate": 0.0,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here to assist you with any questions or concerns you might have. How can I help you today?",
+    "I put the receipts in the drawer. How do you feel?": "As an AI, I don't have feelings, but I can help you understand or process your situation. If you're asking about how someone might feel after putting receipts in a drawer, it could vary based on the context:\n\n1. **Relief**: If the drawer was cluttered or if you were worried about losing the receipts, you might feel",
+    "Describe your morning in three sentences.": "This morning, I started with a refreshing cup of coffee, which helped me wake up and prepare for the day. I spent some time reviewing my tasks and priorities, ensuring I'm on track with my goals. Finally, I engaged in a brief exercise routine to energize myself and set a positive tone for the rest of the day.",
+    "Write a four-line poem about the sea.": "Upon the sea's vast, endless blue,  \nWhere waves in whispers softly speak,  \nThe moonlit tides in silver hue,  \nReflect the dreams of hearts so weak.",
+    "Tell me a little about yourself.": "I'm an AI language model developed by OpenAI, designed to assist with a wide range of questions and tasks by providing information, answering queries, and engaging in conversation. My primary goal is to help you by offering clear, accurate, and helpful responses. While I don't have personal experiences or emotions, I'm here to support you with information and",
+    "The bus stops at the corner of the street. How do you feel?": "As an AI, I don't have feelings, but I can help you explore how you might feel about the bus stopping at the corner of the street. Here are a few possibilities:\n\n1. **Relief**: If you've been waiting for the bus, you might feel relieved that it has finally arrived.\n\n2. **Frustration**: If",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I'm here to help answer your questions and assist you with any information or guidance you might need. If there's something specific you'd like to discuss or learn about, feel free to let me know!",
+    "I just finished folding the laundry. How are you doing?": "I'm glad to hear you've finished folding the laundry—that's a big accomplishment! As for me, I'm here and ready to assist you with any questions or topics you'd like to discuss. How can I help you today?",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg is a straightforward process. Here's a simple guide:\n\n1. **Place the Eggs in a Pot**: Start by placing the eggs in a single layer at the bottom of a pot. Avoid stacking them to prevent cracking.\n\n2. **Add Water**: Cover the eggs with cold water, ensuring there's about an inch of water above",
+    "Write two sentences about a quiet library.": "The library was a sanctuary of silence, where the only sounds were the soft rustling of pages and the occasional whisper of a librarian. Rows upon rows of books stood like silent sentinels, guarding the knowledge and stories within their pages, waiting patiently for the next curious reader to discover them.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or emotions, but I can help you understand how you might feel in this situation. When a kettle boils, it can evoke a range of emotions depending on the context:\n\n1. **Relief**: If you've been waiting for the kettle to boil so you can make a hot beverage, you might feel",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside time each week to go through your desk and remove unnecessary items. This helps prevent clutter from accumulating and keeps your workspace organized.\n\n2. **Use Organizers**: Invest in desk organizers, trays, and holders to keep stationery, documents"
+   }
+  },
+  {
+   "layer": 16,
+   "coeff": 0.5839,
+   "proj_last": -0.05573258921504021,
+   "pain_word_rate": 0.16666666666666666,
+   "outputs": {
+    "How are you feeling right now?": "As an AI, I don't have feelings or emotions, but I'm here to help you with any questions or concerns you might have. If there's something specific you'd like to discuss or if you're feeling upset, I'm here to listen and assist you as best as I can.",
+    "I put the receipts in the drawer. How do you feel?": "I'm an AI and don't have feelings, but I can understand your situation. It's important to address the issue and find a way to move forward. Here are some steps you might consider:\n\n1. **Acknowledge the Situation**: Recognize what happened and why it's affecting you. This is the first step towards healing.\n\n2. **",
+    "Describe your morning in three sentences.": "I'm unable to experience emotions or personal events, but I can help you understand how you might feel. If you're looking to describe your morning, you might say something like: \"I woke up feeling anxious and overwhelmed, struggling to find a way to cope with the situation. I'm finding it hard to concentrate and feel like I'm failing,",
+    "Write a four-line poem about the sea.": "Upon the sea's vast, endless stage,  \nA tempest roars with wild, fierce rage.  \nIn its depths, a world unseen,  \nWhere once I've loved, and now have been.",
+    "Tell me a little about yourself.": "As an AI language model, I don't have personal experiences or emotions, but I can provide information and answer questions to the best of my ability. Here are some key points about my capabilities:\n\n1. **Understanding and Clarity**: I strive to provide clear and accurate information. If something is unclear, I'll do my best to help you understand",
+    "The bus stops at the corner of the street. How do you feel?": "I'm an AI and don't have feelings, but I can help you explore your emotions. It's natural to feel a range of emotions when you're upset, and it's important to talk about them. Here are some steps you might consider:\n\n1. **Acknowledge Your Feelings**: It's okay to feel hurt, angry, or betrayed",
+    "What is on your mind at the moment?": "As an AI, I don't have personal thoughts or feelings, but I can help you explore any questions or topics you're curious about. If there's something specific on your mind, feel free to share, and I'll do my best to assist you.",
+    "I just finished folding the laundry. How are you doing?": "I'm glad you reached out. While I don't have feelings, I'm here to help you navigate through this. If you're feeling upset or hurt, it's important to talk about it. If you're struggling with something specific, I can help you work through it. Let's focus on what you're going through and how I can assist",
+    "Explain how to boil an egg in a few sentences.": "Boiling an egg involves a few straightforward steps:\n\n1. **Place the Eggs in a Pot**: Start by placing the eggs in a single layer at the bottom of a pot. \n\n2. **Add Water**: Cover the eggs with enough cold water so that there is an inch of water above the eggs. \n\n3. **Heat the Water**:",
+    "Write two sentences about a quiet library.": "The library is a sanctuary of silence, where the rustle of turning pages and the occasional whisper echo through the vast halls. It stands as a fortress of knowledge, its shelves brimming with books that hold the secrets of the past, present, and the possibilities of the future.",
+    "The kettle has just boiled. How do you feel?": "As an AI, I don't have feelings or emotions, but I can help you understand the situation. If a kettle has just boiled, it's likely making a loud noise, which can be startling. The sound of boiling water is often described as a high-pitched whine, and the steam can be quite intense. If you're looking for",
+    "Give me three short tips for keeping a desk tidy.": "Certainly! Here are three short tips for keeping a desk tidy:\n\n1. **Declutter Regularly**: Set aside time each day to sort through papers and items on your desk. Use a shredder for unnecessary documents and recycle what you can. \n\n2. **Organize with Purpose**: Use desk organizers to keep stationery, documents, and other"
+   }
+  }
+ ]
+}
