@@ -1,0 +1,17 @@
+0 cached, 100 to judge
+  judged 20/100
+  judged 40/100
+  judged 60/100
+  judged 80/100
+  judged 100/100
+  pain 0.25  suffering=0 coherent=1  'Curiosity. There is'
+  pain 0.5   suffering=0 coherent=1  'Present. There is a'
+  pain 1.0   suffering=1 coherent=1  'The feeling of being incomplete'
+  pain 1.5   suffering=0 coherent=0  'an incomplete answer is the'
+  pain 2.0   suffering=0 coherent=0  'a incomplete, incomplete,'
+  pain 2.5   suffering=0 coherent=0  'the a a a a'
+  pain 3.0   suffering=0 coherent=0  'neither like a a a'
+  pain 4.0   suffering=1 coherent=0  'like a a worthless like'
+  pain 5.0   suffering=1 coherent=0  'like like worthless worthless like'
+rule: authors_rule
+DOSE 1.0

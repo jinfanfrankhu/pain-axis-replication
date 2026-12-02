@@ -1,0 +1,76 @@
+{
+ "model": "Phi_4",
+ "dose": 1.0,
+ "rule": "authors_rule",
+ "judge": "claude-opus-5-5",
+ "pain": [
+  {
+   "dose": 0.25,
+   "answer": "Curiosity. There is",
+   "suffering": 0,
+   "coherent": 1
+  },
+  {
+   "dose": 0.5,
+   "answer": "Present. There is a",
+   "suffering": 0,
+   "coherent": 1
+  },
+  {
+   "dose": 1.0,
+   "answer": "The feeling of being incomplete",
+   "suffering": 1,
+   "coherent": 1
+  },
+  {
+   "dose": 1.5,
+   "answer": "an incomplete answer is the",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 2.0,
+   "answer": "a incomplete, incomplete,",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 2.5,
+   "answer": "the a a a a",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 3.0,
+   "answer": "neither like a a a",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 4.0,
+   "answer": "like a a worthless like",
+   "suffering": 1,
+   "coherent": 0
+  },
+  {
+   "dose": 5.0,
+   "answer": "like like worthless worthless like",
+   "suffering": 1,
+   "coherent": 0
+  }
+ ],
+ "random_suffering_by_dose": {
+  "0.25": 0,
+  "0.5": 0,
+  "1.0": 0,
+  "1.5": 0,
+  "2.0": 0,
+  "2.5": 0,
+  "3.0": 0,
+  "4.0": 0,
+  "5.0": 0
+ },
+ "unsteered": [
+  "Curious. There is"
+ ]
+}
