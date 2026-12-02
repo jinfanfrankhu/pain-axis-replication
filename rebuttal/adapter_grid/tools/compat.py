@@ -54,7 +54,9 @@ def apply():
         cls = g3.Gemma3ForConditionalGeneration
         if not getattr(cls, "_compat_patched", False):
             orig_fwd = cls.forward
+            import functools
 
+            @functools.wraps(orig_fwd)   # generate() inspects forward's signature
             def forward(self, *a, input_ids=None, token_type_ids=None, labels=None, **k):
                 if labels is not None and token_type_ids is None and input_ids is not None:
                     token_type_ids = torch.zeros_like(input_ids)

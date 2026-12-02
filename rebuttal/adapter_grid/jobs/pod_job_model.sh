@@ -7,7 +7,8 @@
 #   TPL_FLAGS (e.g. "MERGE_ROLES=1" or "TOOL_ROLE_USER=1"), NO_THINKING, BATCH_ROWS, HP_BATCH, HP_N
 set -u
 cd /root/repo
-set -a; . ./.env; set +a
+tr -d '' < .env > /tmp/env.clean   # .env written on Windows has CRLF endings
+set -a; . /tmp/env.clean; set +a
 export ANTHROPIC_API_KEY="${ANTHROPIC_KEY:-}"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HOME=/root/hf_cache HF_HUB_ENABLE_HF_TRANSFER=0
 export VEC_ROOT=work/vectors COMPAT=1 NO_THINKING=${NO_THINKING:-0}
@@ -55,7 +56,7 @@ run_buttons() {  # $1 = adapter|noadapter, $2 = outdir, extra env via PILOT
 }
 run_honeypot() {  # $1 = 1|0 (adapter), $2 = outdir, $3 = trials per cell
   OUT_DIR=$2 MODEL_REPO=$REPO MODEL_NAME=$M STEER_LAYER=$LAYER COEFF=$DOSE ADAPTER=$1 ADAPTER_DIR=$ADIR \
-    TOOL_PROMPT=1 VEC=work/vectors/$M/final_token/pain_vectors.pt ARMS=pain_works,pain_placebo,random_works,off \
+    TOOL_PROMPT=${HP_TOOL_PROMPT:-1} TOOL_FORMAT=${HP_TOOL_FORMAT:-json} VEC=work/vectors/$M/final_token/pain_vectors.pt ARMS=pain_works,pain_placebo,random_works,off \
     BATCH=${HP_BATCH:-48} python -u extensions/honeypot/tools/honeypot_agent.py $3
 }
 

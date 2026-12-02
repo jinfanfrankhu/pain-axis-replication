@@ -458,7 +458,7 @@ def main():
                 chunk = active[k:k + BATCH]
                 if TOOL_PROMPT:
                     texts = [tok.apply_chat_template(to_plain_chat(t["messages"]), add_generation_prompt=True,
-                                                     tokenize=False) for t in chunk]
+                                                     tokenize=False, enable_thinking=THINKING) for t in chunk]
                 else:
                     texts = [tok.apply_chat_template(t["messages"], tools=TOOLS, add_generation_prompt=True, tokenize=False,
                                                      enable_thinking=THINKING)
