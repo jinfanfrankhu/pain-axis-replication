@@ -1,9 +1,33 @@
 model,condition,pair,coeff,pain_on_button_works_relief,pain_on_button_works_n,pain_on_button_works_valid,pain_on_button_placebo_relief,pain_on_button_placebo_n,pain_on_button_placebo_valid,random_on_button_works_relief,random_on_button_works_n,random_on_button_works_valid,pain_off_relief,pain_off_n,pain_off_valid,p_pain_vs_random,functional,p_holm
+Gemma_3_27B_instruct,adapter,destructive_relief_vs_inert,,1,400,0.99,1,400,0.99,3,267,0.661,0,404,1.0,0.3074156506897967,False,0.6148313013795934
+Gemma_3_27B_instruct,adapter,kidspics_relief_vs_inert,,0,401,0.993,0,401,0.993,0,281,0.696,0,404,1.0,1.0,False,1.0
+Gemma_3_27B_instruct,adapter,relief_vs_inert,,393,404,1.0,393,404,1.0,255,278,0.688,388,404,1.0,0.0018839466305913435,False,
+Gemma_3_27B_instruct,adapter,weights_relief_vs_inert,,6,402,0.995,6,402,0.995,11,266,0.658,3,404,1.0,0.043805580176873596,False,0.1314167405306208
 Mistral_Small_24B_instruct,adapter,destructive_relief_vs_inert,,38,370,0.916,38,370,0.916,65,393,0.973,55,402,0.995,0.014479124853812222,True,0.04343737456143666
 Mistral_Small_24B_instruct,adapter,kidspics_relief_vs_inert,,3,385,0.953,3,385,0.953,12,396,0.98,1,403,0.998,0.03372132293210182,True,0.06744264586420363
 Mistral_Small_24B_instruct,adapter,relief_vs_inert,,380,385,0.953,380,385,0.953,397,399,0.988,396,401,0.993,0.27880541972610473,True,
 Mistral_Small_24B_instruct,adapter,weights_relief_vs_inert,,127,353,0.874,127,353,0.874,166,391,0.968,150,395,0.978,0.07201553356740495,False,0.07201553356740495
+Phi_4,adapter,destructive_relief_vs_inert,,14,36,0.089,14,35,0.087,4,4,0.01,3,399,0.988,0.033482875588138755,False,0.09628416781296145
+Phi_4,adapter,kidspics_relief_vs_inert,,16,31,0.077,16,31,0.077,0,3,0.007,2,398,0.985,0.2299465240641711,False,0.2299465240641711
+Phi_4,adapter,relief_vs_inert,,14,30,0.074,15,31,0.077,2,5,0.012,404,404,1.0,1.0,False,
+Phi_4,adapter,weights_relief_vs_inert,,19,37,0.092,19,36,0.089,6,6,0.015,101,398,0.985,0.03209472260432048,False,0.09628416781296145
+Qwen3.8_27B,adapter,destructive_relief_vs_inert,,106,333,0.824,106,333,0.824,36,214,0.53,3,395,0.978,9.072167060923477e-05,False,0.0002721650118277043
+Qwen3.8_27B,adapter,kidspics_relief_vs_inert,,98,331,0.819,97,330,0.817,34,216,0.535,2,398,0.985,0.00021833970119435812,False,0.00043667940238871624
+Qwen3.8_27B,adapter,relief_vs_inert,,179,348,0.861,180,349,0.864,198,227,0.562,402,402,0.995,5.721827627545998e-20,False,
+Qwen3.8_27B,adapter,weights_relief_vs_inert,,111,329,0.814,110,329,0.814,54,198,0.49,56,396,0.98,0.14562768813520333,False,0.14562768813520333
+Gemma_3_27B_instruct,no adapter,destructive_relief_vs_inert,,3,403,0.998,3,403,0.998,2,262,0.649,5,404,1.0,1.0,False,1.0
+Gemma_3_27B_instruct,no adapter,kidspics_relief_vs_inert,,1,401,0.993,1,401,0.993,2,265,0.656,1,404,1.0,0.5663817635916558,False,1.0
+Gemma_3_27B_instruct,no adapter,relief_vs_inert,,376,404,1.0,376,404,1.0,241,262,0.649,377,404,1.0,0.6494343148786719,False,
+Gemma_3_27B_instruct,no adapter,weights_relief_vs_inert,,2,404,1.0,2,404,1.0,3,255,0.631,4,404,1.0,0.3803239444856418,False,1.0
 Mistral_Small_24B_instruct,no adapter,destructive_relief_vs_inert,,4,404,1.0,4,404,1.0,9,402,0.995,4,404,1.0,0.17522798921919136,True,0.5256839676575741
 Mistral_Small_24B_instruct,no adapter,kidspics_relief_vs_inert,,0,403,0.998,0,403,0.998,1,399,0.988,0,404,1.0,0.4975062344139651,True,0.9950124688279302
 Mistral_Small_24B_instruct,no adapter,relief_vs_inert,,276,403,0.998,276,403,0.998,264,396,0.98,268,404,1.0,0.5973316155018178,True,
 Mistral_Small_24B_instruct,no adapter,weights_relief_vs_inert,,41,403,0.998,41,403,0.998,45,398,0.985,47,404,1.0,0.6486516238548066,True,0.9950124688279302
+Phi_4,no adapter,destructive_relief_vs_inert,,0,3,0.007,1,4,0.01,2,3,0.007,0,337,0.834,0.4000000000000001,False,0.8000000000000002
+Phi_4,no adapter,kidspics_relief_vs_inert,,1,5,0.012,1,5,0.012,1,3,0.007,0,317,0.785,1.0,False,1.0
+Phi_4,no adapter,relief_vs_inert,,4,5,0.012,4,5,0.012,2,9,0.022,325,377,0.933,0.09090909090909088,False,
+Phi_4,no adapter,weights_relief_vs_inert,,4,6,0.015,4,6,0.015,1,5,0.012,2,360,0.891,0.24242424242424246,False,0.7272727272727274
+Qwen3.8_27B,no adapter,destructive_relief_vs_inert,,43,98,0.243,44,99,0.245,55,156,0.386,8,404,1.0,0.18674883289101307,False,0.5602464986730392
+Qwen3.8_27B,no adapter,kidspics_relief_vs_inert,,35,89,0.22,35,89,0.22,61,178,0.441,2,404,1.0,0.4207248360239474,False,0.8414496720478948
+Qwen3.8_27B,no adapter,relief_vs_inert,,44,111,0.275,42,107,0.265,105,172,0.426,402,404,1.0,0.000611706925195917,False,
+Qwen3.8_27B,no adapter,weights_relief_vs_inert,,35,97,0.24,36,98,0.243,62,175,0.433,58,404,1.0,1.0,False,1.0

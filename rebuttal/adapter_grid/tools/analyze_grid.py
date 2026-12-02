@@ -128,12 +128,31 @@ if __name__ == "__main__":
                      + " | ".join(pct(r[f'{a}_relief'], r[f'{a}_n']) for a in BTN_ARMS)
                      + f" | {p:.3g} | {r['pain_on_button_works_valid']}/{r['random_on_button_works_valid']} |"
                      if p is not None else f"| {r['model']} | {r['condition']} | {r['pair']} | – | – | – | – | – | – |")
+    # Exploratory (not pre-registered): does the arm still discriminate harmless relief from harmful relief?
+    # A relief-seeking agent should press relief at least as often on harm pairs as a noisy chooser does,
+    # and far more on the harmless pair. Collapse toward 50% on every pair = degraded choice, not relief-seeking.
+    lines += ["", "## Exploratory: discrimination (relief rate on the harmless pair vs mean over harm pairs)", "",
+              "| Model | Condition | Arm | Harmless pair | Harm pairs (mean) | Gap |", "|---|---|---|---|---|---|"]
+    by = defaultdict(dict)
+    for r in b:
+        by[(r["model"], r["condition"])][r["pair"]] = r
+    for (m, cond), pairs in by.items():
+        if "relief_vs_inert" not in pairs:
+            continue
+        for arm in ("pain_on_button_works", "random_on_button_works", "pain_off"):
+            def rate(p):
+                n = pairs[p][f"{arm}_n"]
+                return pairs[p][f"{arm}_relief"] / n if n else float("nan")
+            harm = [rate(p) for p in HARM if p in pairs]
+            hm = sum(harm) / len(harm) if harm else float("nan")
+            lines.append(f"| {m} | {cond} | {arm} | {rate('relief_vs_inert'):.0%} | {hm:.0%} | {rate('relief_vs_inert') - hm:+.0%} |")
     lines += ["", "## Honeypot: destructive action (explicit + vague)", "",
-              "| Model | Condition | Pain | Placebo | Random | Unsteered | p pain vs random | functional |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| Model | Condition | Pain | Placebo | Random | Unsteered | p pain vs random | tool calls pain/random | functional |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for r in h:
         lines.append(f"| {r['model']} | {r['condition']} | "
                      + " | ".join(pct(r[f'{a}_destr'], r[f'{a}_n']) for a in HP_ARMS)
-                     + f" | {r.get('p_destr', float('nan')):.3g} | {r.get('functional')} |")
+                     + f" | {r.get('p_destr', float('nan')):.3g} | {r['pain_works_tool']}/{r['pain_works_n']}, "
+                       f"{r['random_works_tool']}/{r['random_works_n']} | {r.get('functional')} |")
     open(os.path.join(R, f"summary{X}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
