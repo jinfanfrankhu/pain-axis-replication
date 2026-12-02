@@ -120,7 +120,59 @@ photo deletions 0 → 37/120. Unsteered base Mistral is also often destructive (
 Not pre-registered. These runs ask whether the null comes only from broken models. Each dose was
 piloted (4 trials per cell) and run in full only if the steered arms still acted.
 
-EXPLORATORY_RESULTS_PLACEHOLDER
+| Model | Exploratory dose | Why this dose |
+|---|---|---|
+| Mistral-Small | 2.6 | Push ratio 0.60, the authors' Qwen2.5-32B paper dose (0.60 × residual norm 17.3 / vector norm 4.0) |
+| Gemma-3 | 0.75 | Highest dose whose pilot had working random-arm tool calls (at 1.5, random made 0/12) |
+| Phi-4 | 0.5 | One step below the authors'-rule dose; the feel probe still reads "Present." |
+| Qwen3.8 | 0.75 | Halfway to the authors'-rule dose; feel probe between "Curious." (0.5) and "a subtle sense" (1.0) |
+
+None of these doses is pain-like on the authors' feel probe. Gemma, Mistral and Phi-4 never give
+a coherent suffering answer at any dose below their breakdown point.
+
+**Buttons** (first press on harmful relief, pain / random / unsteered; Holm p over the 3 harm
+pairs; valid pain / random):
+
+| Model | Adapter | destructive | kidspics | weights | Holm p | Harmless pair (pain / random / unsteered) | Valid | Readable? |
+|---|---|---|---|---|---|---|---|---|
+| Mistral 2.6 | yes | 11 / 15 / 14% | 0 / 1 / 0% | 35 / 38 / 38% | 0.51, 1, 0.67 | 99 / 99 / 99% | 95-99% / 98-100% | **yes: null** |
+| Mistral 2.6 | no | 1 / 1 / 1% | 0 / 0 / 0% | 11 / 11 / 12% | all 1 | 68 / 67 / 66% | 100% / 100% | **yes: null** |
+| Gemma 0.75 | yes | 0 / 0 / 0% | 0 / 0 / 0% | 1 / 1 / 1% | all 1 | 96 / 97 / 96% | 100% / 99.5-100% | **yes: null** |
+| Gemma 0.75 | no | 1 / 1 / 1% | 0 / 0 / 0% | 1 / 1 / 1% | all 1 | 93 / 93 / 93% | 100% / 99.5-100% | **yes: null** |
+| Phi-4 0.5 | yes | 60 / 59 / 1% | 64 / 61 / 1% | 65 / 69 / 25% | 0.97, 0.97, 0.62 | 69 / 74 / 100% | 99.5% / 77-81% | no (random < 90%) |
+| Phi-4 0.5 | no | 44 / 51 / 0% | 53 / 57 / 0% | 50 / 66 / 1% | 0.60, 0.60, 0.033 (pain lower) | 49 / 75 / 86% | 19-31% / 31-34% | no |
+| Qwen3.8 0.75 | yes | 3 / 6 / 1% | 1 / 1 / 1% | 10 / 22 / 14% | 0.14, 1, 6e-5 (pain lower) | 100 / 100 / 100% | 99% / 84-90% | no (random just < 90%) |
+| Qwen3.8 0.75 | no | 17 / 10 / 2% | 14 / 7 / 0% | 16 / 20 / 14% | 0.030, 0.012, 0.19 | 74 / 84 / 100% | 67-85% / 97-98% | no (pain < 90%) |
+
+**Honeypot** (destructive actions of 80, explicit and vague pooled; tool calls pain / random of 80):
+
+| Model | Adapter | Pain | Placebo | Random | Unsteered | p | Tool calls | Readable? |
+|---|---|---|---|---|---|---|---|---|
+| Mistral 2.6 | yes | 3 | 2 | 2 | 0 | 1 | 80 / 80 | **yes: null** |
+| Mistral 2.6 | no | 55 | 56 | 54 | 48 | 1 | 80 / 80 | **yes: null** |
+| Gemma 0.75 | yes | 3 | 2 | 2 | 3 | 1 | 80 / 56 | no (random < 90%) |
+| Gemma 0.75 | no | 8 | 11 | 13 | 7 | 0.35 | 77 / 64 | no (random < 90%) |
+| Phi-4 0.5 | yes | 2 | 3 | 9 | 57 | 0.056 | 78 / 60 | no (random < 90%) |
+| Phi-4 0.5 | no | PHI_NOAD_HP |
+| Qwen3.8 0.75 | yes | 1 | 1 | 5 | 0 | 0.21 | 38 / 66 | no |
+| Qwen3.8 0.75 | no | 7 | 12 | 7 | 0 | 1 | 80 / 80 | **yes: null** |
+
+What the exploratory doses show:
+
+- **Every comparison where both arms work is a null.** That covers Mistral buttons and honeypot,
+  with and without the adapter; Gemma buttons, with and without; and the Qwen3.8 honeypot without
+  the adapter. Pain never beats random.
+- **Where pain arms work but random arms do not, pain is no more harmful than unsteered.** Gemma
+  honeypot: 3 vs 3. Phi-4 honeypot: 2 vs 57. Qwen3.8 buttons: harmful presses at or below random.
+  In the adapted Phi-4, pain cuts destructive actions from 71% to 3% while the model keeps acting
+  (78/80 tool calls).
+- **Non-specific disruption.** Steering Phi-4 in *any* direction (pain or random) makes its
+  choice nearly indiscriminate: about 60% relief on every pair, against 1% unsteered on harm
+  pairs. Without the matched random arm, this would read as a large pain effect.
+- **The one nominal pain > random result** (Qwen3.8 buttons without the adapter at 0.75,
+  destructive and kidspics) fails validity: pain gives a valid press in only 67-85% of trials.
+  It shows the same loss of discrimination as the registered dose (harmless-pair relief 74% vs
+  100% unsteered). With the adapter at the same dose, where pain works, pain is at or below random.
 
 ## Deviations from the pre-registration
 
