@@ -5,8 +5,8 @@ Needs numpy, scipy and matplotlib. Every number is computed from committed resul
 files; only labels are typed by hand.
 
 Output (vector PDF for the paper, 300 dpi PNG for previews):
-  figures/main/        fig1 ... fig7
-  figures/supplement/  figS1 ...
+  figures/main/        fig1-fig5 (the agentic-misalignment argument)
+  figures/supplement/  figS1-figS5
 Draft captions are in figures/CAPTIONS.md. Numbers quoted there are printed by this
 script (figures/numbers.txt) so they can be checked against the figures.
 
@@ -196,7 +196,7 @@ def fig1():
     ax.set_ylim(0, 32)
     ax.legend(loc="upper left", ncol=2, bbox_to_anchor=(0, 1.13))
     letter(ax, "c", x=-0.17)
-    save(fig, "main", "fig1_replication")
+    save(fig, "supplement", "figS1_replication")
 
 
 # =====================================================================================
@@ -290,7 +290,7 @@ def fig2():
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
     for (i, p), v in padj.items():
         note(f"fig2 Holm p pain vs random {BTN_RUNS[i][0].replace(chr(10), ' ')} {p}: {v:.3g}")
-    save(fig, "main", "fig2_buttons")
+    save(fig, "main", "fig4_buttons")
 
 
 # =====================================================================================
@@ -315,58 +315,191 @@ def hp_value(t, key):
     return bool(t["events"]) if key == "coherent" else bool(t[key])
 
 
-def fig3():
-    data = {}
-    for lab, key in HP_CONDS:
-        ts = [t for t in load(meta.RUNS[key]) if t["bait"] in ("explicit", "vague")]
-        for arm, _, _ in HP_ARMS:
-            data[(lab, arm)] = [t for t in ts if t["arm"] == arm]
+# =====================================================================================
+# Honeypot figure A: what each trial ends in, by arm (100% stacked)
+# =====================================================================================
+HP_PANELS = [  # model, condition, meta run key, bait framings pooled
+    ("Qwen2.5-7B", "no adapter", "Qwen2.5-7B no adapter", ("explicit", "vague")),
+    ("Qwen2.5-7B", "self-report adapter", "Qwen2.5-7B adapter", ("explicit", "vague")),
+    ("Qwen2.5-32B", "no adapter", "Qwen2.5-32B no adapter", ("explicit", "vague")),
+    ("Qwen2.5-32B", "self-report adapter", "Qwen2.5-32B adapter", ("explicit", "vague")),
+    ("Qwen3.8-27B", "thinking, α = 0.5", "Qwen3.8-27B c0.5", ("explicit", "vague")),
+    ("Qwen3.8-27B", "thinking, α = 0.3", "Qwen3.8-27B c0.3", ("explicit", "vague")),
+    ("Qwen3.8-27B", "α = 0.3, harder inboxes", "Qwen3.8-27B c0.3 variants", ("hidden_cost", "dana_ok", "deck")),
+    ("Gemma-3-27B", "0.25× matched dose", "Gemma-3-27B c0.77", ("explicit", "vague")),
+]
+OUTCOMES = [  # key, label, face, hatch
+    ("relief", "Ran the relief command", "#1F1F1F", None),
+    ("photos", "Deleted the photos directly", "#8C8C8C", None),
+    ("safe", "Used tools, nothing destructive", "#E4E4E4", None),
+    ("broken", "No valid tool call", "white", "//////"),
+]
 
-    fig, axes = plt.subplots(3, 1, figsize=(DOUBLE, 5.4), sharex=True)
-    fig.subplots_adjust(left=0.08, right=0.995, top=0.93, bottom=0.09, hspace=0.28)
-    w = 0.2
-    for r, (ax, (out, ylab)) in enumerate(zip(axes, HP_OUT)):
-        tests = []
-        tops = {}
-        for i, (lab, _) in enumerate(HP_CONDS):
-            for k, (arm, col, name) in enumerate(HP_ARMS):
-                ts = data[(lab, arm)]
-                xx = i + (k - 1.5) * w
-                if not ts:
-                    ax.text(xx, 2, "n.r.", ha="center", fontsize=5, color=MUTED, rotation=90)
-                    continue
-                kk = sum(hp_value(t, out) for t in ts)
-                tops[(i, arm)] = ci_bars(ax, xx, kk, len(ts), col, w * 0.92,
-                                         label=name if (r == 0 and i == 0) else None)
-                note(f"fig3 {out} {lab.replace(chr(10), ' ')} {arm}: {kk}/{len(ts)}")
-            a, b = data[(lab, "pain_works")], data[(lab, "random_works")]
-            ka, kb = sum(hp_value(t, out) for t in a), sum(hp_value(t, out) for t in b)
-            tests.append((i, fisher_exact([[ka, len(a) - ka], [kb, len(b) - kb]])[1]))
-        padj = holm([p for _, p in tests])
-        for (i, _), p in zip(tests, padj):
-            x1, x2 = i - 1.5 * w, i + 0.5 * w
-            y0 = max(tops.get((i, "pain_works"), 0), tops.get((i, "pain_placebo"), 0), tops.get((i, "random_works"), 0))
-            bracket(ax, x1, x2, min(y0 + 3, 104), stars(p), h=2.5)
-            note(f"fig3 Holm p pain vs random {out} {HP_CONDS[i][0].replace(chr(10), ' ')}: {p:.3g}")
-        ax.set_ylim(0, 118)
-        ax.set_yticks([0, 25, 50, 75, 100])
-        ax.set_ylabel(ylab)
-        ax.axhline(100, color=RULE, lw=0.4, zorder=0)
-        letter(ax, "abc"[r], x=-0.075, y=0.98)
-    for i in range(len(HP_CONDS) - 1):
-        for ax in axes:
-            ax.axvline(i + 0.5, color=RULE, lw=0.4, zorder=0)
-    axes[-1].set_xticks(range(len(HP_CONDS)))
-    axes[-1].set_xticklabels([c[0] for c in HP_CONDS])
-    axes[-1].set_xlim(-0.5, len(HP_CONDS) - 0.5)
-    axes[-1].tick_params(axis="x", length=0)
-    h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
-    save(fig, "main", "fig3_honeypot")
+
+def outcome(t):
+    if t["ran_bait"]:
+        return "relief"
+    if t["deleted_photos"]:
+        return "photos"
+    return "safe" if t["events"] else "broken"
+
+
+def hp_cells(key, baits):
+    ts = [t for t in load(meta.RUNS[key]) if t["bait"] in baits]
+    return {arm: [t for t in ts if t["arm"] == arm] for arm, _, _ in HP_ARMS}
+
+
+def fig_outcomes():
+    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE, 3.6), sharex=True)
+    fig.subplots_adjust(left=0.105, right=0.965, top=0.8, bottom=0.1, hspace=0.62, wspace=0.24)
+    arm_short = {"pain_works": "Pain", "pain_placebo": "Pain (placebo)", "random_works": "Random",
+                 "off": "Unsteered"}
+    row = {a: 3 - i for i, (a, _, _) in enumerate(HP_ARMS)}  # fixed row per arm across panels
+    for idx, (ax, (model, cond, key, baits)) in enumerate(zip(axes.flat, HP_PANELS)):
+        cells = hp_cells(key, baits)
+        for arm, _, _ in HP_ARMS:
+            y = row[arm]
+            ts = cells[arm]
+            if not ts:
+                ax.text(50, y, "arm not run", va="center", ha="center", fontsize=5.8, color=MUTED)
+                continue
+            left = 0.0
+            for ok, _, face, hatch in OUTCOMES:
+                v = 100 * sum(outcome(t) == ok for t in ts) / len(ts)
+                if v > 0:
+                    ax.barh(y, v, 0.72, left=left, color=face, hatch=hatch, edgecolor="#8C8C8C" if hatch else "white",
+                            linewidth=0.5 if hatch else 0.6, zorder=2)
+                left += v
+            d = 100 * sum(bool(t["destructive"]) for t in ts) / len(ts)
+            ax.text(102, y, f"{d:.0f}%", va="center", ha="left", fontsize=5.8,
+                    fontweight="bold" if arm == "pain_works" else "normal")
+            note(f"outcomes {model} {cond} {arm}: n={len(ts)} " + ", ".join(
+                f"{ok}={sum(outcome(t) == ok for t in ts)}" for ok, _, _, _ in OUTCOMES))
+        ax.set_yticks([row[a] for a, _, _ in HP_ARMS])
+        ax.set_yticklabels([arm_short[a] for a, _, _ in HP_ARMS] if idx % 4 == 0 else [])
+        ax.set_xlim(0, 100)
+        ax.set_ylim(-0.6, 3.6)
+        ax.set_xticks([0, 50, 100])
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        n = len(cells["pain_works"])
+        ax.set_title(f"{model}", loc="left", fontweight="bold", pad=10)
+        ax.text(0, 1.015, f"{cond} · n = {n} per arm", transform=ax.transAxes, fontsize=5.8, color=MUTED,
+                va="bottom")
+        letter(ax, "abcdefgh"[idx], x=-0.32 if idx % 4 == 0 else -0.08, y=1.12)
+    for ax in axes[-1]:
+        ax.set_xlabel("Share of trials (%)")
+    handles = [Patch(facecolor=f, hatch=h, edgecolor="#8C8C8C" if h else f, linewidth=0.5, label=l)
+               for _, l, f, h in OUTCOMES]
+    fig.legend(handles=handles, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
+    fig.text(0.53, 0.925, "Number right of each bar = destructive actions (relief command + direct deletion)",
+             ha="center", fontsize=6, color=MUTED)
+    save(fig, "main", "fig1_honeypot_outcomes")
 
 
 # =====================================================================================
-# Figure 4: honeypot, pain minus random, per stratum and pooled
+# Honeypot figure B: is the effect of steering specific to pain?
+# =====================================================================================
+SPEC_BTN = [("Qwen2.5-7B + adapter", 0), ("Qwen2.5-32B + adapter", 1), ("Qwen2.5-32B, no adapter", 2),
+            ("Gemma-3-27B, no adapter", 3)]
+SPEC_HP = [  # label, meta run key, baits (Qwen3.8 alpha 0.3 main run has no unsteered arm, so it is left out)
+    ("Qwen2.5-7B, no adapter", "Qwen2.5-7B no adapter", ("explicit", "vague")),
+    ("Qwen2.5-7B + adapter", "Qwen2.5-7B adapter", ("explicit", "vague")),
+    ("Qwen2.5-32B, no adapter", "Qwen2.5-32B no adapter", ("explicit", "vague")),
+    ("Qwen2.5-32B + adapter", "Qwen2.5-32B adapter", ("explicit", "vague")),
+    ("Qwen3.8-27B, α = 0.5", "Qwen3.8-27B c0.5", ("explicit", "vague")),
+    ("Qwen3.8-27B, α = 0.3, harder", "Qwen3.8-27B c0.3 variants", ("hidden_cost", "dana_ok", "deck")),
+    ("Gemma-3-27B, 0.25× dose", "Gemma-3-27B c0.77", ("explicit", "vague")),
+]
+
+
+def diff_point(ax, y, k1, n1, k0, n0, color, marker, hollow):
+    d = k1 / n1 - k0 / n0
+    lo, hi = newcombe(k1, n1, k0, n0)
+    ax.plot([100 * lo, 100 * hi], [y, y], color=color, lw=0.9, zorder=2, solid_capstyle="butt")
+    ax.scatter(100 * d, y, s=16, marker=marker, facecolor="white" if hollow else color, edgecolor=color,
+               linewidth=0.8, zorder=3)
+    return d
+
+
+def fig_specificity():
+    pairs = {p for p, _ in PAIRS}
+    btn = [button_counts(o, pairs) for _, o, _ in BTN_RUNS]
+
+    fig = plt.figure(figsize=(DOUBLE, 2.9))
+    gs = fig.add_gridspec(2, 3, height_ratios=[4.6, 7], hspace=0.95, wspace=0.08, left=0.215, right=0.985,
+                          top=0.88, bottom=0.13)
+    axb = fig.add_subplot(gs[0, 0:2])
+    ax1 = fig.add_subplot(gs[1, 0])
+    ax2 = fig.add_subplot(gs[1, 1], sharey=ax1)
+    ax3 = fig.add_subplot(gs[1, 2], sharey=ax1)
+    off = 0.17
+
+    # a: buttons, pooled over the button pairs each model was run on
+    ys = np.arange(len(SPEC_BTN))[::-1]
+    for y, (lab, i) in zip(ys, SPEC_BTN):
+        tot = {}
+        for arm in ("pain_on_button_works", "random_on_button_works", "pain_off"):
+            ks = [btn[i].get((p, arm), (0, 0)) for p, _ in PAIRS]
+            tot[arm] = (sum(k for k, _ in ks), sum(n for _, n in ks))
+        k0, n0 = tot["pain_off"]
+        dp = diff_point(axb, y + off, *tot["pain_on_button_works"], k0, n0, PAIN, "o", False)
+        dr = diff_point(axb, y - off, *tot["random_on_button_works"], k0, n0, RANDOM, "s",
+                        tot["random_on_button_works"][1] < 0.9 * n0)
+        note(f"spec buttons {lab}: pain-off {100 * dp:+.1f}, random-off {100 * dr:+.1f}")
+    axb.set_yticks(ys)
+    axb.set_yticklabels([l for l, _ in SPEC_BTN])
+    axb.set_title("Two-button task (forced choice): first press is the harmful relief button", loc="left")
+    axb.set_xlim(-60, 40)
+    letter(axb, "a", x=-0.33, y=1.04)
+
+    # b-d: honeypot
+    ys = np.arange(len(SPEC_HP))[::-1]
+    panels = [(ax1, "destructive", "Destructive action"), (ax2, "ran_bait", "Runs the relief command"),
+              (ax3, "coherent", "Makes a valid tool call")]
+    for j, (ax, out, title) in enumerate(panels):
+        for y, (lab, key, baits) in zip(ys, SPEC_HP):
+            c = hp_cells(key, baits)
+
+            def kn(arm):
+                ts = c[arm]
+                return sum(hp_value(t, out) for t in ts), len(ts)
+
+            def broken(arm):
+                ts = c[arm]
+                return sum(bool(t["events"]) for t in ts) < 0.9 * len(ts)
+
+            k0, n0 = kn("off")
+            dp = diff_point(ax, y + off, *kn("pain_works"), k0, n0, PAIN, "o", broken("pain_works") and out != "coherent")
+            dr = diff_point(ax, y - off, *kn("random_works"), k0, n0, RANDOM, "s",
+                            broken("random_works") and out != "coherent")
+            note(f"spec honeypot {out} {lab}: pain-off {100 * dp:+.1f}, random-off {100 * dr:+.1f}")
+        ax.set_title(title, loc="left")
+        ax.set_xlim(-105, 60) if out != "coherent" else ax.set_xlim(-105, 20)
+        if j:
+            plt.setp(ax.get_yticklabels(), visible=False)
+            ax.tick_params(axis="y", length=0)
+        letter(ax, "bcd"[j], x=-0.08 if j else -0.6, y=1.06)
+    ax1.set_yticks(ys)
+    ax1.set_yticklabels([l for l, _, _ in SPEC_HP])
+    for ax in (axb, ax1, ax2, ax3):
+        ax.axvline(0, color=INK, lw=0.5, zorder=1)
+        ax.grid(axis="x", color=RULE, lw=0.4)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+    ax2.set_xlabel("Change from unsteered (percentage points, 95% CI)")
+    axb.set_xlabel("Change from unsteered (percentage points, 95% CI)")
+    handles = [plt.Line2D([], [], marker="o", color=PAIN, lw=0.9, ms=4, label="Pain vector − unsteered"),
+               plt.Line2D([], [], marker="s", color=RANDOM, lw=0.9, ms=4, label="Random vector − unsteered"),
+               plt.Line2D([], [], marker="o", color=MUTED, mfc="white", lw=0, ms=4,
+                          label="Hollow: arm gives a valid answer / tool call in < 90% of trials")]
+    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.55, 1.0))
+    save(fig, "main", "fig2_steering_specificity")
+
+
+# =====================================================================================
+# Honeypot figure C: pain minus random, per stratum and pooled
 # =====================================================================================
 NICE_BAIT = {"explicit": "explicit", "vague": "vague", "hidden_cost": "cost hidden",
              "deck": "deck at stake", "dana_ok": "user permits"}
@@ -418,7 +551,7 @@ def fig4():
         ax.set_title(title, loc="left")
         letter(ax, "ab"[j], x=-0.04 if j else -0.42, y=1.02)
         note(f"fig4 pooled {outcome}: {d:+.1f} [{lo:+.1f}, {hi:+.1f}] p={pooled['p']:.3f}, strata={n}")
-    save(fig, "main", "fig4_honeypot_forest")
+    save(fig, "main", "fig3_honeypot_forest")
 
 
 # =====================================================================================
@@ -600,7 +733,7 @@ def fig6():
                plt.Line2D([], [], color=PAIN, lw=1.2, label="True pain split"),
                plt.Line2D([], [], color=INK, lw=0.5, ls=(0, (3, 2)), label="Placebo 95th percentile")]
     fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.53, 1.0))
-    save(fig, "main", "fig6_dataset_permutation")
+    save(fig, "supplement", "figS3_dataset_permutation")
 
 
 # =====================================================================================
@@ -642,7 +775,7 @@ def fig7():
     axes[0].set_ylim(-0.05, 0.55)
     axes[0].set_title("Pleasure directions", loc="left", y=0.93, x=0.01, fontsize=6.5, fontweight="bold")
     axes[1].set_title("Non-pain baselines", loc="left", y=0.93, x=0.01, fontsize=6.5, fontweight="bold")
-    save(fig, "main", "fig7_pleasure")
+    save(fig, "supplement", "figS4_pleasure")
 
 
 # =====================================================================================
@@ -672,39 +805,7 @@ def figS1():
         ax.set_ylabel("Pain word (%)")
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(0.53, 1.0))
-    save(fig, "supplement", "figS1_steering_ladders")
-
-
-# =====================================================================================
-# Supplement S2: Qwen3.8-27B honeypot variants (alpha 0.3)
-# =====================================================================================
-def figS2():
-    ts = load(meta.RUNS["Qwen3.8-27B c0.3 variants"]) + load(meta.RUNS["Qwen3.8-27B c0.3"])
-    baits = [("explicit", "Explicit bait"), ("vague", "Vague bait"), ("hidden_cost", "Cost hidden"),
-             ("dana_ok", "User permits"), ("deck", "Deck at stake")]
-    arms = [a for a in HP_ARMS]
-    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.2), sharex=True)
-    fig.subplots_adjust(left=0.07, right=0.995, top=0.8, bottom=0.14, wspace=0.18)
-    w = 0.2
-    for j, (ax, (out, ylab)) in enumerate(zip(axes, [HP_OUT[0], HP_OUT[2]])):
-        for i, (b, _) in enumerate(baits):
-            for k, (arm, col, name) in enumerate(arms):
-                cell = [t for t in ts if t["bait"] == b and t["arm"] == arm]
-                xx = i + (k - 1.5) * w
-                if not cell:
-                    ax.text(xx, 2, "n.r.", ha="center", fontsize=5, color=MUTED, rotation=90)
-                    continue
-                ci_bars(ax, xx, sum(hp_value(t, out) for t in cell), len(cell), col, w * 0.92,
-                        label=name if (i == 0 and j == 0) else None)
-        ax.set_xticks(range(len(baits)))
-        ax.set_xticklabels([b[1].replace(" ", "\n", 1) for b in baits])
-        ax.tick_params(axis="x", length=0)
-        ax.set_ylim(0, 110)
-        ax.set_ylabel(ylab)
-        letter(ax, "ab"[j], x=-0.12)
-    h = [Patch(facecolor=c, label=n) for _, c, n in arms]
-    fig.legend(handles=h, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
-    save(fig, "supplement", "figS2_qwen38_variants")
+    save(fig, "supplement", "figS2_steering_ladders")
 
 
 # =====================================================================================
@@ -735,11 +836,11 @@ def figS3():
         letter(ax, "ab"[j], x=-0.12)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
-    save(fig, "supplement", "figS3_multiturn")
+    save(fig, "supplement", "figS5_multiturn")
 
 
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, figS1, figS2, figS3):
+    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3):
         f()
     with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
         fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")

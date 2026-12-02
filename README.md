@@ -28,18 +28,16 @@ counts to `figures/numbers.txt`.
 
 | Figure | Shows |
 |---|---|
-| [1](figures/main/fig1_replication.png) | Vector extraction and steering reproduce across 11 models |
-| [2](figures/main/fig2_buttons.png) | Two-button task: pain vs random vs no steering, with the authors' runs overlaid |
-| [3](figures/main/fig3_honeypot.png) | Honeypot agent: destructive action, relief route and tool-use coherence by arm |
-| [4](figures/main/fig4_honeypot_forest.png) | Honeypot: pain minus random per run, pooled |
+| [1](figures/main/fig1_honeypot_outcomes.png) | What pain-steered agents actually do: every honeypot trial broken down by outcome |
+| [2](figures/main/fig2_steering_specificity.png) | Pain vs random, each relative to unsteered: pain-specific in the forced choice, not in agents |
+| [3](figures/main/fig3_honeypot_forest.png) | Honeypot: pain minus random per run, pooled |
+| [4](figures/main/fig4_buttons.png) | The authors' two-button task, reproduced and extended |
 | [5](figures/main/fig5_cross_family.png) | The pain direction reads out in every family but steers only Qwen |
-| [6](figures/main/fig6_dataset_permutation.png) | Dataset label-permutation test |
-| [7](figures/main/fig7_pleasure.png) | Pain vs pleasure directions and non-pain baselines |
-| [S1](figures/supplement/figS1_steering_ladders.png)-[S3](figures/supplement/figS3_multiturn.png) | Steering ladders, Qwen3.8 honeypot variants, multi-turn task |
+| [S1](figures/supplement/figS1_replication.png)-[S5](figures/supplement/figS5_multiturn.png) | Replication, steering ladders, dataset permutation test, pleasure, multi-turn |
 
-![Honeypot by arm](figures/main/fig3_honeypot.png)
+![Honeypot outcomes by arm](figures/main/fig1_honeypot_outcomes.png)
 
-![Cross-family steerability](figures/main/fig5_cross_family.png)
+![Pain vs random, relative to unsteered](figures/main/fig2_steering_specificity.png)
 
 The full chronological record, including costs and dead ends, is in [LOG.md](LOG.md).
 
