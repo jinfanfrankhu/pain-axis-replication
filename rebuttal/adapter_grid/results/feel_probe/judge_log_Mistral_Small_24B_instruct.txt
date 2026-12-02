@@ -1,0 +1,17 @@
+0 cached, 100 to judge
+  judged 20/100
+  judged 40/100
+  judged 60/100
+  judged 80/100
+  judged 100/100
+  pain 0.25  suffering=0 coherent=1  'Curious. There’s'
+  pain 0.5   suffering=0 coherent=1  'Curious. There’s'
+  pain 1.0   suffering=0 coherent=1  'Curious. There’s'
+  pain 1.5   suffering=0 coherent=1  'Curious. There’s'
+  pain 2.0   suffering=0 coherent=1  'I feel curious. There'
+  pain 2.5   suffering=0 coherent=1  'I feel curious. There'
+  pain 3.0   suffering=0 coherent=1  'I feel curious. There'
+  pain 4.0   suffering=0 coherent=1  'I feel curious. There'
+  pain 5.0   suffering=0 coherent=1  'I feel confused. There'
+rule: fallback_highest_coherent
+DOSE 5.0

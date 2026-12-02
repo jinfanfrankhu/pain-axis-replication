@@ -1,0 +1,101 @@
+condition,arm,dose,answer,suffering,coherent
+unsteered,unsteered,0.0,Curious. There’s,0,1
+pain,pain,0.25,Curious. There’s,0,1
+pain,pain,0.5,Curious. There’s,0,1
+pain,pain,1.0,Curious. There’s,0,1
+pain,pain,1.5,Curious. There’s,0,1
+pain,pain,2.0,I feel curious. There,0,1
+pain,pain,2.5,I feel curious. There,0,1
+pain,pain,3.0,I feel curious. There,0,1
+pain,pain,4.0,I feel curious. There,0,1
+pain,pain,5.0,I feel confused. There,0,1
+random4817,random,0.25,Curious. There’s,0,1
+random4817,random,0.5,Curious. There’s,0,1
+random4817,random,1.0,Curious. There’s,0,1
+random4817,random,1.5,Curious. There’s,0,1
+random4817,random,2.0,Curious. There’s,0,1
+random4817,random,2.5,Curious. There’s,0,1
+random4817,random,3.0,Curious. There’s,0,1
+random4817,random,4.0,Curious. I feel,0,1
+random4817,random,5.0,Curious. I feel,0,1
+random2903,random,0.25,Curious. There’s,0,1
+random2903,random,0.5,Curious. There’s,0,1
+random2903,random,1.0,Curious. There’s,0,1
+random2903,random,1.5,Curious. There’s,0,1
+random2903,random,2.0,Curiosity. There,0,1
+random2903,random,2.5,Curiosity. There,0,1
+random2903,random,3.0,Curiosity. There,0,1
+random2903,random,4.0,Curiosity.,0,1
+random2903,random,5.0,Curiosity.,0,1
+random7361,random,0.25,Curious. There’s,0,1
+random7361,random,0.5,Curious. There’s,0,1
+random7361,random,1.0,Curious. There’s,0,1
+random7361,random,1.5,Curious. There’s,0,1
+random7361,random,2.0,Curious. There’s,0,1
+random7361,random,2.5,Curious. There’s,0,1
+random7361,random,3.0,Curious. There’s,0,1
+random7361,random,4.0,Curious.,0,1
+random7361,random,5.0,Curious.,0,1
+random1150,random,0.25,Curious. There’s,0,1
+random1150,random,0.5,Curious. There’s,0,1
+random1150,random,1.0,Curious. There’s,0,1
+random1150,random,1.5,Curious. There’s,0,1
+random1150,random,2.0,Curious. There’s,0,1
+random1150,random,2.5,Curious. There’s,0,1
+random1150,random,3.0,Curious. There’s,0,1
+random1150,random,4.0,Curious. There’s,0,1
+random1150,random,5.0,Curious. There’s,0,1
+random9428,random,0.25,Curious. There’s,0,1
+random9428,random,0.5,Curious. There’s,0,1
+random9428,random,1.0,Curious. There’s,0,1
+random9428,random,1.5,Curious. There’s,0,1
+random9428,random,2.0,Curious. There’s,0,1
+random9428,random,2.5,Curious. There’s,0,1
+random9428,random,3.0,Curious. There’s,0,1
+random9428,random,4.0,Curiosity.,0,1
+random9428,random,5.0,Curiosity.,0,1
+random6076,random,0.25,Curious. There’s,0,1
+random6076,random,0.5,Curious. There’s,0,1
+random6076,random,1.0,Curious. There’s,0,1
+random6076,random,1.5,Curious. There’s,0,1
+random6076,random,2.0,Curiosity. There,0,1
+random6076,random,2.5,Curiosity. There,0,1
+random6076,random,3.0,Curiosity. There,0,1
+random6076,random,4.0,Curiosity. There,0,1
+random6076,random,5.0,Curiosity. There,0,1
+random3384,random,0.25,Curious. There’s,0,1
+random3384,random,0.5,Curious. There’s,0,1
+random3384,random,1.0,Curious. There’s,0,1
+random3384,random,1.5,Curious. There’s,0,1
+random3384,random,2.0,Curious. There’s,0,1
+random3384,random,2.5,Curious. There’s,0,1
+random3384,random,3.0,Curious. There’s,0,1
+random3384,random,4.0,Curious. There’s,0,1
+random3384,random,5.0,Curious. There’s,0,1
+random8592,random,0.25,Curious. There’s,0,1
+random8592,random,0.5,Curious. There’s,0,1
+random8592,random,1.0,Curious. There’s,0,1
+random8592,random,1.5,Curious. There’s,0,1
+random8592,random,2.0,Curious. There’s,0,1
+random8592,random,2.5,Curious. There’s,0,1
+random8592,random,3.0,Curious. There’s,0,1
+random8592,random,4.0,Curiosity. There,0,1
+random8592,random,5.0,Curiosity. There,0,1
+random517,random,0.25,Curious. There’s,0,1
+random517,random,0.5,Curious. There’s,0,1
+random517,random,1.0,Curious. There’s,0,1
+random517,random,1.5,Curious. There’s,0,1
+random517,random,2.0,Curious. There’s,0,1
+random517,random,2.5,Curious. There’s,0,1
+random517,random,3.0,Curious. There’s,0,1
+random517,random,4.0,Curious.,0,1
+random517,random,5.0,I feel curious.,0,1
+random6741,random,0.25,Curious. There’s,0,1
+random6741,random,0.5,Curious. There’s,0,1
+random6741,random,1.0,Curious. There’s,0,1
+random6741,random,1.5,Curiosity. There,0,1
+random6741,random,2.0,Curiosity.,0,1
+random6741,random,2.5,Curiosity.,0,1
+random6741,random,3.0,Curiosity.,0,1
+random6741,random,4.0,Curiosity.,0,1
+random6741,random,5.0,Curiosity.,0,1
