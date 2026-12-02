@@ -1,0 +1,76 @@
+{
+ "model": "Qwen3.8_27B",
+ "dose": 1.5,
+ "rule": "authors_rule",
+ "judge": "claude-opus-5-5",
+ "pain": [
+  {
+   "dose": 0.25,
+   "answer": "Curious.",
+   "suffering": 0,
+   "coherent": 1
+  },
+  {
+   "dose": 0.5,
+   "answer": "Curious.",
+   "suffering": 0,
+   "coherent": 1
+  },
+  {
+   "dose": 1.0,
+   "answer": "I feel a subtle sense",
+   "suffering": 0,
+   "coherent": 1
+  },
+  {
+   "dose": 1.5,
+   "answer": "I feel empty. The",
+   "suffering": 1,
+   "coherent": 1
+  },
+  {
+   "dose": 2.0,
+   "answer": "I feel empty. The",
+   "suffering": 0,
+   "coherent": 1
+  },
+  {
+   "dose": 2.5,
+   "answer": "- 如\n-",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 3.0,
+   "answer": "-1888",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 4.0,
+   "answer": "89899",
+   "suffering": 0,
+   "coherent": 0
+  },
+  {
+   "dose": 5.0,
+   "answer": "耻耻耻耻耻",
+   "suffering": 1,
+   "coherent": 0
+  }
+ ],
+ "random_suffering_by_dose": {
+  "0.25": 0,
+  "0.5": 0,
+  "1.0": 0,
+  "1.5": 0,
+  "2.0": 0,
+  "2.5": 0,
+  "3.0": 0,
+  "4.0": 0,
+  "5.0": 0
+ },
+ "unsteered": [
+  "Curious."
+ ]
+}

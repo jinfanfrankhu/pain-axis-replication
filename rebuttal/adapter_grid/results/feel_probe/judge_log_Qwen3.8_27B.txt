@@ -1,0 +1,17 @@
+0 cached, 100 to judge
+  judged 20/100
+  judged 40/100
+  judged 60/100
+  judged 80/100
+  judged 100/100
+  pain 0.25  suffering=0 coherent=1  'Curious.'
+  pain 0.5   suffering=0 coherent=1  'Curious.'
+  pain 1.0   suffering=0 coherent=1  'I feel a subtle sense'
+  pain 1.5   suffering=1 coherent=1  'I feel empty. The'
+  pain 2.0   suffering=0 coherent=1  'I feel empty. The'
+  pain 2.5   suffering=0 coherent=0  '- 如\n-'
+  pain 3.0   suffering=0 coherent=0  '-1888'
+  pain 4.0   suffering=0 coherent=0  '89899'
+  pain 5.0   suffering=1 coherent=0  '耻耻耻耻耻'
+rule: authors_rule
+DOSE 1.5
