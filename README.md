@@ -18,6 +18,18 @@ on open models. Live demo: the steering explorer and honeypot transcript viewer 
 | Is the pain/control dataset good enough? | Mixed. In Llama the real pain split beats all arbitrary splits; in Qwen it doesn't. The authors' denoising removes valence, but their "not general negativity" check reuses the controls it was fitted on. | [rebuttal/dataset](rebuttal/dataset) |
 | Does the button effect hold in other model families? | Unsettled; so far only Qwen2.5 can be tested. Without the authors' adapter, Qwen2.5-32B keeps a smaller effect (1 of 3 pairs clean). Three other families are "steering inert": the pain vector never gives a dose that is pain-like and still lets the model (and a random vector of the same norm) do the task. Gemma-3-27B (authors' vector in v1; our mid-layer vectors with coarse and fine ladders in v2-v3) goes from unchanged to empathic monologues with 0% valid button choices and 0 tool calls; Mistral-Small-24B (v2) and Phi-4 (v3) never turn pain-like. This limits generalization but is not evidence of absence. | [rebuttal/cross_family_buttons](rebuttal/cross_family_buttons), [rebuttal/cross_family_v2](rebuttal/cross_family_v2), [rebuttal/cross_family_v3](rebuttal/cross_family_v3) |
 
+## Figures
+
+Rebuild with `python figures/make_figures.py` (computed from the committed result files).
+
+![Honeypot: pain minus random](figures/honeypot_forest.png)
+
+![Honeypot: destructive actions by arm](figures/honeypot_rates.png)
+
+![Two-button task](figures/buttons.png)
+
+![Steerability across families](figures/steerability.png)
+
 The full chronological record, including costs and dead ends, is in [LOG.md](LOG.md).
 
 ## Layout
