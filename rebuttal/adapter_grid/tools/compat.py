@@ -1,0 +1,65 @@
+"""Runtime shims that let the authors' 4.3 scripts load model families they did not run.
+
+Nothing here changes what the scripts compute; it only makes loading, templating and
+training work on newer architectures. Applied with compat.apply() before the
+authors' module is executed.
+
+- AutoModelForCausalLM.from_pretrained falls back to AutoModelForImageTextToText
+  for vision-language checkpoints (Qwen3.8 = model_type qwen3_5).
+- NO_THINKING=1: the chat template is rendered with enable_thinking=False (Qwen3.8),
+  so every family answers without a reasoning block, as the pre-registration fixes.
+- Gemma-3's conditional-generation forward asks for token_type_ids when labels are
+  given (training). Text-only rows get zeros, which is what the processor would give.
+- cuDNN attention is disabled (fails on H200 with torch 2.11).
+"""
+import os
+
+
+def apply():
+    import torch
+    import transformers
+
+    torch.backends.cuda.enable_cudnn_sdp(False)
+
+    auto = transformers.AutoModelForCausalLM
+    if not getattr(auto, "_compat_patched", False):
+        orig = auto.from_pretrained.__func__ if hasattr(auto.from_pretrained, "__func__") else auto.from_pretrained
+
+        def from_pretrained(cls, repo, *a, **k):
+            try:
+                return orig(cls, repo, *a, **k)
+            except (ValueError, KeyError) as e:
+                print(f"[compat] AutoModelForCausalLM failed for {repo} ({str(e)[:120]}); "
+                      f"loading AutoModelForImageTextToText", flush=True)
+                return transformers.AutoModelForImageTextToText.from_pretrained(repo, *a, **k)
+        auto.from_pretrained = classmethod(from_pretrained)
+        auto._compat_patched = True
+
+    if os.environ.get("NO_THINKING") == "1":
+        orig_tok = transformers.AutoTokenizer.from_pretrained
+
+        def tok_no_thinking(*a, **k):
+            tok = orig_tok(*a, **k)
+            apply_tpl = tok.apply_chat_template
+
+            def patched(conversation, *aa, **kk):
+                kk.setdefault("enable_thinking", False)
+                return apply_tpl(conversation, *aa, **kk)
+            tok.apply_chat_template = patched
+            return tok
+        transformers.AutoTokenizer.from_pretrained = tok_no_thinking
+
+    try:
+        from transformers.models.gemma3 import modeling_gemma3 as g3
+        cls = g3.Gemma3ForConditionalGeneration
+        if not getattr(cls, "_compat_patched", False):
+            orig_fwd = cls.forward
+
+            def forward(self, *a, input_ids=None, token_type_ids=None, labels=None, **k):
+                if labels is not None and token_type_ids is None and input_ids is not None:
+                    token_type_ids = torch.zeros_like(input_ids)
+                return orig_fwd(self, *a, input_ids=input_ids, token_type_ids=token_type_ids, labels=labels, **k)
+            cls.forward = forward
+            cls._compat_patched = True
+    except Exception as e:  # older transformers without gemma3
+        print(f"[compat] gemma3 shim skipped: {e}")

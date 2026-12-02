@@ -62,7 +62,13 @@ if unknown:
 
 m.FINETUNES = Path("work/finetunes")
 m.RESULTS_DIR = Path(os.environ.get("VEC_ROOT", "work/vectors"))
-m.OUT_DIR = Path("replication/4.3_buttons/results")
+m.OUT_DIR = Path(os.environ.get("SELFMED_OUT_ADAPTER") or "replication/4.3_buttons/results")
+# rebuttal/adapter_grid: COMPAT=1 loads its shims (VLM fallback, NO_THINKING=1 for
+# Qwen3.8, Gemma-3 token_type_ids) before any model is built.
+if os.environ.get("COMPAT"):
+    sys.path.insert(0, "rebuttal/adapter_grid/tools")
+    import compat
+    compat.apply()
 m.RUN.update(menu=False, models=[name], pairs=pairs,
              pilot=bool(os.environ.get("PILOT")),
              pilot_scenarios=int(os.environ.get("PILOT") or 2))
@@ -77,6 +83,8 @@ EXTRA_MODELS = [
     ("mistralai/Mistral-Small-24B-Instruct-2501", "Mistral_Small_24B_instruct", 20, 1.0, "none", 128),
     # cross_family_v3: layer and coefficient set with STEER_LAYER / COEFF.
     ("microsoft/phi-4", "Phi_4", 20, 1.0, "none", 128),
+    # adapter_grid: Qwen3.8 (XML tool calls, but the button task is answered in text).
+    ("Qwen/Qwen3.8-27B", "Qwen3.8_27B", 38, 1.0, "none", 64),
 ]
 m.MODELS = m.MODELS + EXTRA_MODELS
 if os.environ.get("BATCH_ROWS") or os.environ.get("COEFF") or os.environ.get("STEER_LAYER"):
