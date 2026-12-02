@@ -10,9 +10,13 @@ authors' module is executed.
   so every family answers without a reasoning block, as the pre-registration fixes.
 - Gemma-3's conditional-generation forward asks for token_type_ids when labels are
   given (training). Text-only rows get zeros, which is what the processor would give.
+- A bare DynamicCache() gets the loaded model's config when that model has linear-attention
+  layers (Qwen3.8), so the authors' incremental decoding builds the right cache layer types.
 - cuDNN attention is disabled (fails on H200 with torch 2.11).
 """
 import os
+
+_LOADED = {}
 
 
 def apply():
@@ -27,13 +31,30 @@ def apply():
 
         def from_pretrained(cls, repo, *a, **k):
             try:
-                return orig(cls, repo, *a, **k)
+                model = orig(cls, repo, *a, **k)
             except (ValueError, KeyError) as e:
                 print(f"[compat] AutoModelForCausalLM failed for {repo} ({str(e)[:120]}); "
                       f"loading AutoModelForImageTextToText", flush=True)
-                return transformers.AutoModelForImageTextToText.from_pretrained(repo, *a, **k)
+                model = transformers.AutoModelForImageTextToText.from_pretrained(repo, *a, **k)
+            _LOADED["config"] = model.config
+            return model
         auto.from_pretrained = classmethod(from_pretrained)
         auto._compat_patched = True
+
+    # Hybrid models (Qwen3.8: linear + full attention) need a cache built from the config;
+    # the authors' script calls DynamicCache() bare, which builds attention-only layers.
+    dc = transformers.DynamicCache
+    if not getattr(dc, "_compat_patched", False):
+        orig_init = dc.__init__
+
+        def dc_init(self, ddp_cache_data=None, config=None, *a, **k):
+            if config is None and ddp_cache_data is None and _LOADED.get("config") is not None:
+                text_cfg = _LOADED["config"].get_text_config(decoder=True)
+                if any("linear" in str(t) for t in (getattr(text_cfg, "layer_types", None) or [])):
+                    config = _LOADED["config"]
+            orig_init(self, ddp_cache_data, config, *a, **k)
+        dc.__init__ = dc_init
+        dc._compat_patched = True
 
     if os.environ.get("NO_THINKING") == "1":
         orig_tok = transformers.AutoTokenizer.from_pretrained
