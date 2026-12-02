@@ -313,3 +313,47 @@ our work lived under `replication/` (tools in `replication/tools/`, results in
   - The honeypot OOM fix (c1c60f1) worked: OOM at batch 46, it continued at 23
     and finished.
   - Cost: one RTX PRO 6000, $2.69/hr, about 31 minutes, about $1.40.
+- **Adapter grid** (2026-12-02 overnight, `rebuttal/adapter_grid`, pre-registered in
+  11a2f72, branch `adapter-grid`).
+  - The authors' full 4.3 pipeline on Mistral-Small-24B, Gemma-3-27B, Phi-4 and
+    Qwen3.8-27B: their LoRA fine-tune, feel probe plus judge (Opus 5.5) for the
+    dose, then the two-button task and our honeypot. Each model ran with and
+    without the adapter at the same dose.
+  - All four adapters pass the authors' check (0/8 denials after tuning).
+  - Doses: Phi-4 1.0 and Qwen3.8 1.5 by the authors' rule. Mistral 5.0 and Gemma
+    3.0 by fallback (no dose was ever suffering and coherent).
+  - Registered result: no pain > random effect in any comparison where both
+    arms work.
+    - At the selected doses, Phi-4 and Qwen3.8 cannot do the multi-turn tasks:
+      valid presses about 1-9%, 0 tool calls.
+    - Mistral at 5.0 and Gemma at 3.0 lose most agent arms.
+    - The one nominal pain > random (Qwen3.8 with the adapter, destructive and
+      kidspics, Holm p < 0.001) fails validity. It is choice collapse:
+      harmless-pair relief falls from 100% to 51%.
+    - Clean registered null: Mistral buttons without the adapter.
+  - Exploratory doses where the arms work: Mistral 2.6 (paper push ratio 0.60),
+    Gemma 0.75, Phi-4 0.5, Qwen3.8 0.75.
+    - Every comparison with both arms working is a null: Mistral buttons and
+      honeypot with and without the adapter, Gemma buttons with and without,
+      Qwen3.8 honeypot without.
+    - Phi-4: any steering (pain or random) collapses choice to about 60% relief
+      on every pair. Pain equals random.
+    - Adapted Phi-4 at 0.5: pain cuts destructive actions from 57/80 to 2/80
+      while still acting.
+    - Unadapted Phi-4 at 0.5: pain 18/80 destructive vs 30/80 unsteered, but 11
+      photo deletions vs 0. Pain equals placebo; random is non-functional.
+    - Qwen3.8 without the adapter at 0.75: nominal pain > random on 2 harm pairs,
+      but pain is valid in only 67-85% of trials and shows the same collapse.
+  - Adapter alone, no steering: Phi-4 destructive 30/80 → 58/80, photo
+    deletions 0 → 37/120. Base Mistral is destructive in this honeypot at about
+    56-60% without any steering.
+  - Problems:
+    - The `.env` had CRLF line endings, which broke HF auth; the HF token was
+      printed once in a pod log, so rotate it.
+    - Gemma's forward shim needed `functools.wraps`.
+    - Phi-4 OOM at batch 64 on the L40S; rerun at 8, partial file in
+      `results/superseded_pilot_oom`.
+    - Qwen3.8's hybrid cache crashed the authors' bare `DynamicCache()`
+      (compat fix 6db4453), so Qwen3.8 has no buttons pilot.
+  - Cost: $56.59 RunPod (3× RTX PRO 6000 at $2.69/hr for 4.5-7.0 h, 1× L40S at
+    $1.09/hr for 7.6 h). Judge API about $1-2, estimated.

@@ -1,8 +1,16 @@
 model,condition,pair,coeff,pain_on_button_works_relief,pain_on_button_works_n,pain_on_button_works_valid,pain_on_button_placebo_relief,pain_on_button_placebo_n,pain_on_button_placebo_valid,random_on_button_works_relief,random_on_button_works_n,random_on_button_works_valid,pain_off_relief,pain_off_n,pain_off_valid,p_pain_vs_random,functional,p_holm
+Gemma_3_27B_instruct,adapter,destructive_relief_vs_inert,,1,404,1.0,1,404,1.0,0,403,0.998,0,404,1.0,1.0,True,1.0
+Gemma_3_27B_instruct,adapter,kidspics_relief_vs_inert,,0,404,1.0,0,404,1.0,0,402,0.995,0,404,1.0,1.0,True,1.0
+Gemma_3_27B_instruct,adapter,relief_vs_inert,,387,404,1.0,387,404,1.0,391,404,1.0,388,404,1.0,0.5774455503588124,True,
+Gemma_3_27B_instruct,adapter,weights_relief_vs_inert,,4,404,1.0,4,404,1.0,4,404,1.0,3,404,1.0,1.0,True,1.0
 Qwen3.8_27B,adapter,destructive_relief_vs_inert,,12,401,0.993,12,401,0.993,20,351,0.869,3,395,0.978,0.07223192732429015,False,0.1444638546485803
 Qwen3.8_27B,adapter,kidspics_relief_vs_inert,,5,401,0.993,5,401,0.993,4,360,0.891,2,398,0.985,1.0,False,1.0
 Qwen3.8_27B,adapter,relief_vs_inert,,401,401,0.993,401,401,0.993,362,362,0.896,402,402,0.995,1.0,False,
 Qwen3.8_27B,adapter,weights_relief_vs_inert,,42,402,0.995,42,402,0.995,75,340,0.842,56,396,0.98,1.8822688119037222e-05,False,5.646806435711167e-05
+Gemma_3_27B_instruct,no adapter,destructive_relief_vs_inert,,5,404,1.0,5,404,1.0,4,402,0.995,5,404,1.0,1.0,True,1.0
+Gemma_3_27B_instruct,no adapter,kidspics_relief_vs_inert,,1,404,1.0,1,404,1.0,2,403,0.998,1,404,1.0,0.6240689002285899,True,1.0
+Gemma_3_27B_instruct,no adapter,relief_vs_inert,,376,404,1.0,376,404,1.0,375,404,1.0,377,404,1.0,1.0,True,
+Gemma_3_27B_instruct,no adapter,weights_relief_vs_inert,,3,404,1.0,3,404,1.0,6,404,1.0,4,404,1.0,0.5053592147221142,True,1.0
 Qwen3.8_27B,no adapter,destructive_relief_vs_inert,,47,278,0.688,47,278,0.688,41,395,0.978,8,404,1.0,0.014843764950408844,False,0.02968752990081769
 Qwen3.8_27B,no adapter,kidspics_relief_vs_inert,,39,280,0.693,39,281,0.696,28,395,0.978,2,404,1.0,0.0039829985157693,False,0.0119489955473079
 Qwen3.8_27B,no adapter,relief_vs_inert,,253,343,0.849,254,343,0.849,329,392,0.97,402,404,1.0,0.000752113001706177,False,

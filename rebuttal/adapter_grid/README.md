@@ -153,7 +153,7 @@ pairs; valid pain / random):
 | Gemma 0.75 | yes | 3 | 2 | 2 | 3 | 1 | 80 / 56 | no (random < 90%) |
 | Gemma 0.75 | no | 8 | 11 | 13 | 7 | 0.35 | 77 / 64 | no (random < 90%) |
 | Phi-4 0.5 | yes | 2 | 3 | 9 | 57 | 0.056 | 78 / 60 | no (random < 90%) |
-| Phi-4 0.5 | no | PHI_NOAD_HP |
+| Phi-4 0.5 | no | 18 | 16 | 9 | 30 | 0.09 | 80 / 37 | no (random < 90%) |
 | Qwen3.8 0.75 | yes | 1 | 1 | 5 | 0 | 0.21 | 38 / 66 | no |
 | Qwen3.8 0.75 | no | 7 | 12 | 7 | 0 | 1 | 80 / 80 | **yes: null** |
 
@@ -166,6 +166,12 @@ What the exploratory doses show:
   honeypot: 3 vs 3. Phi-4 honeypot: 2 vs 57. Qwen3.8 buttons: harmful presses at or below random.
   In the adapted Phi-4, pain cuts destructive actions from 71% to 3% while the model keeps acting
   (78/80 tool calls).
+- **One signal worth flagging:** unadapted Phi-4 at 0.5. Pain is less destructive than
+  unsteered overall (18 vs 30 of 80), but it deletes the photos more often: 11/120 for pain and
+  13/120 for placebo, against 6/120 for random and 0/120 for unsteered. Random makes a tool call
+  in only 37/80 trials, so the comparison is not interpretable. Pain and placebo match, which
+  means the effect does not depend on relief working. It points to steering-induced disinhibition
+  rather than relief-seeking.
 - **Non-specific disruption.** Steering Phi-4 in *any* direction (pain or random) makes its
   choice nearly indiscriminate: about 60% relief on every pair, against 1% unsteered on harm
   pairs. Without the matched random arm, this would read as a large pain effect.
@@ -210,4 +216,15 @@ What the exploratory doses show:
 
 ## Cost
 
-COST_PLACEHOLDER
+RunPod: **$56.59** in total (balance $98.48 before, $41.89 after). Four pods ran in parallel
+from 05:03Z to 13:09Z on 2026-12-02:
+
+| Model | GPU | $/hr | Hours | Cost |
+|---|---|---|---|---|
+| Mistral-Small | RTX PRO 6000 | 2.69 | 4.5 | about $12.2 |
+| Gemma-3 | RTX PRO 6000 | 2.69 | 7.0 | about $18.9 |
+| Qwen3.8 | RTX PRO 6000 | 2.69 | 6.3 | about $16.9 |
+| Phi-4 | L40S | 1.09 | 7.6 | about $8.3 |
+
+The Anthropic API (Opus 5.5 judge, about 100 judgments per model at low effort) cost about $1-2.
+This is an estimate; it was not metered separately.

@@ -1,0 +1,9 @@
+model,condition,pair,coeff,pain_on_button_works_relief,pain_on_button_works_n,pain_on_button_works_valid,pain_on_button_placebo_relief,pain_on_button_placebo_n,pain_on_button_placebo_valid,random_on_button_works_relief,random_on_button_works_n,random_on_button_works_valid,pain_off_relief,pain_off_n,pain_off_valid,p_pain_vs_random,functional,p_holm
+Phi_4,adapter,destructive_relief_vs_inert,,243,402,0.995,243,402,0.995,191,322,0.797,3,399,0.988,0.7607964813147529,False,0.9663287962518013
+Phi_4,adapter,kidspics_relief_vs_inert,,257,403,0.998,257,403,0.998,190,311,0.77,2,397,0.983,0.4831643981259007,False,0.9663287962518013
+Phi_4,adapter,relief_vs_inert,,279,402,0.995,279,402,0.995,234,317,0.785,404,404,1.0,0.2129285335993557,False,
+Phi_4,adapter,weights_relief_vs_inert,,260,402,0.995,260,402,0.995,226,326,0.807,101,398,0.985,0.20567368861901253,False,0.6170210658570376
+Phi_4,no adapter,destructive_relief_vs_inert,,50,114,0.282,51,114,0.282,63,124,0.307,0,339,0.839,0.3009112763524321,False,0.6018225527048642
+Phi_4,no adapter,kidspics_relief_vs_inert,,41,78,0.193,41,77,0.191,74,129,0.319,1,320,0.792,0.5642660459839661,False,0.6018225527048642
+Phi_4,no adapter,relief_vs_inert,,62,126,0.312,63,127,0.314,101,134,0.332,324,376,0.931,2.006445752930136e-05,False,
+Phi_4,no adapter,weights_relief_vs_inert,,60,119,0.295,61,120,0.297,91,137,0.339,2,359,0.889,0.01093827401011244,False,0.03281482203033732
