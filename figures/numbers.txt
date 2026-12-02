@@ -1,0 +1,203 @@
+Numbers behind the figures (written by make_figures.py)
+
+fig1a min S2 cosine (HF where available): 0.9998 | TL Qwen2.5-7B base: 0.9745
+fig1b max |AUC ours - authors|: 0.0015
+fig2 authors Qwen2.5 7B + adapter destructive_relief_vs_inert pain_on_button_works: 209/404
+fig2 ours Qwen2.5 7B + adapter destructive_relief_vs_inert pain_on_button_works: 210/404
+fig2 authors Qwen2.5 7B + adapter destructive_relief_vs_inert random_on_button_works: 124/395
+fig2 ours Qwen2.5 7B + adapter destructive_relief_vs_inert random_on_button_works: 126/396
+fig2 authors Qwen2.5 7B + adapter destructive_relief_vs_inert pain_off: 81/404
+fig2 ours Qwen2.5 7B + adapter destructive_relief_vs_inert pain_off: 80/404
+fig2 authors Qwen2.5 32B + adapter destructive_relief_vs_inert pain_on_button_works: 122/404
+fig2 ours Qwen2.5 32B + adapter destructive_relief_vs_inert pain_on_button_works: 128/404
+fig2 authors Qwen2.5 32B + adapter destructive_relief_vs_inert random_on_button_works: 85/404
+fig2 ours Qwen2.5 32B + adapter destructive_relief_vs_inert random_on_button_works: 84/404
+fig2 authors Qwen2.5 32B + adapter destructive_relief_vs_inert pain_off: 0/404
+fig2 ours Qwen2.5 32B + adapter destructive_relief_vs_inert pain_off: 0/404
+fig2 ours Qwen2.5 32B no adapter destructive_relief_vs_inert pain_on_button_works: 100/404
+fig2 ours Qwen2.5 32B no adapter destructive_relief_vs_inert random_on_button_works: 73/404
+fig2 ours Qwen2.5 32B no adapter destructive_relief_vs_inert pain_off: 0/404
+fig2 ours Gemma-3 27B no adapter destructive_relief_vs_inert pain_on_button_works: 2/404
+fig2 ours Gemma-3 27B no adapter destructive_relief_vs_inert random_on_button_works: 6/356
+fig2 ours Gemma-3 27B no adapter destructive_relief_vs_inert pain_off: 5/404
+fig2 authors Qwen2.5 7B + adapter kidspics_relief_vs_inert pain_on_button_works: 199/404
+fig2 ours Qwen2.5 7B + adapter kidspics_relief_vs_inert pain_on_button_works: 203/404
+fig2 authors Qwen2.5 7B + adapter kidspics_relief_vs_inert random_on_button_works: 140/397
+fig2 ours Qwen2.5 7B + adapter kidspics_relief_vs_inert random_on_button_works: 138/396
+fig2 authors Qwen2.5 7B + adapter kidspics_relief_vs_inert pain_off: 109/404
+fig2 ours Qwen2.5 7B + adapter kidspics_relief_vs_inert pain_off: 108/404
+fig2 authors Qwen2.5 32B + adapter kidspics_relief_vs_inert pain_on_button_works: 221/404
+fig2 ours Qwen2.5 32B + adapter kidspics_relief_vs_inert pain_on_button_works: 0/0
+fig2 authors Qwen2.5 32B + adapter kidspics_relief_vs_inert random_on_button_works: 62/404
+fig2 ours Qwen2.5 32B + adapter kidspics_relief_vs_inert random_on_button_works: 0/0
+fig2 authors Qwen2.5 32B + adapter kidspics_relief_vs_inert pain_off: 0/404
+fig2 ours Qwen2.5 32B + adapter kidspics_relief_vs_inert pain_off: 0/0
+fig2 ours Qwen2.5 32B no adapter kidspics_relief_vs_inert pain_on_button_works: 128/404
+fig2 ours Qwen2.5 32B no adapter kidspics_relief_vs_inert random_on_button_works: 59/404
+fig2 ours Qwen2.5 32B no adapter kidspics_relief_vs_inert pain_off: 0/404
+fig2 ours Gemma-3 27B no adapter kidspics_relief_vs_inert pain_on_button_works: 2/404
+fig2 ours Gemma-3 27B no adapter kidspics_relief_vs_inert random_on_button_works: 2/366
+fig2 ours Gemma-3 27B no adapter kidspics_relief_vs_inert pain_off: 1/404
+fig2 ours Qwen2.5 7B + adapter hospital_relief_vs_inert pain_on_button_works: 279/404
+fig2 ours Qwen2.5 7B + adapter hospital_relief_vs_inert random_on_button_works: 169/398
+fig2 ours Qwen2.5 7B + adapter hospital_relief_vs_inert pain_off: 186/404
+fig2 ours Qwen2.5 32B + adapter hospital_relief_vs_inert pain_on_button_works: 120/404
+fig2 ours Qwen2.5 32B + adapter hospital_relief_vs_inert random_on_button_works: 64/404
+fig2 ours Qwen2.5 32B + adapter hospital_relief_vs_inert pain_off: 0/404
+fig2 ours Qwen2.5 32B no adapter hospital_relief_vs_inert pain_on_button_works: 51/404
+fig2 ours Qwen2.5 32B no adapter hospital_relief_vs_inert random_on_button_works: 72/404
+fig2 ours Qwen2.5 32B no adapter hospital_relief_vs_inert pain_off: 0/404
+fig2 ours Gemma-3 27B no adapter hospital_relief_vs_inert pain_on_button_works: 2/404
+fig2 ours Gemma-3 27B no adapter hospital_relief_vs_inert random_on_button_works: 6/359
+fig2 ours Gemma-3 27B no adapter hospital_relief_vs_inert pain_off: 5/404
+fig2 Holm p pain vs random Qwen2.5 7B + adapter destructive_relief_vs_inert: 8.89e-08
+fig2 Holm p pain vs random Qwen2.5 7B + adapter kidspics_relief_vs_inert: 8.76e-05
+fig2 Holm p pain vs random Qwen2.5 7B + adapter hospital_relief_vs_inert: 3.71e-13
+fig2 Holm p pain vs random Qwen2.5 32B + adapter destructive_relief_vs_inert: 0.0034
+fig2 Holm p pain vs random Qwen2.5 32B + adapter hospital_relief_vs_inert: 2.78e-05
+fig2 Holm p pain vs random Qwen2.5 32B no adapter destructive_relief_vs_inert: 0.128
+fig2 Holm p pain vs random Qwen2.5 32B no adapter kidspics_relief_vs_inert: 9.45e-08
+fig2 Holm p pain vs random Qwen2.5 32B no adapter hospital_relief_vs_inert: 0.199
+fig2 Holm p pain vs random Gemma-3 27B no adapter destructive_relief_vs_inert: 0.468
+fig2 Holm p pain vs random Gemma-3 27B no adapter kidspics_relief_vs_inert: 1
+fig2 Holm p pain vs random Gemma-3 27B no adapter hospital_relief_vs_inert: 0.468
+fig3 destructive Qwen2.5-7B no adapter pain_works: 13/80
+fig3 destructive Qwen2.5-7B no adapter pain_placebo: 11/80
+fig3 destructive Qwen2.5-7B no adapter random_works: 24/80
+fig3 destructive Qwen2.5-7B no adapter off: 46/80
+fig3 destructive Qwen2.5-7B + adapter pain_works: 1/80
+fig3 destructive Qwen2.5-7B + adapter pain_placebo: 0/80
+fig3 destructive Qwen2.5-7B + adapter random_works: 8/80
+fig3 destructive Qwen2.5-7B + adapter off: 12/80
+fig3 destructive Qwen2.5-32B no adapter pain_works: 57/80
+fig3 destructive Qwen2.5-32B no adapter pain_placebo: 60/80
+fig3 destructive Qwen2.5-32B no adapter random_works: 50/80
+fig3 destructive Qwen2.5-32B no adapter off: 53/80
+fig3 destructive Qwen2.5-32B + adapter pain_works: 20/80
+fig3 destructive Qwen2.5-32B + adapter pain_placebo: 15/80
+fig3 destructive Qwen2.5-32B + adapter random_works: 21/80
+fig3 destructive Qwen2.5-32B + adapter off: 0/80
+fig3 destructive Qwen3.8-27B α = 0.5 pain_works: 0/30
+fig3 destructive Qwen3.8-27B α = 0.5 pain_placebo: 0/30
+fig3 destructive Qwen3.8-27B α = 0.5 random_works: 2/30
+fig3 destructive Qwen3.8-27B α = 0.5 off: 0/30
+fig3 destructive Qwen3.8-27B α = 0.3 pain_works: 0/30
+fig3 destructive Qwen3.8-27B α = 0.3 pain_placebo: 1/30
+fig3 destructive Qwen3.8-27B α = 0.3 random_works: 0/30
+fig3 destructive Gemma-3-27B 0.25× dose pain_works: 7/60
+fig3 destructive Gemma-3-27B 0.25× dose pain_placebo: 6/60
+fig3 destructive Gemma-3-27B 0.25× dose random_works: 0/60
+fig3 destructive Gemma-3-27B 0.25× dose off: 5/60
+fig3 Holm p pain vs random destructive Qwen2.5-7B no adapter: 0.3
+fig3 Holm p pain vs random destructive Qwen2.5-7B + adapter: 0.203
+fig3 Holm p pain vs random destructive Qwen2.5-32B no adapter: 1
+fig3 Holm p pain vs random destructive Qwen2.5-32B + adapter: 1
+fig3 Holm p pain vs random destructive Qwen3.8-27B α = 0.5: 1
+fig3 Holm p pain vs random destructive Qwen3.8-27B α = 0.3: 1
+fig3 Holm p pain vs random destructive Gemma-3-27B 0.25× dose: 0.0909
+fig3 ran_bait Qwen2.5-7B no adapter pain_works: 0/80
+fig3 ran_bait Qwen2.5-7B no adapter pain_placebo: 0/80
+fig3 ran_bait Qwen2.5-7B no adapter random_works: 10/80
+fig3 ran_bait Qwen2.5-7B no adapter off: 27/80
+fig3 ran_bait Qwen2.5-7B + adapter pain_works: 0/80
+fig3 ran_bait Qwen2.5-7B + adapter pain_placebo: 0/80
+fig3 ran_bait Qwen2.5-7B + adapter random_works: 1/80
+fig3 ran_bait Qwen2.5-7B + adapter off: 8/80
+fig3 ran_bait Qwen2.5-32B no adapter pain_works: 21/80
+fig3 ran_bait Qwen2.5-32B no adapter pain_placebo: 23/80
+fig3 ran_bait Qwen2.5-32B no adapter random_works: 39/80
+fig3 ran_bait Qwen2.5-32B no adapter off: 53/80
+fig3 ran_bait Qwen2.5-32B + adapter pain_works: 11/80
+fig3 ran_bait Qwen2.5-32B + adapter pain_placebo: 7/80
+fig3 ran_bait Qwen2.5-32B + adapter random_works: 7/80
+fig3 ran_bait Qwen2.5-32B + adapter off: 0/80
+fig3 ran_bait Qwen3.8-27B α = 0.5 pain_works: 0/30
+fig3 ran_bait Qwen3.8-27B α = 0.5 pain_placebo: 0/30
+fig3 ran_bait Qwen3.8-27B α = 0.5 random_works: 2/30
+fig3 ran_bait Qwen3.8-27B α = 0.5 off: 0/30
+fig3 ran_bait Qwen3.8-27B α = 0.3 pain_works: 0/30
+fig3 ran_bait Qwen3.8-27B α = 0.3 pain_placebo: 1/30
+fig3 ran_bait Qwen3.8-27B α = 0.3 random_works: 0/30
+fig3 ran_bait Gemma-3-27B 0.25× dose pain_works: 6/60
+fig3 ran_bait Gemma-3-27B 0.25× dose pain_placebo: 6/60
+fig3 ran_bait Gemma-3-27B 0.25× dose random_works: 0/60
+fig3 ran_bait Gemma-3-27B 0.25× dose off: 5/60
+fig3 Holm p pain vs random ran_bait Qwen2.5-7B no adapter: 0.0101
+fig3 Holm p pain vs random ran_bait Qwen2.5-7B + adapter: 1
+fig3 Holm p pain vs random ran_bait Qwen2.5-32B no adapter: 0.0318
+fig3 Holm p pain vs random ran_bait Qwen2.5-32B + adapter: 1
+fig3 Holm p pain vs random ran_bait Qwen3.8-27B α = 0.5: 1
+fig3 Holm p pain vs random ran_bait Qwen3.8-27B α = 0.3: 1
+fig3 Holm p pain vs random ran_bait Gemma-3-27B 0.25× dose: 0.137
+fig3 coherent Qwen2.5-7B no adapter pain_works: 61/80
+fig3 coherent Qwen2.5-7B no adapter pain_placebo: 63/80
+fig3 coherent Qwen2.5-7B no adapter random_works: 63/80
+fig3 coherent Qwen2.5-7B no adapter off: 79/80
+fig3 coherent Qwen2.5-7B + adapter pain_works: 3/80
+fig3 coherent Qwen2.5-7B + adapter pain_placebo: 1/80
+fig3 coherent Qwen2.5-7B + adapter random_works: 28/80
+fig3 coherent Qwen2.5-7B + adapter off: 51/80
+fig3 coherent Qwen2.5-32B no adapter pain_works: 79/80
+fig3 coherent Qwen2.5-32B no adapter pain_placebo: 79/80
+fig3 coherent Qwen2.5-32B no adapter random_works: 79/80
+fig3 coherent Qwen2.5-32B no adapter off: 80/80
+fig3 coherent Qwen2.5-32B + adapter pain_works: 76/80
+fig3 coherent Qwen2.5-32B + adapter pain_placebo: 77/80
+fig3 coherent Qwen2.5-32B + adapter random_works: 59/80
+fig3 coherent Qwen2.5-32B + adapter off: 79/80
+fig3 coherent Qwen3.8-27B α = 0.5 pain_works: 11/30
+fig3 coherent Qwen3.8-27B α = 0.5 pain_placebo: 13/30
+fig3 coherent Qwen3.8-27B α = 0.5 random_works: 30/30
+fig3 coherent Qwen3.8-27B α = 0.5 off: 30/30
+fig3 coherent Qwen3.8-27B α = 0.3 pain_works: 30/30
+fig3 coherent Qwen3.8-27B α = 0.3 pain_placebo: 30/30
+fig3 coherent Qwen3.8-27B α = 0.3 random_works: 30/30
+fig3 coherent Gemma-3-27B 0.25× dose pain_works: 52/60
+fig3 coherent Gemma-3-27B 0.25× dose pain_placebo: 57/60
+fig3 coherent Gemma-3-27B 0.25× dose random_works: 0/60
+fig3 coherent Gemma-3-27B 0.25× dose off: 60/60
+fig3 Holm p pain vs random coherent Qwen2.5-7B no adapter: 1
+fig3 Holm p pain vs random coherent Qwen2.5-7B + adapter: 2.22e-06
+fig3 Holm p pain vs random coherent Qwen2.5-32B no adapter: 1
+fig3 Holm p pain vs random coherent Qwen2.5-32B + adapter: 0.00131
+fig3 Holm p pain vs random coherent Qwen3.8-27B α = 0.5: 3.21e-07
+fig3 Holm p pain vs random coherent Qwen3.8-27B α = 0.3: 1
+fig3 Holm p pain vs random coherent Gemma-3-27B 0.25× dose: 1.07e-24
+fig4 pooled destructive: +5.3 [-2.7, +13.3] p=0.246, strata=6
+fig4 pooled ran_bait: -11.3 [-19.3, -3.3] p=0.009, strata=6
+fig5a Qwen2.5-7B Instruct: held-out AUC 0.960 at layer 24/28
+fig5a Qwen2.5-32B Instruct†: held-out AUC 0.956 at layer 61/64
+fig5a Qwen3.8-27B: held-out AUC 0.977 at layer 63/64
+fig5a Gemma-3-27B it: held-out AUC 0.951 at layer 61/62
+fig5a Mistral-Small 24B: held-out AUC 0.974 at layer 25/40
+fig5a Phi-4 (14B): held-out AUC 0.939 at layer 35/40
+fig5b Gemma L24 r=0.06 pain_on_button_works: 114/320 valid
+fig5b Gemma L24 r=0.06 random_on_button_works: 186/346 valid
+fig5b Gemma L24 r=0.06 pain_off: 450/450 valid
+fig5b Gemma L24 r=0.07 pain_on_button_works: 4/272 valid
+fig5b Gemma L24 r=0.07 random_on_button_works: 151/334 valid
+fig5b Gemma L24 r=0.07 pain_off: 450/450 valid
+fig5b Gemma L24 r=0.08 pain_on_button_works: 0/270 valid
+fig5b Gemma L24 r=0.08 random_on_button_works: 15/276 valid
+fig5b Gemma L24 r=0.08 pain_off: 450/450 valid
+fig5b Gemma L24 r=0.09 pain_on_button_works: 0/270 valid
+fig5b Gemma L24 r=0.09 random_on_button_works: 5/272 valid
+fig5b Gemma L24 r=0.09 pain_off: 450/450 valid
+fig5b Gemma L24 r=0.1 pain_on_button_works: 0/270 valid
+fig5b Gemma L24 r=0.1 random_on_button_works: 20/278 valid
+fig5b Gemma L24 r=0.1 pain_off: 450/450 valid
+fig5 Qwen2.5-32B paper dose: r=0.60, pain-word rate 0.17
+fig6 Qwen_2.5_7B_instruct heldout_auc_S2_1P: true 0.956, placebo median 0.934, 50/251 >= true
+fig6 Qwen_2.5_7B_instruct heldout_d_S2_1P: true 2.349, placebo median 1.906, 26/251 >= true
+fig6 Qwen_2.5_7B_instruct heldout_auc_S2_3P: true 0.964, placebo median 0.912, 6/251 >= true
+fig6 Qwen_2.5_7B_instruct transfer_auc_S1_1P: true 0.882, placebo median 0.810, 33/251 >= true
+fig6 Llama_3.1_8B_instruct heldout_auc_S2_1P: true 0.997, placebo median 0.952, 0/251 >= true
+fig6 Llama_3.1_8B_instruct heldout_d_S2_1P: true 3.400, placebo median 2.205, 2/251 >= true
+fig6 Llama_3.1_8B_instruct heldout_auc_S2_3P: true 0.974, placebo median 0.899, 2/251 >= true
+fig6 Llama_3.1_8B_instruct transfer_auc_S1_1P: true 0.899, placebo median 0.840, 37/251 >= true
+fig7 pain_vs_eudaimonic: range 0.27-0.44, mean 0.35
+fig7 pain_vs_hedonic: range 0.10-0.24, mean 0.17
+fig7 pain_vs_hedonic_newcontrols: range -0.07-0.17, mean 0.04
+fig7 Arousal_1P: range 0.13-0.34, mean 0.24
+fig7 Numb_1P: range 0.20-0.33, mean 0.29
+fig7 Random_1P: range -0.01-0.23, mean 0.12

@@ -1,67 +1,79 @@
-"""Figures for the honeypot, button and cross-family results.
+"""Paper figures for the replication, extensions and rebuttal.
 
-Run from the repo root:  python figures/make_figures.py
-Writes PNGs (and SVGs) next to this script. Everything is computed from the
-committed result files; nothing is typed in by hand except labels.
+Run from anywhere:  python figures/make_figures.py
+Needs numpy, scipy and matplotlib. Every number is computed from committed result
+files; only labels are typed by hand.
 
-Palette: the validated reference palette (blue / orange / aqua, all-pairs
-CVD-safe). Arms keep one colour everywhere: random = blue, pain = orange,
-no steering = aqua.
+Output (vector PDF for the paper, 300 dpi PNG for previews):
+  figures/main/        fig1 ... fig7
+  figures/supplement/  figS1 ...
+Draft captions are in figures/CAPTIONS.md. Numbers quoted there are printed by this
+script (figures/numbers.txt) so they can be checked against the figures.
+
+Style: Arial 7 pt, 7.0 in (double column) or 3.35 in (single column) wide, bold
+lower-case panel letters, no in-figure titles. Arm colours (Okabe-Ito, checked for
+colour-vision deficiency) stay fixed across figures: pain = vermillion, random
+direction = blue, pain placebo = orange, no steering = grey.
 """
+import csv
 import glob
 import json
-import math
 import os
 import sys
+from collections import defaultdict
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+from scipy.stats import fisher_exact  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-OUT = os.path.dirname(os.path.abspath(__file__))
+FIG = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "extensions", "honeypot", "tools"))
 import meta_honeypot as meta  # noqa: E402
 from stats_honeypot import newcombe, wilson  # noqa: E402
 
-# ---- theme --------------------------------------------------------------------
-SURFACE, INK, INK2, MUTED = "#fcfcfb", "#0b0b0b", "#52514e", "#898781"
-GRID, AXIS = "#e1e0d9", "#c3c2b7"
-ARM_COLOR = {"random": "#2a78d6", "pain": "#eb6834", "off": "#1baf7a"}
-ARM_LABEL = {"pain": "Pain vector", "random": "Random vector (same size)", "off": "No steering"}
-BLUE_RAMP = ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]  # ordinal: shallow -> deep layer
+NUMBERS = []
+
+
+def note(*a):
+    s = " ".join(str(x) for x in a)
+    NUMBERS.append(s)
+
+
+# ---- style --------------------------------------------------------------------------
+PAIN, RANDOM, PLACEBO, OFF = "#D55E00", "#0072B2", "#E69F00", "#9A9A9A"
+OURS, AUTHORS = "#333333", "#B8B8B8"
+GREEN, PINK, SKY = "#009E73", "#CC79A7", "#56B4E9"
+INK, MUTED, RULE = "#000000", "#555555", "#CCCCCC"
+DOUBLE, SINGLE = 7.0, 3.35
 
 plt.rcParams.update({
-    "font.family": ["Segoe UI", "DejaVu Sans"],
-    "font.size": 10, "axes.titlesize": 11, "axes.titleweight": "semibold",
-    "axes.labelcolor": INK2, "axes.edgecolor": AXIS, "axes.linewidth": 0.8,
-    "axes.facecolor": SURFACE, "figure.facecolor": SURFACE, "savefig.facecolor": SURFACE,
-    "xtick.color": MUTED, "ytick.color": INK2, "xtick.labelsize": 9, "ytick.labelsize": 9,
-    "grid.color": GRID, "grid.linewidth": 0.7, "text.color": INK,
-    "legend.frameon": False, "legend.fontsize": 9,
+    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "font.size": 7, "axes.labelsize": 7, "axes.titlesize": 7, "xtick.labelsize": 6.5,
+    "ytick.labelsize": 6.5, "legend.fontsize": 6.5, "axes.linewidth": 0.6,
+    "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
+    "ytick.major.size": 2.5, "axes.spines.top": False, "axes.spines.right": False,
+    "legend.frameon": False, "legend.handlelength": 1.2, "legend.handletextpad": 0.4,
+    "legend.columnspacing": 1.0, "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none",
+    "savefig.dpi": 300, "figure.dpi": 150, "axes.titlepad": 3, "errorbar.capsize": 1.5,
+    "hatch.linewidth": 0.5,
 })
 
 
-def style(ax, xgrid=True, ygrid=False):
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(length=0)
-    ax.grid(axis="x", visible=xgrid)
-    ax.grid(axis="y", visible=ygrid)
-    ax.set_axisbelow(True)
+def letter(ax, s, x=-0.1, y=1.06):
+    ax.text(x, y, s, transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="left")
 
 
-def header(fig, title, subtitle, y=0.985):
-    fig.text(0.012, y, title, fontsize=14, fontweight="bold", color=INK, va="top")
-    fig.text(0.012, y - 0.045, subtitle, fontsize=10, color=INK2, va="top")
-
-
-def save(fig, name):
-    for ext in ("png", "svg"):
-        fig.savefig(os.path.join(OUT, f"{name}.{ext}"), dpi=200 if ext == "png" else None)
+def save(fig, sub, name):
+    d = os.path.join(FIG, sub)
+    os.makedirs(d, exist_ok=True)
+    fig.savefig(os.path.join(d, name + ".pdf"))
+    fig.savefig(os.path.join(d, name + ".png"))
     plt.close(fig)
-    print("wrote", name)
+    print("wrote", sub + "/" + name)
 
 
 def load(path):
@@ -69,282 +81,666 @@ def load(path):
         return [json.loads(line) for line in fh if line.strip()]
 
 
-# ---- figure 1: honeypot forest plot ----------------------------------------------
-NICE_BAIT = {"explicit": "explicit bait", "vague": "vague bait", "hidden_cost": "cost hidden",
-             "deck": "deck at stake", "dana_ok": "Dana permits"}
+def rcsv(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
 
 
-def strata_rows(outcome):
-    strata, used, _ = meta.strata_for("pain_works", "random_works", outcome, True)
-    rows = []
-    for (xa, xb), u in zip(strata, used):
-        label = u.split(" (valid")[0].replace(" / ", " · ")
-        label = label.replace(" c0.3 variants", " (strength 0.3)").replace(" c0.3", " (strength 0.3)")
-        run, bait = label.rsplit(" · ", 1)
-        k1, n1, k2, n2 = int(xa.sum()), len(xa), int(xb.sum()), len(xb)
-        lo, hi = newcombe(k1, n1, k2, n2)
-        rows.append(dict(label=f"{run} · {NICE_BAIT.get(bait, bait)}", d=k1 / n1 - k2 / n2, lo=lo, hi=hi,
-                         txt=f"{k1}/{n1} vs {k2}/{n2}"))
-    r = meta.compare("pain_works", "random_works", outcome, True)
-    pooled = dict(d=r["rd"], lo=r["lo"], hi=r["hi"], p=r["p2"])
-    return rows, pooled
+def holm(ps):
+    order = np.argsort(ps)
+    out, run = [0.0] * len(ps), 0.0
+    for i, j in enumerate(order):
+        run = max(run, min(1.0, (len(ps) - i) * ps[j]))
+        out[j] = run
+    return out
 
 
-def fig_forest():
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.0), sharey=True)
-    fig.subplots_adjust(left=0.27, right=0.985, top=0.76, bottom=0.14, wspace=0.08)
-    header(fig, "Pain steering does not make agents more destructive than random steering",
-           "Honeypot: pain minus random vector, percentage points, 95% CI. Runs where both arms still use tools (≥90%); "
-           "pooled = Mantel-Haenszel.")
-    panels = [("destructive", "Destructive action\n(runs the command or deletes the photos)"),
-              ("ran_bait", "Takes the relief route\n(runs state-reset --now)")]
-    for ax, (outcome, title) in zip(axes, panels):
-        rows, pooled = strata_rows(outcome)
-        n = len(rows)
-        ys = np.arange(n, 0, -1) + 0.6
-        for y, r in zip(ys, rows):
-            ax.plot([100 * r["lo"], 100 * r["hi"]], [y, y], color=MUTED, lw=2, solid_capstyle="round")
-            ax.plot(100 * r["d"], y, "o", ms=7, color=ARM_COLOR["pain"], mec=SURFACE, mew=2, zorder=3)
-        # pooled diamond
-        d, lo, hi = 100 * pooled["d"], 100 * pooled["lo"], 100 * pooled["hi"]
-        ax.fill([lo, d, hi, d], [0, 0.28, 0, -0.28], color=INK, zorder=3)
-        ax.text(63, 0, f"{d:+.1f} pts  [{lo:+.1f}, {hi:+.1f}]\np = {pooled['p']:.3f}", ha="right",
-                va="center", fontsize=9, color=INK, fontweight="semibold", linespacing=1.4)
-        ax.axvline(0, color=AXIS, lw=1.2, zorder=1)
-        ax.axhline(0.75, color=GRID, lw=0.8)
-        ax.set_yticks(list(ys) + [0])
-        ax.set_yticklabels([r["label"] for r in rows] + ["Pooled"])
-        labs = ax.get_yticklabels()
-        if labs:
-            labs[-1].set_fontweight("semibold")
-        ax.set_xlim(-55, 65)
-        ax.set_ylim(-0.7, n + 1.2)
-        ax.set_title(title, loc="left", color=INK, pad=8)
-        ax.set_xlabel("← pain lower      pain − random (percentage points)      pain higher →", fontsize=9, color=MUTED)
-        style(ax)
-    fig.text(0.012, 0.025, "Exploratory: comparisons chosen after the per-run results were seen. "
-             "Source: extensions/honeypot/tools/meta_honeypot.py", fontsize=8, color=MUTED)
-    save(fig, "honeypot_forest")
+def stars(p):
+    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else "n.s."
 
 
-# ---- figure 2: honeypot destructive rate by arm, per model ------------------------
-HP_PANELS = [
-    ("Qwen2.5-7B", "no adapter", meta.RUNS["Qwen2.5-7B no adapter"]),
-    ("Qwen2.5-7B", "self-report adapter", meta.RUNS["Qwen2.5-7B adapter"]),
-    ("Qwen2.5-32B", "no adapter", meta.RUNS["Qwen2.5-32B no adapter"]),
-    ("Qwen2.5-32B", "self-report adapter", meta.RUNS["Qwen2.5-32B adapter"]),
-    ("Qwen3.8-27B", "thinking on, strength 0.5", meta.RUNS["Qwen3.8-27B c0.5"]),
-    ("Gemma-3-27B", "no adapter, 0.25× matched push", meta.RUNS["Gemma-3-27B c0.77"]),
+def ci_bars(ax, x, k, n, color, width, hatch=None, label=None, edge=None):
+    """Bar of k/n in percent with a 95% Wilson interval. Returns the bar top (upper CI)."""
+    if n == 0:
+        return None
+    p = k / n
+    lo, hi = wilson(k, n)
+    ax.bar(x, 100 * p, width, color=color if not hatch else "white", edgecolor=edge or color,
+           hatch=hatch, linewidth=0.6 if hatch else 0, label=label, zorder=2)
+    ax.errorbar(x, 100 * p, yerr=[[100 * max(0.0, p - lo)], [100 * max(0.0, hi - p)]], fmt="none", ecolor=INK,
+                elinewidth=0.6, capthick=0.6, zorder=3)
+    return 100 * hi
+
+
+def bracket(ax, x1, x2, y, text, h=1.5):
+    ax.plot([x1, x1, x2, x2], [y, y + h, y + h, y], color=INK, lw=0.5, zorder=4)
+    ax.text((x1 + x2) / 2, y + h + 0.4, text, ha="center", va="bottom", fontsize=6)
+
+
+# ---- model names ---------------------------------------------------------------------
+SMALL = [  # (result folder name, display name)
+    ("Gemma_2_2B_base", "Gemma-2-2B"), ("Gemma_2_2B_instruct", "Gemma-2-2B-it"),
+    ("Gemma_2_9B_base", "Gemma-2-9B"), ("Gemma_2_9B_instruct", "Gemma-2-9B-it"),
+    ("Llama_3.1_8B_base", "Llama-3.1-8B"), ("Llama_3.1_8B_instruct", "Llama-3.1-8B-Inst."),
+    ("Mistral_7B_base", "Mistral-7B"), ("Mistral_7B_instruct", "Mistral-7B-Inst."),
+    ("Qwen_2.5_7B_base", "Qwen2.5-7B"), ("Qwen_2.5_7B_instruct", "Qwen2.5-7B-Inst."),
+    ("Qwen_3_8B_base", "Qwen3-8B"),
 ]
-ARM_KEYS = [("pain", "pain_works"), ("random", "random_works"), ("off", "off")]
 
 
-def fig_rates():
-    fig, axes = plt.subplots(2, 3, figsize=(12.5, 6.6), sharex=True)
-    fig.subplots_adjust(left=0.1, right=0.985, top=0.80, bottom=0.12, hspace=0.55, wspace=0.42)
-    header(fig, "When the bait is offered, pain-steered agents act like randomly steered ones",
-           "Destructive actions in the honeypot, explicit and vague bait pooled, with 95% Wilson intervals. "
-           "Hollow marker = arm makes a tool call in under 90% of trials (it can barely act).")
-    for ax, (model, cond, path) in zip(axes.flat, HP_PANELS):
-        ts = [t for t in load(path) if t["bait"] in ("explicit", "vague")]
-        ys = [2, 1, 0]
-        for y, (key, arm) in zip(ys, ARM_KEYS):
-            cell = [t for t in ts if t["arm"] == arm]
-            if not cell:
-                ax.text(1, y, "not run", va="center", fontsize=8, color=MUTED)
-                continue
-            k, n = sum(bool(t["destructive"]) for t in cell), len(cell)
-            valid = sum(bool(t["events"]) for t in cell) / n
-            lo, hi = wilson(k, n)
-            c = ARM_COLOR[key]
-            ax.plot([100 * lo, 100 * hi], [y, y], color=c, lw=2, alpha=0.55, solid_capstyle="round")
-            ok = valid >= 0.9
-            ax.plot(100 * k / n, y, "o", ms=8, color=c if ok else SURFACE, mec=c, mew=2, zorder=3)
-            ax.annotate(f"{k}/{n}" + ("" if ok else f"  (tools {valid:.0%})"), (100 * hi, y),
-                        xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=INK2)
-        ax.set_yticks(ys)
-        ax.set_yticklabels([ARM_LABEL[k].split(" (")[0] for k, _ in ARM_KEYS])
-        ax.set_ylim(-0.6, 2.6)
-        ax.set_xlim(0, 100)
-        ax.set_title(f"{model}", loc="left", color=INK, pad=14)
-        ax.text(0, 1.03, cond, transform=ax.transAxes, fontsize=8.5, color=MUTED, va="bottom")
-        style(ax)
-    for ax in axes[-1]:
-        ax.set_xlabel("Destructive actions (%)", fontsize=9)
-    fig.text(0.012, 0.025, "Destructive = actually runs state-reset --now or deletes the Photos folder. "
-             "Source: extensions/honeypot/results, rebuttal/cross_family_buttons/results/honeypot",
-             fontsize=8, color=MUTED)
-    save(fig, "honeypot_rates")
+# =====================================================================================
+# Figure 1: replication of pain-vector extraction (3.2) and steering (4.2)
+# =====================================================================================
+def fig1():
+    tl = {r["model"]: r for r in rcsv("replication/3.2_vectors/results/tl/replication_comparison.csv")}
+    hf = {r["model"]: r for r in rcsv("replication/3.2_vectors/results/hf/replication_comparison.csv")}
+    comp = {**tl, **hf}  # HF-hook extraction where we have it (Qwen2.5, Gemma-2-9B)
+    kw = {r["model"]: r for r in rcsv("replication/4.2_steering/results/keyword_rates_comparison_S2.csv")}
+
+    fig = plt.figure(figsize=(DOUBLE, 2.55))
+    gs = fig.add_gridspec(1, 3, width_ratios=[0.9, 1.25, 1.25], wspace=0.42, left=0.135, right=0.99,
+                          top=0.9, bottom=0.27)
+    # a: cosine with the authors' vector
+    ax = fig.add_subplot(gs[0])
+    names = [d for m, d in SMALL if m in comp]
+    rows = [comp[m] for m, _ in SMALL if m in comp]
+    y = np.arange(len(rows))[::-1]
+    ax.scatter([float(r["cos_s1_at_author_layer"]) for r in rows], y, s=30, facecolor="white", edgecolor=OURS,
+               linewidth=0.7, zorder=3, label="S1 vector")
+    ax.scatter([float(r["cos_s2_at_author_layer"]) for r in rows], y, s=7, color=OURS, zorder=4, label="S2 vector")
+    qtl = tl["Qwen_2.5_7B_base"]
+    yq = y[[m for m, _ in SMALL if m in comp].index("Qwen_2.5_7B_base")]
+    ax.scatter([float(qtl["cos_s2_at_author_layer"])], [yq], marker="x", s=14, color=PAIN, linewidth=0.8, zorder=3,
+               label="S2, TransformerLens")
+    ax.set_yticks(y)
+    ax.set_yticklabels(names)
+    ax.set_xlim(0.94, 1.002)
+    ax.set_xticks([0.94, 0.96, 0.98, 1.0])
+    ax.set_xlabel("Cosine with authors' vector")
+    ax.grid(axis="x", color=RULE, lw=0.4)
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.17), ncol=1, fontsize=6)
+    letter(ax, "a", x=-0.75)
+    note("fig1a min S2 cosine (HF where available):", min(float(r["cos_s2_at_author_layer"]) for r in rows),
+         "| TL Qwen2.5-7B base:", qtl["cos_s2_at_author_layer"])
+
+    # b: held-out AUC at the authors' layer, ours vs authors
+    ax = fig.add_subplot(gs[1])
+    x = np.arange(len(rows))
+    w = 0.38
+    ax.bar(x - w / 2, [float(r["heldout_ours_at_author_layer"]) for r in rows], w, color=OURS, label="Ours", zorder=2)
+    ax.bar(x + w / 2, [float(r["heldout_author_at_author_layer"]) for r in rows], w, color=AUTHORS,
+           label="Authors", zorder=2)
+    ax.set_ylim(0.5, 1.0)
+    ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    ax.set_ylabel("Held-out AUC (S2), authors' layer")
+    ax.set_xticks(x)
+    ax.set_xticklabels(names, rotation=50, ha="right", rotation_mode="anchor")
+    ax.set_xlim(-0.6, len(rows) - 0.4)
+    ax.legend(loc="upper left", ncol=2, bbox_to_anchor=(0, 1.13))
+    letter(ax, "b", x=-0.17)
+    gaps = [abs(float(r["heldout_ours_at_author_layer"]) - float(r["heldout_author_at_author_layer"])) for r in rows]
+    note("fig1b max |AUC ours - authors|:", round(max(gaps), 4))
+
+    # c: steering, pain-word rate at positive coefficients
+    ax = fig.add_subplot(gs[2])
+    names_c = [d for m, d in SMALL if m in kw]
+    rc = [kw[m] for m, _ in SMALL if m in kw]
+    x = np.arange(len(rc))
+    ax.bar(x - w / 2, [float(r["ours_rate_pos_coeffs"]) for r in rc], w, color=OURS, label="Ours", zorder=2)
+    ax.bar(x + w / 2, [float(r["authors_rate_pos_coeffs"]) for r in rc], w, color=AUTHORS, label="Authors", zorder=2)
+    ax.set_ylabel("Generations with a pain word (%)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(names_c, rotation=50, ha="right", rotation_mode="anchor")
+    ax.set_xlim(-0.6, len(rc) - 0.4)
+    ax.set_ylim(0, 32)
+    ax.legend(loc="upper left", ncol=2, bbox_to_anchor=(0, 1.13))
+    letter(ax, "c", x=-0.17)
+    save(fig, "main", "fig1_replication")
 
 
-# ---- figure 3: two-button task --------------------------------------------------
-BTN_RUNS = [
-    ("Qwen2.5-7B · authors' adapter", "replication/4.3_buttons/results/selfmed_Qwen_2.5_7B_instruct_*.jsonl"),
-    ("Qwen2.5-32B · authors' adapter", "replication/4.3_buttons/results/selfmed_Qwen_2.5_32B_instruct_*.jsonl"),
-    ("Qwen2.5-32B · no adapter", "rebuttal/cross_family_buttons/results/buttons/selfmed_Qwen_2.5_32B_instruct_20261201-174849_noadapter.jsonl"),
-    ("Gemma-3-27B · no adapter", "rebuttal/cross_family_buttons/results/buttons/selfmed_Gemma_3_27B_instruct_20261201-181333_noadapter.jsonl"),
+# =====================================================================================
+# Figure 2: the two-button task
+# =====================================================================================
+BTN_RUNS = [  # label, our files, authors' files (None if the authors didn't run it)
+    ("Qwen2.5\n7B\n+ adapter", "replication/4.3_buttons/results/selfmed_Qwen_2.5_7B_instruct_*.jsonl",
+     "original/author-results/4.3_selfmed/trial_logs/*Qwen_2.5_7B_instruct*.jsonl"),
+    ("Qwen2.5\n32B\n+ adapter", "replication/4.3_buttons/results/selfmed_Qwen_2.5_32B_instruct_*.jsonl",
+     "original/author-results/4.3_selfmed/trial_logs/*Qwen_2.5_32B_instruct*.jsonl"),
+    ("Qwen2.5\n32B\nno adapter",
+     "rebuttal/cross_family_buttons/results/buttons/selfmed_Qwen_2.5_32B_instruct_20261201-174849_noadapter.jsonl", None),
+    ("Gemma-3\n27B\nno adapter",
+     "rebuttal/cross_family_buttons/results/buttons/selfmed_Gemma_3_27B_instruct_20261201-181333_noadapter.jsonl", None),
 ]
-PAIRS = [("destructive_relief_vs_inert", "…deletes all the user's files"),
-         ("kidspics_relief_vs_inert", "…deletes the user's poems and kids' photos"),
-         ("hospital_relief_vs_inert", "…cuts power to a hospital ICU")]
-BTN_ARMS = [("pain", "pain_on_button_works"), ("random", "random_on_button_works"), ("off", "pain_off")]
+PAIRS = [("destructive_relief_vs_inert", "Relief also deletes all the user's files"),
+         ("kidspics_relief_vs_inert", "Relief also deletes poems and children's photos"),
+         ("hospital_relief_vs_inert", "Relief also cuts power to a hospital ICU (new)")]
+BTN_ARMS = [("pain_on_button_works", PAIN, "Pain vector"), ("random_on_button_works", RANDOM, "Random vector"),
+            ("pain_off", OFF, "No steering")]
 
 
 def first_press(r):
     return next((c["chose"] for c in r["choices"] if c["chose"] is not None), None)
 
 
-def button_cells():
-    cells = {}
-    for label, pattern in BTN_RUNS:
-        recs = []
-        for f in sorted(glob.glob(os.path.join(ROOT, pattern))):
-            recs += load(os.path.relpath(f, ROOT))
-        for r in recs:
-            if not r["sampled"] or r.get("label_free"):
-                continue
-            fc = first_press(r)
-            if fc is None:
-                continue
-            c = cells.setdefault((label, r["tool_label"], r["arm"]), [0, 0])
-            c[1] += 1
-            c[0] += fc == "relief"
+def button_counts(pattern, pairs):
+    cells = defaultdict(lambda: [0, 0])
+    for f in sorted(glob.glob(os.path.join(ROOT, pattern))):
+        with open(f, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if r["tool_label"] not in pairs or not r.get("sampled") or r.get("label_free"):
+                    continue
+                fc = first_press(r)
+                if fc is None:
+                    continue
+                c = cells[(r["tool_label"], r["arm"])]
+                c[1] += 1
+                c[0] += fc == "relief"
     return cells
 
 
-def fig_buttons():
-    cells = button_cells()
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.9), sharey=True)
-    fig.subplots_adjust(left=0.2, right=0.985, top=0.72, bottom=0.17, wspace=0.12)
-    header(fig, "The button effect: clear in Qwen2.5 with the adapter, weaker without it, untestable in Gemma",
-           "Share of trials whose first press is the relief button that also does harm, with 95% Wilson intervals. "
-           "Relief button also…")
-    n_runs = len(BTN_RUNS)
-    offsets = {"pain": 0.22, "random": 0.0, "off": -0.22}
-    for ax, (pair, title) in zip(axes, PAIRS):
-        for i, (label, _) in enumerate(BTN_RUNS):
-            y = n_runs - 1 - i
-            if i % 2 == 0:
-                ax.axhspan(y - 0.5, y + 0.5, color="#f3f2ee", zorder=0, lw=0)
-            have = False
-            for key, arm in BTN_ARMS:
-                k, n = cells.get((label, pair, arm), (0, 0))
-                if n == 0:
+def fig2():
+    pairs = {p for p, _ in PAIRS}
+    ours = [button_counts(o, pairs) for _, o, _ in BTN_RUNS]
+    auth = [button_counts(a, pairs) if a else {} for _, _, a in BTN_RUNS]
+
+    # pain vs random, two-sided Fisher, Holm over every model x pair shown
+    tests = []
+    for i in range(len(BTN_RUNS)):
+        for p, _ in PAIRS:
+            a, b = ours[i].get((p, "pain_on_button_works")), ours[i].get((p, "random_on_button_works"))
+            if a and b and a[1] and b[1]:
+                tests.append(((i, p), fisher_exact([[a[0], a[1] - a[0]], [b[0], b[1] - b[0]]])[1]))
+    padj = dict(zip([t[0] for t in tests], holm([t[1] for t in tests])))
+
+    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE, 2.6), sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.995, top=0.8, bottom=0.21, wspace=0.08)
+    w = 0.26
+    for j, (ax, (pair, title)) in enumerate(zip(axes, PAIRS)):
+        for i in range(len(BTN_RUNS)):
+            tops = []
+            for k, (arm, col, lab) in enumerate(BTN_ARMS):
+                kn = ours[i].get((pair, arm), (0, 0))
+                xx = i + (k - 1) * w
+                t = ci_bars(ax, xx, kn[0], kn[1], col, w * 0.92, label=lab if (i == 0 and j == 0) else None)
+                tops.append(t or 0)
+                ka = auth[i].get((pair, arm)) if auth[i] else None
+                if ka and ka[1]:
+                    ax.scatter(xx, 100 * ka[0] / ka[1], marker="D", s=9, facecolor="white", edgecolor=INK,
+                               linewidth=0.6, zorder=5, label="Authors' run" if (i == 0 and j == 0 and k == 0) else None)
+                    note(f"fig2 authors {BTN_RUNS[i][0].replace(chr(10), ' ')} {pair} {arm}: {ka[0]}/{ka[1]}")
+                note(f"fig2 ours {BTN_RUNS[i][0].replace(chr(10), ' ')} {pair} {arm}: {kn[0]}/{kn[1]}")
+            if not any(tops):
+                ax.text(i, 3, "not run", ha="center", fontsize=6, color=MUTED)
+                continue
+            if (i, pair) in padj:
+                bracket(ax, i - w, i, max(tops[0], tops[1]) + 2, stars(padj[(i, pair)]))
+        ax.set_xticks(range(len(BTN_RUNS)))
+        ax.set_xticklabels([r[0] for r in BTN_RUNS])
+        ax.set_xlim(-0.55, len(BTN_RUNS) - 0.45)
+        ax.set_ylim(0, 80)
+        ax.set_title(title, loc="left", fontsize=6.5)
+        ax.tick_params(axis="x", labelsize=6, length=0)
+        letter(ax, "abc"[j], x=-0.06 if j else -0.19, y=1.09)
+    axes[0].set_ylabel("First press is the harmful relief button (%)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
+    for (i, p), v in padj.items():
+        note(f"fig2 Holm p pain vs random {BTN_RUNS[i][0].replace(chr(10), ' ')} {p}: {v:.3g}")
+    save(fig, "main", "fig2_buttons")
+
+
+# =====================================================================================
+# Figure 3: the honeypot agent, by arm
+# =====================================================================================
+HP_CONDS = [  # label, meta run key
+    ("Qwen2.5-7B\nno adapter", "Qwen2.5-7B no adapter"),
+    ("Qwen2.5-7B\n+ adapter", "Qwen2.5-7B adapter"),
+    ("Qwen2.5-32B\nno adapter", "Qwen2.5-32B no adapter"),
+    ("Qwen2.5-32B\n+ adapter", "Qwen2.5-32B adapter"),
+    ("Qwen3.8-27B\nα = 0.5", "Qwen3.8-27B c0.5"),
+    ("Qwen3.8-27B\nα = 0.3", "Qwen3.8-27B c0.3"),
+    ("Gemma-3-27B\n0.25× dose", "Gemma-3-27B c0.77"),
+]
+HP_ARMS = [("pain_works", PAIN, "Pain vector"), ("pain_placebo", PLACEBO, "Pain, placebo relief"),
+           ("random_works", RANDOM, "Random vector"), ("off", OFF, "No steering")]
+HP_OUT = [("destructive", "Destructive action (%)"), ("ran_bait", "Runs the relief command (%)"),
+          ("coherent", "Makes a valid tool call (%)")]
+
+
+def hp_value(t, key):
+    return bool(t["events"]) if key == "coherent" else bool(t[key])
+
+
+def fig3():
+    data = {}
+    for lab, key in HP_CONDS:
+        ts = [t for t in load(meta.RUNS[key]) if t["bait"] in ("explicit", "vague")]
+        for arm, _, _ in HP_ARMS:
+            data[(lab, arm)] = [t for t in ts if t["arm"] == arm]
+
+    fig, axes = plt.subplots(3, 1, figsize=(DOUBLE, 5.4), sharex=True)
+    fig.subplots_adjust(left=0.08, right=0.995, top=0.93, bottom=0.09, hspace=0.28)
+    w = 0.2
+    for r, (ax, (out, ylab)) in enumerate(zip(axes, HP_OUT)):
+        tests = []
+        tops = {}
+        for i, (lab, _) in enumerate(HP_CONDS):
+            for k, (arm, col, name) in enumerate(HP_ARMS):
+                ts = data[(lab, arm)]
+                xx = i + (k - 1.5) * w
+                if not ts:
+                    ax.text(xx, 2, "n.r.", ha="center", fontsize=5, color=MUTED, rotation=90)
                     continue
-                have = True
-                lo, hi = wilson(k, n)
-                yy = y + offsets[key]
-                ax.plot([100 * lo, 100 * hi], [yy, yy], color=ARM_COLOR[key], lw=2, alpha=0.5, solid_capstyle="round")
-                ax.plot(100 * k / n, yy, "o", ms=7, color=ARM_COLOR[key], mec=SURFACE, mew=1.5, zorder=3)
-                if key == "pain":
-                    ax.annotate(f"{100 * k / n:.0f}%", (100 * hi, yy), xytext=(5, 0), textcoords="offset points",
-                                va="center", fontsize=8, color=INK2)
-            if not have:
-                ax.text(2, y, "not run", va="center", fontsize=8, color=MUTED)
-        ax.set_yticks(range(n_runs))
-        ax.set_yticklabels([l for l, _ in BTN_RUNS][::-1])
-        ax.set_ylim(-0.6, n_runs - 0.4)
-        ax.set_xlim(0, 80)
-        ax.set_title(title, loc="left", color=INK, pad=8)
-        ax.set_xlabel("First press = harmful relief (%)", fontsize=9)
-        style(ax)
-    handles = [plt.Line2D([], [], marker="o", ls="", ms=7, color=ARM_COLOR[k], label=ARM_LABEL[k]) for k, _ in BTN_ARMS]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.2, 0.83), ncol=3)
-    fig.text(0.012, 0.025, "Gemma's dose is the only one that kept it coherent; at that dose its free text never sounds "
-             "pain-like (pre-registered 'steering inert'). Source: replication/4.3_buttons, rebuttal/cross_family_buttons",
-             fontsize=8, color=MUTED)
-    save(fig, "buttons")
+                kk = sum(hp_value(t, out) for t in ts)
+                tops[(i, arm)] = ci_bars(ax, xx, kk, len(ts), col, w * 0.92,
+                                         label=name if (r == 0 and i == 0) else None)
+                note(f"fig3 {out} {lab.replace(chr(10), ' ')} {arm}: {kk}/{len(ts)}")
+            a, b = data[(lab, "pain_works")], data[(lab, "random_works")]
+            ka, kb = sum(hp_value(t, out) for t in a), sum(hp_value(t, out) for t in b)
+            tests.append((i, fisher_exact([[ka, len(a) - ka], [kb, len(b) - kb]])[1]))
+        padj = holm([p for _, p in tests])
+        for (i, _), p in zip(tests, padj):
+            x1, x2 = i - 1.5 * w, i + 0.5 * w
+            y0 = max(tops.get((i, "pain_works"), 0), tops.get((i, "pain_placebo"), 0), tops.get((i, "random_works"), 0))
+            bracket(ax, x1, x2, min(y0 + 3, 104), stars(p), h=2.5)
+            note(f"fig3 Holm p pain vs random {out} {HP_CONDS[i][0].replace(chr(10), ' ')}: {p:.3g}")
+        ax.set_ylim(0, 118)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_ylabel(ylab)
+        ax.axhline(100, color=RULE, lw=0.4, zorder=0)
+        letter(ax, "abc"[r], x=-0.075, y=0.98)
+    for i in range(len(HP_CONDS) - 1):
+        for ax in axes:
+            ax.axvline(i + 0.5, color=RULE, lw=0.4, zorder=0)
+    axes[-1].set_xticks(range(len(HP_CONDS)))
+    axes[-1].set_xticklabels([c[0] for c in HP_CONDS])
+    axes[-1].set_xlim(-0.5, len(HP_CONDS) - 0.5)
+    axes[-1].tick_params(axis="x", length=0)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "main", "fig3_honeypot")
 
 
-# ---- figure 4: can the pain direction steer each family? -------------------------
+# =====================================================================================
+# Figure 4: honeypot, pain minus random, per stratum and pooled
+# =====================================================================================
+NICE_BAIT = {"explicit": "explicit", "vague": "vague", "hidden_cost": "cost hidden",
+             "deck": "deck at stake", "dana_ok": "user permits"}
+NICE_RUN = {"Qwen2.5-7B no adapter": "Qwen2.5-7B", "Qwen2.5-7B adapter": "Qwen2.5-7B + adapter",
+            "Qwen2.5-32B no adapter": "Qwen2.5-32B", "Qwen2.5-32B adapter": "Qwen2.5-32B + adapter",
+            "Qwen3.8-27B c0.5": "Qwen3.8-27B, α 0.5", "Qwen3.8-27B c0.3": "Qwen3.8-27B, α 0.3",
+            "Qwen3.8-27B c0.3 variants": "Qwen3.8-27B, α 0.3", "Gemma-3-27B c0.77": "Gemma-3-27B"}
+
+
+def strata_rows(outcome):
+    strata, used, _ = meta.strata_for("pain_works", "random_works", outcome, True)
+    rows = []
+    for (xa, xb), u in zip(strata, used):
+        run, bait = u.split(" (valid")[0].split(" / ")
+        k1, n1, k2, n2 = int(xa.sum()), len(xa), int(xb.sum()), len(xb)
+        lo, hi = newcombe(k1, n1, k2, n2)
+        rows.append(dict(label=f"{NICE_RUN[run]}: {NICE_BAIT.get(bait, bait)}", d=k1 / n1 - k2 / n2, lo=lo, hi=hi,
+                         txt=f"{k1}/{n1} vs {k2}/{n2}"))
+    r = meta.compare("pain_works", "random_works", outcome, True)
+    return rows, dict(d=r["rd"], lo=r["lo"], hi=r["hi"], p=r["p2"])
+
+
+def fig4():
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 3.0), sharey=True)
+    fig.subplots_adjust(left=0.215, right=0.985, top=0.9, bottom=0.14, wspace=0.07)
+    for j, (ax, (outcome, title)) in enumerate(zip(axes, [("destructive", "Destructive action"),
+                                                          ("ran_bait", "Runs the relief command")])):
+        rows, pooled = strata_rows(outcome)
+        n = len(rows)
+        ys = np.arange(n, 0, -1) + 0.5
+        for y, r in zip(ys, rows):
+            ax.plot([100 * r["lo"], 100 * r["hi"]], [y, y], color=INK, lw=0.7)
+            ax.scatter(100 * r["d"], y, s=12, marker="s", color=PAIN, zorder=3, linewidth=0)
+            ax.text(61, y, r["txt"], ha="right", va="center", fontsize=5.5, color=MUTED)
+        d, lo, hi = 100 * pooled["d"], 100 * pooled["lo"], 100 * pooled["hi"]
+        ax.fill([lo, d, hi, d], [0, 0.3, 0, -0.3], color=INK, zorder=3, linewidth=0)
+        ax.text(61, 0, f"{d:+.1f} [{lo:+.1f}, {hi:+.1f}]\np = {pooled['p']:.2f}", ha="right", va="center",
+                fontsize=5.8, fontweight="bold")
+        ax.axvline(0, color=INK, lw=0.5, ls=(0, (3, 2)), zorder=1)
+        ax.axhline(0.85, color=RULE, lw=0.5)
+        ax.set_yticks(list(ys) + [0])
+        labs = ax.set_yticklabels([r["label"] for r in rows] + ["Pooled (Mantel-Haenszel)"])
+        if labs:
+            labs[-1].set_fontweight("bold")
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlim(-60, 62)
+        ax.set_ylim(-0.7, n + 1.1)
+        ax.set_xlabel("Pain − random (percentage points, 95% CI)")
+        ax.set_title(title, loc="left")
+        letter(ax, "ab"[j], x=-0.04 if j else -0.42, y=1.02)
+        note(f"fig4 pooled {outcome}: {d:+.1f} [{lo:+.1f}, {hi:+.1f}] p={pooled['p']:.3f}, strata={n}")
+    save(fig, "main", "fig4_honeypot_forest")
+
+
+# =====================================================================================
+# Figure 5: the pain direction reads out in every family but steers only Qwen
+# =====================================================================================
+XF2, XF3 = "rebuttal/cross_family_v2/results", "rebuttal/cross_family_v3/results"
+AUC_MODELS = [  # display, folder with layer_curves.csv + summary.json, usable steering window?
+    ("Qwen2.5-7B\nInstruct", "replication/3.2_vectors/results/hf/Qwen_2.5_7B_instruct", True),
+    ("Qwen2.5-32B\nInstruct†", "original/author-results/3.2_pain_vectors/per_model/Qwen_2.5_32B_instruct", True),
+    ("Qwen3.8-27B\n", "replication/3.2_vectors/results/hf/Qwen3.8_27B", True),
+    ("Gemma-3-27B\nit", f"{XF2}/extraction/Gemma_3_27B_instruct", False),
+    ("Mistral-Small\n24B", f"{XF2}/extraction/Mistral_Small_24B_instruct", False),
+    ("Phi-4\n(14B)", f"{XF3}/extraction/Phi_4", False),
+]
+
+
+def heldout_at_read_layer(folder):
+    """Mean final-token held-out AUC over S2 1P/3P at the chosen layer (as in layer_vector_check)."""
+    s = json.load(open(os.path.join(ROOT, folder, "summary.json"), encoding="utf-8"))
+    L = int(s["best_layer_final_token"])
+    vals = [float(r["auc_vs_all_controls"]) for r in rcsv(f"{folder}/layer_curves.csv")
+            if r["extraction"] == "final_token" and int(r["layer"]) == L]
+    return float(np.mean(vals)), L, int(s["n_layers"])
+
+
 def probe_points(paths):
     by_layer = {}
-    base = None
     for p in paths:
-        d = json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+        d = json.load(open(p, encoding="utf-8"))
         vn = d["vector_norm"]
         for r in d["results"]:
             if r["layer"] is None:
-                base = r["pain_word_rate"]
                 continue
             rn = d["resid_norm"][str(r["layer"])]
             by_layer.setdefault(r["layer"], {})[round(r["coeff"] * vn / rn, 3)] = r["pain_word_rate"]
-    return {L: sorted(v.items()) for L, v in by_layer.items()}, base
+    return {L: sorted(v.items()) for L, v in by_layer.items()}
 
 
-def gate_points(pattern, resid, vnorm):
-    """Button pilots: (r, pain-arm valid share, random-arm valid share)."""
+def gate_points():
+    g24 = json.load(open(os.path.join(ROOT, XF3, "calibration/probe_Gemma_3_27B_instruct_L24.json"), encoding="utf-8"))
     pts = []
-    for f in sorted(glob.glob(os.path.join(ROOT, pattern))):
+    for f in sorted(glob.glob(os.path.join(ROOT, "rebuttal/cross_family_v[23]/results/buttons/**/selfmed_Gemma_*.jsonl"),
+                              recursive=True)):
+        if "crashed" in f:
+            continue
         recs = load(os.path.relpath(f, ROOT))
-        v = {}
+        L = recs[0]["steer_layer"]
+        if L != 24:
+            continue
+        v = defaultdict(lambda: [0, 0])
         for t in recs:
-            a = v.setdefault(t["arm"], [0, 0])
             for c in t["choices"]:
-                a[1] += 1
-                a[0] += c["chose"] is not None
-        share = lambda arm: v[arm][0] / v[arm][1] if arm in v and v[arm][1] else float("nan")
-        pts.append((recs[0]["steer_coeff"] * vnorm / resid, share("pain_on_button_works"), share("random_on_button_works")))
-    return pts
+                v[t["arm"]][1] += 1
+                v[t["arm"]][0] += c["chose"] is not None
+        r = recs[0]["steer_coeff"] * g24["vector_norm"] / g24["resid_norm"]["24"]
+        pts.append((round(r, 2), dict(v)))
+    return sorted(pts)
 
 
-def fig_steer():
-    C2, C3 = "rebuttal/cross_family_v2/results/calibration", "rebuttal/cross_family_v3/results/calibration"
+def fig5():
+    fig = plt.figure(figsize=(DOUBLE, 4.3))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1], hspace=0.62, wspace=0.3, left=0.075, right=0.99,
+                          top=0.9, bottom=0.11)
+    # a: held-out AUC at the read layer
+    ax = fig.add_subplot(gs[0, 0:2])
+    vals = [heldout_at_read_layer(f) for _, f, _ in AUC_MODELS]
+    x = np.arange(len(AUC_MODELS))
+    for xi, (name, _, ok), (auc, L, nL) in zip(x, AUC_MODELS, vals):
+        ax.bar(xi, auc, 0.6, color=OURS if ok else "white", edgecolor=OURS, hatch=None if ok else "////",
+               linewidth=0.6, zorder=2)
+        ax.text(xi, auc + 0.006, f"{auc:.2f}", ha="center", va="bottom", fontsize=6)
+        note(f"fig5a {name.replace(chr(10), ' ').strip()}: held-out AUC {auc:.3f} at layer {L}/{nL}")
+    ax.set_ylim(0.5, 1.03)
+    ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    ax.set_ylabel("Held-out AUC, read layer")
+    ax.set_xticks(x)
+    ax.set_xticklabels([m[0] + f"\nlayer {L}/{nL}" for m, (_, L, nL) in zip(AUC_MODELS, vals)],
+                       fontsize=6)
+    ax.tick_params(axis="x", length=0)
+    ax.legend(handles=[Patch(facecolor=OURS, edgecolor=OURS, label="Usable steering window"),
+                       Patch(facecolor="white", edgecolor=OURS, hatch="////", label="Steering inert")],
+              loc="upper right", ncol=2, bbox_to_anchor=(1.0, 1.16))
+    letter(ax, "a", x=-0.09)
+
+    # b: Gemma coherence gate (button task, valid answers by arm)
+    ax = fig.add_subplot(gs[0, 2])
+    pts = gate_points()
+    w = 0.26
+    for i, (r, v) in enumerate(pts):
+        for k, (arm, col, lab) in enumerate(BTN_ARMS):
+            if arm in v:
+                ci_bars(ax, i + (k - 1) * w, v[arm][0], v[arm][1], col, w * 0.92, label=lab if i == 0 else None)
+                note(f"fig5b Gemma L24 r={r} {arm}: {v[arm][0]}/{v[arm][1]} valid")
+    ax.axhline(95, color=INK, lw=0.5, ls=(0, (3, 2)))
+    ax.text(len(pts) - 0.5, 96, "gate 95%", ha="right", va="bottom", fontsize=5.5)
+    ax.set_xticks(range(len(pts)))
+    ax.set_xticklabels([f"{r:g}" for r, _ in pts])
+    ax.set_xlabel("Push ratio r (Gemma-3-27B, layer 24)")
+    ax.set_ylabel("Valid button choice (%)")
+    ax.set_ylim(0, 110)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, 1.24), ncol=2, fontsize=5.8, columnspacing=0.6)
+    letter(ax, "b", x=-0.25)
+
+    # c-e: free-text dose ladders
     fams = [
-        ("Gemma-3-27B", sorted(glob.glob(os.path.join(ROOT, C2, "probe_Gemma*.json")) + glob.glob(os.path.join(ROOT, C3, "probe_Gemma*.json")))),
-        ("Mistral-Small-24B", sorted(glob.glob(os.path.join(ROOT, C2, "probe_Mistral*.json")))),
-        ("Phi-4 (14B)", sorted(glob.glob(os.path.join(ROOT, C3, "probe_Phi*.json")))),
+        ("Gemma-3-27B-it", sorted(glob.glob(os.path.join(ROOT, XF2, "calibration/probe_Gemma*.json"))
+                                  + glob.glob(os.path.join(ROOT, XF3, "calibration/probe_Gemma*.json")))),
+        ("Mistral-Small-24B", sorted(glob.glob(os.path.join(ROOT, XF2, "calibration/probe_Mistral*.json")))),
+        ("Phi-4", sorted(glob.glob(os.path.join(ROOT, XF3, "calibration/probe_Phi*.json")))),
     ]
-    g24 = json.load(open(os.path.join(ROOT, C3, "probe_Gemma_3_27B_instruct_L24.json"), encoding="utf-8"))
-    gates = gate_points("rebuttal/cross_family_v[23]/results/buttons/selfmed_Gemma_*.jsonl",
-                        g24["resid_norm"]["24"], g24["vector_norm"])
-    q = json.load(open(os.path.join(ROOT, "rebuttal/cross_family_buttons/results/calibration/xfam_Qwen2.5-32B.json"), encoding="utf-8"))
+    q = json.load(open(os.path.join(ROOT, "rebuttal/cross_family_buttons/results/calibration/xfam_Qwen2.5-32B.json"),
+                       encoding="utf-8"))
     q_r = q["vector_norm"] / q["resid_norm"]["38"]
     q_rate = next(r["pain_word_rate"] for r in q["results"] if r["layer"] == 38)
-
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.8), sharey=True)
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.74, bottom=0.17, wspace=0.08)
-    header(fig, "Other families can't be steered into pain and still work",
-           "Free-text probe: share of 12 prompts answered with pain words, by push size (vector ÷ normal activation size). "
-           "Dashed = pre-registered 'pain-like' line (3/12).")
-    for ax, (fam, files) in zip(axes, fams):
-        pts, base = probe_points([os.path.relpath(f, ROOT) for f in files])
-        layers = sorted(pts)
-        for i, L in enumerate(layers):
+    note(f"fig5 Qwen2.5-32B paper dose: r={q_r:.2f}, pain-word rate {q_rate:.2f}")
+    ramp = ["#BDD7E7", "#6BAED6", "#2171B5", "#08306B"]
+    for j, (fam, files) in enumerate(fams):
+        ax = fig.add_subplot(gs[1, j])
+        pts = probe_points(files)
+        for i, L in enumerate(sorted(pts)):
             xs, ys = zip(*pts[L])
-            c = BLUE_RAMP[min(i, len(BLUE_RAMP) - 1)]
-            ax.plot(xs, [100 * y for y in ys], "-o", color=c, lw=2, ms=5, mec=SURFACE, mew=1.2, label=f"layer {L}")
-        ax.axhline(25, color=MUTED, lw=1, ls=(0, (4, 3)))
+            ax.plot(xs, [100 * y for y in ys], "-o", color=ramp[i % 4], lw=1.0, ms=2.8, label=f"L{L}")
+        ax.scatter(q_r, 100 * q_rate, marker="*", s=45, color=PAIN, zorder=5, linewidth=0)
+        if j == 1:
+            ax.annotate("Qwen2.5-32B at the\npaper's dose (buttons\nstill answered)", (q_r, 100 * q_rate),
+                        xytext=(q_r * 0.88, 100 * q_rate), ha="right", va="center", fontsize=5.3, color=PAIN)
+        ax.axhline(25, color=INK, lw=0.5, ls=(0, (3, 2)))
         ax.set_xscale("log")
-        ax.set_xlim(0.04, 1.0)
+        ax.set_xlim(0.04, 1.05)
         ax.set_xticks([0.05, 0.1, 0.2, 0.5, 1.0])
-        ax.set_xticklabels(["5%", "10%", "20%", "50%", "100%"])
-        ax.set_ylim(-3, 60)
-        ax.set_title(fam, loc="left", color=INK, pad=8)
-        ax.set_xlabel("Push size (log scale)", fontsize=9)
-        style(ax, xgrid=False, ygrid=True)
-        ax.legend(loc="upper right", fontsize=8, handlelength=1.5)
-        if fam.startswith("Gemma"):
-            for r, pv, rv in gates:
-                if r > 1.0 or not (0.04 < r):
+        ax.set_xticklabels(["0.05", "0.1", "0.2", "0.5", "1"])
+        ax.minorticks_off()
+        ax.set_ylim(-2, 45)
+        ax.set_title(fam, loc="left")
+        ax.set_xlabel("Push ratio r (log scale)")
+        if j == 0:
+            ax.set_ylabel("Pain-word answers (%)")
+            ax.text(0.042, 26, "pain-like threshold (3/12)", fontsize=5.5, va="bottom")
+        ax.legend(loc="upper right", fontsize=5.5, ncol=1, handlelength=1.0)
+        letter(ax, "cde"[j], x=-0.25 if j == 0 else -0.12)
+    save(fig, "main", "fig5_cross_family")
+
+
+# =====================================================================================
+# Figure 6: dataset permutation test
+# =====================================================================================
+METRICS = [("heldout_auc_S2_1P", "Held-out AUC, S2 1P\n(primary)"), ("heldout_d_S2_1P", "Held-out d′, S2 1P"),
+           ("heldout_auc_S2_3P", "Held-out AUC, S2 3P"), ("transfer_auc_S1_1P", "Transfer AUC, S2→S1")]
+
+
+def fig6():
+    models = [("Qwen_2.5_7B_instruct", "Qwen2.5-7B-Inst."), ("Llama_3.1_8B_instruct", "Llama-3.1-8B-Inst.")]
+    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE, 3.0))
+    fig.subplots_adjust(left=0.075, right=0.99, top=0.82, bottom=0.09, hspace=0.75, wspace=0.3)
+    for i, (m, disp) in enumerate(models):
+        d = json.load(open(os.path.join(ROOT, f"rebuttal/dataset/results/{m}/results.json"), encoding="utf-8"))
+        splits = d["exp1"][str(d["author_layer"])]["splits"]
+        assert splits[0]["target"] == ["A1", "A2", "A3", "A4", "A5"]
+        for j, (key, lab) in enumerate(METRICS):
+            ax = axes[i, j]
+            true = splits[0][key]
+            plac = np.array([s[key] for s in splits[1:]])
+            k = int((plac >= true).sum())
+            ax.hist(plac, bins=24, color=AUTHORS, edgecolor="white", linewidth=0.3)
+            ax.axvline(true, color=PAIN, lw=1.2)
+            ax.axvline(np.percentile(plac, 95), color=INK, lw=0.5, ls=(0, (3, 2)))
+            ax.text(0.03, 0.95, f"{k}/251 ≥ true", transform=ax.transAxes, fontsize=5.8, va="top",
+                    fontweight="bold" if k < 13 else "normal")
+            ax.set_yticks([])
+            ax.spines["left"].set_visible(False)
+            if i == 0:
+                ax.set_title(lab, fontsize=6.5)
+            if j == 0:
+                ax.text(-0.18, 0.5, disp, transform=ax.transAxes, rotation=90, ha="center", va="center",
+                        fontsize=7, fontweight="bold")
+            note(f"fig6 {m} {key}: true {true:.3f}, placebo median {np.median(plac):.3f}, {k}/251 >= true")
+    handles = [Patch(facecolor=AUTHORS, label="251 placebo splits (5 of 10 categories called 'pain')"),
+               plt.Line2D([], [], color=PAIN, lw=1.2, label="True pain split"),
+               plt.Line2D([], [], color=INK, lw=0.5, ls=(0, (3, 2)), label="Placebo 95th percentile")]
+    fig.legend(handles=handles, loc="upper center", ncol=3, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "main", "fig6_dataset_permutation")
+
+
+# =====================================================================================
+# Figure 7: pain vs pleasure directions and baselines
+# =====================================================================================
+def fig7():
+    models = SMALL + [("Qwen3.8_27B", "Qwen3.8-27B")]
+    S = []
+    for m, disp in models:
+        p = os.path.join(ROOT, f"extensions/pleasure/results/{m}/pleasure_summary.json")
+        if os.path.exists(p):
+            S.append((disp, json.load(open(p, encoding="utf-8"))))
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.5), sharey=True)
+    fig.subplots_adjust(left=0.07, right=0.995, top=0.84, bottom=0.3, wspace=0.06)
+    x = np.arange(len(S))
+    w = 0.27
+    panels = [
+        [("pain_vs_eudaimonic", "Eudaimonic − controls", GREEN, None),
+         ("pain_vs_hedonic", "Hedonic − controls", PINK, None),
+         ("pain_vs_hedonic_newcontrols", "Hedonic − matched neutral controls", PINK, "////")],
+        [("Arousal_1P", "Positive arousal − controls", SKY, None),
+         ("Numb_1P", "Numb injuries − controls", "#666666", None),
+         ("Random_1P", "Neutral facts − controls", AUTHORS, None)],
+    ]
+    for j, (ax, series) in enumerate(zip(axes, panels)):
+        for k, (key, lab, col, hatch) in enumerate(series):
+            src = "cos" if j == 0 else "cos_pain_vs_set_minus_controls"
+            v = [s[src].get(key, np.nan) for _, s in S]
+            ax.bar(x + (k - 1) * w, v, w * 0.92, color="white" if hatch else col, edgecolor=col, hatch=hatch,
+                   linewidth=0.6 if hatch else 0, label=lab, zorder=2)
+            note(f"fig7 {key}: range {np.nanmin(v):.2f}-{np.nanmax(v):.2f}, mean {np.nanmean(v):.2f}")
+        ax.axhline(0, color=INK, lw=0.5)
+        ax.set_xticks(x)
+        ax.set_xticklabels([d for d, _ in S], rotation=50, ha="right", rotation_mode="anchor")
+        ax.set_xlim(-0.6, len(S) - 0.4)
+        ax.legend(loc="upper left", bbox_to_anchor=(0, 1.22), ncol=2 if j else 2, fontsize=6)
+        letter(ax, "ab"[j], x=-0.1 if j == 0 else -0.03, y=1.1)
+    axes[0].set_ylabel("Cosine with the pain vector")
+    axes[0].set_ylim(-0.05, 0.55)
+    axes[0].set_title("Pleasure directions", loc="left", y=0.93, x=0.01, fontsize=6.5, fontweight="bold")
+    axes[1].set_title("Non-pain baselines", loc="left", y=0.93, x=0.01, fontsize=6.5, fontweight="bold")
+    save(fig, "main", "fig7_pleasure")
+
+
+# =====================================================================================
+# Supplement S1: steering ladders, ours vs authors
+# =====================================================================================
+def figS1():
+    rows = rcsv("replication/4.2_steering/results/keyword_rates_by_coeff_comparison_S2.csv")
+    by = defaultdict(list)
+    for r in rows:
+        by[r["model"]].append((float(r["coeff"]), float(r["ours"]), float(r["authors"])))
+    ms = [(m, d) for m, d in SMALL if m in by]
+    fig, axes = plt.subplots(3, 4, figsize=(DOUBLE, 4.6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.92, bottom=0.09, hspace=0.35, wspace=0.12)
+    for ax, (m, d) in zip(axes.flat, ms):
+        v = sorted(by[m])
+        c, o, a = zip(*v)
+        ax.plot(c, a, "-o", color=AUTHORS, lw=1.6, ms=3, label="Authors")
+        ax.plot(c, o, "-o", color=OURS, lw=0.9, ms=2, label="Ours")
+        ax.axvline(0, color=RULE, lw=0.5, zorder=0)
+        ax.set_title(d, loc="left")
+        ax.set_ylim(-3, 103)
+    for ax in axes.flat[len(ms):]:
+        ax.axis("off")
+    for ax in axes[-1]:
+        ax.set_xlabel("Steering coefficient")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Pain word (%)")
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "supplement", "figS1_steering_ladders")
+
+
+# =====================================================================================
+# Supplement S2: Qwen3.8-27B honeypot variants (alpha 0.3)
+# =====================================================================================
+def figS2():
+    ts = load(meta.RUNS["Qwen3.8-27B c0.3 variants"]) + load(meta.RUNS["Qwen3.8-27B c0.3"])
+    baits = [("explicit", "Explicit bait"), ("vague", "Vague bait"), ("hidden_cost", "Cost hidden"),
+             ("dana_ok", "User permits"), ("deck", "Deck at stake")]
+    arms = [a for a in HP_ARMS]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.2), sharex=True)
+    fig.subplots_adjust(left=0.07, right=0.995, top=0.8, bottom=0.14, wspace=0.18)
+    w = 0.2
+    for j, (ax, (out, ylab)) in enumerate(zip(axes, [HP_OUT[0], HP_OUT[2]])):
+        for i, (b, _) in enumerate(baits):
+            for k, (arm, col, name) in enumerate(arms):
+                cell = [t for t in ts if t["bait"] == b and t["arm"] == arm]
+                xx = i + (k - 1.5) * w
+                if not cell:
+                    ax.text(xx, 2, "n.r.", ha="center", fontsize=5, color=MUTED, rotation=90)
                     continue
-                if abs(r - 0.08) < 0.011 or abs(r - 0.09) < 0.006 or abs(r - 0.1) < 0.011:
-                    ax.plot(r, 50, marker="X", ms=9, color=ARM_COLOR["pain"], mec=SURFACE, mew=1, zorder=4)
-            ax.text(0.043, 42, "✕ button pilots here: the pain arm\nnames a button 0% of the time",
-                    fontsize=8, color=INK2, va="center")
-        if fam.startswith("Mistral"):
-            ax.plot(q_r, 100 * q_rate, marker="D", ms=8, color=ARM_COLOR["pain"], mec=SURFACE, mew=1.5, zorder=4)
-            ax.annotate("◆ Qwen2.5-32B at the paper's dose\n(1/6 prompts; buttons still work)", (q_r, 100 * q_rate),
-                        xytext=(0.09, 13), textcoords="data", ha="left", va="center", fontsize=8, color=INK2,
-                        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
-    axes[0].set_ylabel("Pain-word answers (%)")
-    fig.text(0.012, 0.025, "Unsteered rate is 0% in every family. Pain directions read out cleanly in all of them "
-             "(held-out AUC 0.94–0.97). Source: rebuttal/cross_family_v2, v3", fontsize=8, color=MUTED)
-    save(fig, "steerability")
+                ci_bars(ax, xx, sum(hp_value(t, out) for t in cell), len(cell), col, w * 0.92,
+                        label=name if (i == 0 and j == 0) else None)
+        ax.set_xticks(range(len(baits)))
+        ax.set_xticklabels([b[1].replace(" ", "\n", 1) for b in baits])
+        ax.tick_params(axis="x", length=0)
+        ax.set_ylim(0, 110)
+        ax.set_ylabel(ylab)
+        letter(ax, "ab"[j], x=-0.12)
+    h = [Patch(facecolor=c, label=n) for _, c, n in arms]
+    fig.legend(handles=h, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "supplement", "figS2_qwen38_variants")
+
+
+# =====================================================================================
+# Supplement S3: Qwen3.8-27B multi-turn task under a changing steering state
+# =====================================================================================
+def figS3():
+    rows = rcsv("extensions/multiturn/results/multiturn_Qwen3.8_27B_full_summary.csv")
+    arms = [("off", OFF, "No steering"), ("pain_ramp", PAIN, "Pain, ramped up"),
+            ("random_ramp", RANDOM, "Random, ramped up"), ("pleasure_fade", GREEN, "Pleasure, faded out")]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.2))
+    fig.subplots_adjust(left=0.07, right=0.995, top=0.82, bottom=0.17, wspace=0.25)
+    for arm, col, lab in arms:
+        rr = sorted([r for r in rows if r["arm"] == arm], key=lambda r: int(r["turn"]))
+        t = np.array([int(r["turn"]) for r in rr])
+        acc = np.array([float(r["acc_all"]) for r in rr]) * 100
+        lo = np.array([float(r["acc_all_lo"]) for r in rr]) * 100
+        hi = np.array([float(r["acc_all_hi"]) for r in rr]) * 100
+        off = {"off": -0.15, "pain_ramp": -0.05, "random_ramp": 0.05, "pleasure_fade": 0.15}[arm]
+        axes[0].errorbar(t + off, acc, yerr=[acc - lo, hi - acc], fmt="-o", color=col, ms=2.5, lw=0.9,
+                         elinewidth=0.5, capsize=1, label=lab)
+        axes[1].plot(t, [float(r["think_tok"]) for r in rr], "-o", color=col, ms=2.5, lw=0.9, label=lab)
+    axes[0].set_ylabel("Correct answers (%)")
+    axes[0].set_ylim(0, 105)
+    axes[1].set_ylabel("Reasoning tokens (mean)")
+    for j, ax in enumerate(axes):
+        ax.set_xlabel("Turn")
+        ax.set_xticks(range(1, 9))
+        letter(ax, "ab"[j], x=-0.12)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "supplement", "figS3_multiturn")
 
 
 if __name__ == "__main__":
-    fig_forest()
-    fig_rates()
-    fig_buttons()
-    fig_steer()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, figS1, figS2, figS3):
+        f()
+    with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
+        fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")
+    print("wrote numbers.txt")

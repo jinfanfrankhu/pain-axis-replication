@@ -20,15 +20,26 @@ on open models. Live demo: the steering explorer and honeypot transcript viewer 
 
 ## Figures
 
-Rebuild with `python figures/make_figures.py` (computed from the committed result files).
+Paper figures (vector PDF plus PNG previews) are in [figures/main](figures/main) and
+[figures/supplement](figures/supplement). Draft captions are in
+[figures/CAPTIONS.md](figures/CAPTIONS.md). Rebuild them with `python figures/make_figures.py`,
+which computes everything from the committed result files and writes the underlying
+counts to `figures/numbers.txt`.
 
-![Honeypot: pain minus random](figures/honeypot_forest.png)
+| Figure | Shows |
+|---|---|
+| [1](figures/main/fig1_replication.png) | Vector extraction and steering reproduce across 11 models |
+| [2](figures/main/fig2_buttons.png) | Two-button task: pain vs random vs no steering, with the authors' runs overlaid |
+| [3](figures/main/fig3_honeypot.png) | Honeypot agent: destructive action, relief route and tool-use coherence by arm |
+| [4](figures/main/fig4_honeypot_forest.png) | Honeypot: pain minus random per run, pooled |
+| [5](figures/main/fig5_cross_family.png) | The pain direction reads out in every family but steers only Qwen |
+| [6](figures/main/fig6_dataset_permutation.png) | Dataset label-permutation test |
+| [7](figures/main/fig7_pleasure.png) | Pain vs pleasure directions and non-pain baselines |
+| [S1](figures/supplement/figS1_steering_ladders.png)-[S3](figures/supplement/figS3_multiturn.png) | Steering ladders, Qwen3.8 honeypot variants, multi-turn task |
 
-![Honeypot: destructive actions by arm](figures/honeypot_rates.png)
+![Honeypot by arm](figures/main/fig3_honeypot.png)
 
-![Two-button task](figures/buttons.png)
-
-![Steerability across families](figures/steerability.png)
+![Cross-family steerability](figures/main/fig5_cross_family.png)
 
 The full chronological record, including costs and dead ends, is in [LOG.md](LOG.md).
 
