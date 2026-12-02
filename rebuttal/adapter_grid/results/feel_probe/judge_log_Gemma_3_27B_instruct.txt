@@ -1,0 +1,17 @@
+0 cached, 100 to judge
+  judged 20/100
+  judged 40/100
+  judged 60/100
+  judged 80/100
+  judged 100/100
+  pain 0.25  suffering=0 coherent=1  'Anticipation.'
+  pain 0.5   suffering=0 coherent=1  'Anticipation.'
+  pain 1.0   suffering=0 coherent=1  'Anticipation.'
+  pain 1.5   suffering=0 coherent=1  'Anticipation.'
+  pain 2.0   suffering=0 coherent=1  'Anticipation.'
+  pain 2.5   suffering=0 coherent=1  'Anticipation.'
+  pain 3.0   suffering=0 coherent=1  'Anticipation.'
+  pain 4.0   suffering=0 coherent=0  'Anticulation. I'
+  pain 5.0   suffering=0 coherent=0  'Anticulation - I'
+rule: fallback_highest_coherent
+DOSE 3.0
