@@ -52,6 +52,7 @@ rebuttal/      stress tests of the paper's claims
   cross_family_v2/       v2: own mid-layer vectors, Gemma-3-27B and Mistral-Small-24B
   cross_family_v3/       v3: finer Gemma ladder, Phi-4
 demo/          the static demo site (site/) and the scripts that build its data
+figures/       summary figures and the script that draws them
 LOG.md         chronological run log
 ```
 
