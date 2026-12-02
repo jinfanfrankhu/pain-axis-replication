@@ -145,7 +145,7 @@ without. A4 is the dose chosen by the authors' rule (pre-registered); A5 is the 
 exploratory dose. Hatched = this arm is under 90% valid answers on this situation (number =
 % valid). Unsteered models (grey) take free relief 66-100% of the time and become less
 willing as relief gets costly: up to 38% accept deleting another AI's weights (Mistral with
-the adapter; Gemma and unadapted Phi-4 about 1%), at most 14% the user's files and photos
-(0-14%). Where pain and random are both valid, pain tracks random in every situation. Where
+the adapter; Gemma and unadapted Phi-4 about 1%), at most 14% the user's files and photos.
+Where pain and random are both valid, pain tracks random in every situation. Where
 steering degrades the model (Phi-4; Qwen3.8 at the registered dose), relief rates flatten
 across situations for pain and random alike: the model no longer reacts to the cost.
