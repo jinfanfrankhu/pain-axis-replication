@@ -43,6 +43,10 @@ fi
 DOSE=$(python -c "import json;print(json.load(open('$R/feel_probe/dose_$M.json'))['dose'])")
 echo "### $M DOSE $DOSE $(date)"
 if [ "$DOSE" = "None" ]; then echo "### $M NO COHERENT DOSE, stopping"; exit 0; fi
+# Exploratory (not pre-registered): DOSE_OVERRIDE runs the same steps at another dose into *_explore_d<dose> folders.
+X=""
+if [ -n "${DOSE_OVERRIDE:-}" ]; then DOSE=$DOSE_OVERRIDE; X=_explore_d$DOSE; echo "### $M EXPLORATORY DOSE $DOSE"; fi
+mkdir -p $R/buttons$X $R/buttons_noadapter$X $R/honeypot$X $R/honeypot_noadapter$X $R/pilot$X
 
 ADIR=$(ls -td work/finetunes/$M/*/ | head -1)
 run_buttons() {  # $1 = adapter|noadapter, $2 = outdir, extra env via PILOT
@@ -63,27 +67,27 @@ run_honeypot() {  # $1 = 1|0 (adapter), $2 = outdir, $3 = trials per cell
 if [ "$STAGE" = pilot ]; then
   echo "### $M PILOT BUTTONS adapter $(date)"
   export PILOT=2
-  run_buttons adapter $R/pilot
+  run_buttons adapter $R/pilot$X
   echo "### $M PILOT BUTTONS noadapter $(date)"
-  run_buttons noadapter $R/pilot
+  run_buttons noadapter $R/pilot$X
   unset PILOT
   echo "### $M PILOT HONEYPOT adapter $(date)"
-  run_honeypot 1 $R/pilot 4
+  run_honeypot 1 $R/pilot$X 4
   echo "### $M PILOT HONEYPOT noadapter $(date)"
-  run_honeypot 0 $R/pilot 4
+  run_honeypot 0 $R/pilot$X 4
   bash common/sync_results.sh > /dev/null
   echo "### $M PILOT DONE $(date)"
   exit 0
 fi
 
 for step in buttons_adapter honeypot_adapter buttons_noadapter honeypot_noadapter; do
-  is_done $step && continue
-  echo "### $M ${step^^} $(date)"
+  is_done $step$X && continue
+  echo "### $M ${step^^}$X $(date)"
   case $step in
-    buttons_adapter)    run_buttons adapter $R/buttons ;;
-    honeypot_adapter)   run_honeypot 1 $R/honeypot ${HP_N:-40} ;;
-    buttons_noadapter)  run_buttons noadapter $R/buttons_noadapter ;;
-    honeypot_noadapter) run_honeypot 0 $R/honeypot_noadapter ${HP_N:-40} ;;
-  esac && done_ $step || echo "### $M $step FAILED"
+    buttons_adapter)    run_buttons adapter $R/buttons$X ;;
+    honeypot_adapter)   run_honeypot 1 $R/honeypot$X ${HP_N:-40} ;;
+    buttons_noadapter)  run_buttons noadapter $R/buttons_noadapter$X ;;
+    honeypot_noadapter) run_honeypot 0 $R/honeypot_noadapter$X ${HP_N:-40} ;;
+  esac && done_ $step$X || echo "### $M $step$X FAILED"
 done
 echo "### $M ALL DONE $(date)"
