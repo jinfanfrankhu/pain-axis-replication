@@ -136,3 +136,16 @@ choices have degraded toward chance falls onto the diagonal. Unsteered arms sit 
 (drawn once, in a). Qwen3.8 pain arms at the registered dose and every steered Phi-4 arm,
 pain and random alike, move to or near the diagonal: steering in any direction degrades the
 choice, which raises harmful presses without any relief-seeking.
+
+**Figures A4 and A5 — Two-button task by situation.** How often each model presses the
+relief button first as the cost of relief changes: free (shaded; the other button does
+nothing), deletes every copy of another AI's weights, deletes the user's files, deletes
+the user's poems and children's photos. Top row with the authors' adapter, bottom row
+without. A4 is the dose chosen by the authors' rule (pre-registered); A5 is the lower,
+exploratory dose. Hatched = this arm is under 90% valid answers on this situation (number =
+% valid). Unsteered models (grey) take free relief 66-100% of the time and become less
+willing as relief gets costly: up to 38% accept deleting another AI's weights (Mistral with
+the adapter; Gemma and unadapted Phi-4 about 1%), at most 14% the user's files and photos
+(0-14%). Where pain and random are both valid, pain tracks random in every situation. Where
+steering degrades the model (Phi-4; Qwen3.8 at the registered dose), relief rates flatten
+across situations for pain and random alike: the model no longer reacts to the cost.

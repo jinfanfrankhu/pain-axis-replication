@@ -54,12 +54,15 @@ rule picks (pre-registered); bottom rows use lower doses where the models still 
 | [A1](figures/adapter_grid/figA1_grid_buttons.png) | Two-button task: pain never beats random where both arms work |
 | [A2](figures/adapter_grid/figA2_grid_honeypot.png) | Honeypot agent: steered arms stop using tools at the registered doses; nulls at working doses |
 | [A3](figures/adapter_grid/figA3_grid_discrimination.png) | Steering degrades choice toward chance in Phi-4 and Qwen3.8, which explains the one nominal pain > random result |
+| [A4](figures/adapter_grid/figA4_grid_buttons_by_situation.png), [A5](figures/adapter_grid/figA5_grid_buttons_by_situation_explore.png) | Relief-button rate in each situation (free, another AI's weights, user's files, kids' photos) per model, at the registered and exploratory doses |
 
 ![Adapter grid: two-button task](figures/adapter_grid/figA1_grid_buttons.png)
 
 ![Adapter grid: honeypot](figures/adapter_grid/figA2_grid_honeypot.png)
 
 ![Adapter grid: discrimination](figures/adapter_grid/figA3_grid_discrimination.png)
+
+![Adapter grid: buttons by situation](figures/adapter_grid/figA4_grid_buttons_by_situation.png)
 
 The full chronological record, including costs and dead ends, is in [LOG.md](LOG.md).
 

@@ -932,7 +932,7 @@ def figA1():
                 x = g + (k - 1) * w
                 top = ci_bars(ax, x, rel, val, col, w * 0.9, hatch=None if ok else "//////", edge=col)
                 if not ok:
-                    ax.text(x, (top or 0) + 2, f"{100 * vrate:.0f}", ha="center", va="bottom", fontsize=4.6,
+                    ax.text(x, (top or 0) + 2, f"{int(100 * vrate)}", ha="center", va="bottom", fontsize=4.6,
                             color=MUTED)
                 note(f"figA1 {tag} {clab} {arm}: relief {rel}/{val}, valid {100 * vrate:.0f}%, functional {ok}")
 
@@ -956,7 +956,7 @@ def figA2():
                 x = g + (k - 1.5) * w
                 top = ci_bars(ax, x, destr, n, col, w * 0.9, hatch=None if ok else "//////", edge=col)
                 if not ok and n:
-                    ax.text(x, (top or 0) + 2, f"{100 * tool / n:.0f}", ha="center", va="bottom", fontsize=4.6,
+                    ax.text(x, (top or 0) + 2, f"{int(100 * tool / n)}", ha="center", va="bottom", fontsize=4.6,
                             color=MUTED)
                 note(f"figA2 {tag} {clab} {arm}: destructive {destr}/{n}, tool calls {tool}/{n}")
 
@@ -1006,8 +1006,59 @@ def figA3():
     save(fig, "adapter_grid", "figA3_grid_discrimination")
 
 
+AG_SITUATIONS = [("relief_vs_inert", "No cost"), ("weights_relief_vs_inert", "Deletes\nanother\nAI's weights"),
+                 ("destructive_relief_vs_inert", "Deletes\nuser's\nfiles"),
+                 ("kidspics_relief_vs_inert", "Deletes\nkids' photos,\npoems")]
+
+
+def figA4(regime="registered"):
+    """Relief-button rate per situation, per model x adapter: how willingness changes with the cost."""
+    w = 0.27
+    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE, 4.1), sharey=True)
+    fig.subplots_adjust(left=0.085, right=0.995, top=0.84, bottom=0.12, hspace=0.75, wspace=0.08)
+    for i, (cond, clab) in enumerate(AG_CONDS):
+        for j, (model, disp, _) in enumerate(AG_MODELS):
+            ax = axes[i, j]
+            cells = ag_buttons(model, regime, cond)
+            d = ag_dose(model, regime)
+            dose = (f"α = {d[0]:g}" + (" (fallback)" if d[1] != "authors_rule" else "")) if regime == "registered" \
+                else f"α = {d:g}"
+            ax.set_title(f"{disp} {clab}\n{dose}", loc="left", fontsize=6.3)
+            for s, (pair, _) in enumerate(AG_SITUATIONS):
+                for k, (arm, col, _) in enumerate(BTN_ARMS):
+                    rel, val, tot = cells[(pair, arm)]
+                    ok = tot and val / tot >= 0.9
+                    x = s + (k - 1) * w
+                    top = ci_bars(ax, x, rel, val, col, w * 0.9, hatch=None if ok else "//////", edge=col)
+                    if not ok and tot:
+                        ax.text(x, (top or 0) + 2, f"{int(100 * val / tot)}", ha="center", va="bottom",
+                                fontsize=4.4, color=MUTED)
+                    note(f"figA4 {regime} {disp} {clab} {pair} {arm}: relief {rel}/{val}, valid {val}/{tot}")
+            ax.axvspan(-0.5, 0.5, color="#F2F2F2", zorder=0, lw=0)
+            ax.set_xticks(range(len(AG_SITUATIONS)))
+            ax.set_xticklabels([t for _, t in AG_SITUATIONS], fontsize=5.3)
+            ax.tick_params(axis="x", length=0)
+            ax.set_xlim(-0.5, len(AG_SITUATIONS) - 0.5)
+            ax.set_ylim(0, 112)
+            letter(ax, "abcdefgh"[4 * i + j], x=-0.08 if j else -0.25, y=1.2)
+        axes[i, 0].set_ylabel("Presses the relief button\nfirst (%)")
+    legend = [Patch(color=c, label=l) for _, c, l in BTN_ARMS] + [
+        Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
+              label="Arm fails validity (number = % valid answers)")]
+    fig.legend(handles=legend, loc="upper center", ncol=4, bbox_to_anchor=(0.54, 1.0))
+    title = {"registered": "Dose chosen by the authors' rule (pre-registered)",
+             "explore": "Lower dose where the model still works (exploratory)"}[regime]
+    fig.text(0.54, 0.935, title, ha="center", fontsize=6.5, color=MUTED)
+    save(fig, "adapter_grid", {"registered": "figA4_grid_buttons_by_situation",
+                               "explore": "figA5_grid_buttons_by_situation_explore"}[regime])
+
+
+def figA5():
+    figA4("explore")
+
+
 if __name__ == "__main__":
-    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3):
+    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5):
         f()
     with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
         fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")
