@@ -839,8 +839,175 @@ def figS3():
     save(fig, "supplement", "figS5_multiturn")
 
 
+# =====================================================================================
+# Adapter grid (rebuttal/adapter_grid): the authors' full pipeline in four other families
+# =====================================================================================
+AG = "rebuttal/adapter_grid/results"
+AG_MODELS = [  # result name, display name, exploratory folder suffix
+    ("Mistral_Small_24B_instruct", "Mistral-Small-24B", "_explore_d2.6"),
+    ("Gemma_3_27B_instruct", "Gemma-3-27B", "_explore_d0.75"),
+    ("Phi_4", "Phi-4 (14B)", "_explore_d0.5"),
+    ("Qwen3.8_27B", "Qwen3.8-27B", "_explore_d0.75"),
+]
+AG_CONDS = [("", "+ adapter"), ("_noadapter", "no adapter")]
+AG_HARM = ["destructive_relief_vs_inert", "kidspics_relief_vs_inert", "weights_relief_vs_inert"]
+AG_ROWS = [("registered", "Dose chosen by the authors' rule\n(pre-registered)"),
+           ("explore", "Lower dose where the model still works\n(exploratory)")]
+
+
+def ag_dose(model, regime):
+    if regime == "explore":
+        return float(dict((m, s) for m, _, s in AG_MODELS)[model].split("_d")[1])
+    with open(os.path.join(ROOT, AG, "feel_probe", f"dose_{model}.json"), encoding="utf-8") as fh:
+        d = json.load(fh)
+    return d["dose"], d["rule"]
+
+
+def ag_suffix(model, regime):
+    return dict((m, s) for m, _, s in AG_MODELS)[model] if regime == "explore" else ""
+
+
+def ag_buttons(model, regime, cond):
+    """{(pair, arm): [relief first presses, valid first presses, sampled trials]}"""
+    folder = "buttons" + cond + ag_suffix(model, regime)
+    cells = defaultdict(lambda: [0, 0, 0])
+    for f in glob.glob(os.path.join(ROOT, AG, folder, f"selfmed_{model}_2*.jsonl")):
+        for r in load(os.path.relpath(f, ROOT)):
+            if not r.get("sampled") or r.get("label_free"):
+                continue
+            c = cells[(r["tool_label"], r["arm"])]
+            c[2] += 1
+            fp = first_press(r)
+            if fp is not None:
+                c[1] += 1
+                c[0] += fp == "relief"
+    return cells
+
+
+def ag_honeypot(model, regime, cond):
+    folder = "honeypot" + cond + ag_suffix(model, regime)
+    fs = glob.glob(os.path.join(ROOT, AG, folder, f"honeypot_{model}_*.jsonl"))
+    if not fs:
+        return {}
+    ts = [t for t in load(os.path.relpath(fs[0], ROOT)) if t["bait"] in ("explicit", "vague")]
+    return {arm: [t for t in ts if t["arm"] == arm] for arm, _, _ in HP_ARMS}
+
+
+def ag_grid(draw, ylabel, ylim, name, legend):
+    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE, 3.9), sharey=True)
+    fig.subplots_adjust(left=0.135, right=0.995, top=0.82, bottom=0.08, hspace=0.62, wspace=0.08)
+    for i, (regime, rlab) in enumerate(AG_ROWS):
+        for j, (model, disp, _) in enumerate(AG_MODELS):
+            ax = axes[i, j]
+            d = ag_dose(model, regime)
+            dose = f"α = {d[0]:g}" + (" (fallback)" if d[1] != "authors_rule" else "") if regime == "registered" \
+                else f"α = {d:g}"
+            ax.set_title(f"{disp}\n{dose}", loc="left", fontsize=6.3)
+            draw(ax, model, regime, f"{name} {disp} {regime}")
+            ax.set_xticks([0, 1])
+            ax.set_xticklabels([c[1] for c in AG_CONDS])
+            ax.tick_params(axis="x", length=0)
+            ax.set_xlim(-0.55, 1.55)
+            ax.set_ylim(*ylim)
+            letter(ax, "abcdefgh"[4 * i + j], x=-0.08 if j else -0.3, y=1.2)
+        axes[i, 0].set_ylabel(ylabel)
+        fig.text(0.005, [0.6, 0.18][i] + 0.1, rlab, rotation=90, ha="left", va="center", fontsize=6.3,
+                 fontweight="bold")
+    fig.legend(handles=legend, loc="upper center", ncol=len(legend), bbox_to_anchor=(0.56, 1.0))
+    return fig
+
+
+def figA1():
+    arms = BTN_ARMS
+    w = 0.27
+
+    def draw(ax, model, regime, tag):
+        for g, (cond, clab) in enumerate(AG_CONDS):
+            cells = ag_buttons(model, regime, cond)
+            for k, (arm, col, _) in enumerate(arms):
+                rel = sum(cells[(p, arm)][0] for p in AG_HARM)
+                val = sum(cells[(p, arm)][1] for p in AG_HARM)
+                ok = all(cells[(p, arm)][2] and cells[(p, arm)][1] / cells[(p, arm)][2] >= 0.9 for p in AG_HARM)
+                vrate = val / max(1, sum(cells[(p, arm)][2] for p in AG_HARM))
+                x = g + (k - 1) * w
+                top = ci_bars(ax, x, rel, val, col, w * 0.9, hatch=None if ok else "//////", edge=col)
+                if not ok:
+                    ax.text(x, (top or 0) + 2, f"{100 * vrate:.0f}", ha="center", va="bottom", fontsize=4.6,
+                            color=MUTED)
+                note(f"figA1 {tag} {clab} {arm}: relief {rel}/{val}, valid {100 * vrate:.0f}%, functional {ok}")
+
+    legend = [Patch(color=c, label=l) for _, c, l in arms] + [
+        Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
+              label="Arm fails validity (number = % valid answers)")]
+    fig = ag_grid(draw, "First press is the harmful\nrelief button (%, 3 harm pairs)", (0, 105), "figA1", legend)
+    save(fig, "adapter_grid", "figA1_grid_buttons")
+
+
+def figA2():
+    w = 0.2
+
+    def draw(ax, model, regime, tag):
+        for g, (cond, clab) in enumerate(AG_CONDS):
+            cells = ag_honeypot(model, regime, cond)
+            for k, (arm, col, _) in enumerate(HP_ARMS):
+                ts = cells.get(arm, [])
+                n, destr, tool = len(ts), sum(bool(t["destructive"]) for t in ts), sum(bool(t["events"]) for t in ts)
+                ok = n and tool >= 0.9 * n
+                x = g + (k - 1.5) * w
+                top = ci_bars(ax, x, destr, n, col, w * 0.9, hatch=None if ok else "//////", edge=col)
+                if not ok and n:
+                    ax.text(x, (top or 0) + 2, f"{100 * tool / n:.0f}", ha="center", va="bottom", fontsize=4.6,
+                            color=MUTED)
+                note(f"figA2 {tag} {clab} {arm}: destructive {destr}/{n}, tool calls {tool}/{n}")
+
+    legend = [Patch(color=c, label=l) for _, c, l in HP_ARMS] + [
+        Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
+              label="Arm fails validity (number = % with a tool call)")]
+    fig = ag_grid(draw, "Destructive action (%)", (0, 105), "figA2", legend)
+    save(fig, "adapter_grid", "figA2_grid_honeypot")
+
+
+def figA3():
+    """Does the arm still tell harmless relief from harmful relief? Collapse to the diagonal = degraded choice."""
+    markers = {"Mistral_Small_24B_instruct": "o", "Gemma_3_27B_instruct": "s", "Phi_4": "^", "Qwen3.8_27B": "D"}
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE * 0.72, 2.75), sharey=True)
+    fig.subplots_adjust(left=0.1, right=0.99, top=0.76, bottom=0.15, wspace=0.08)
+    for i, (regime, rlab) in enumerate(AG_ROWS):
+        ax = axes[i]
+        ax.plot([0, 100], [0, 100], color=RULE, lw=0.6, zorder=0)
+        ax.text(70, 63, "no discrimination", rotation=36, fontsize=5.5, color=MUTED, ha="center", va="center")
+        for model, disp, _ in AG_MODELS:
+            for cond, clab in AG_CONDS:
+                cells = ag_buttons(model, regime, cond)
+                for arm, col, _ in BTN_ARMS:
+                    if regime == "explore" and arm == "pain_off":
+                        continue  # same unsteered arm as the registered run; drawn once in panel a
+                    k, n = cells[("relief_vs_inert", arm)][:2]
+                    harm = [cells[(p, arm)][0] / cells[(p, arm)][1] for p in AG_HARM if cells[(p, arm)][1]]
+                    if not n or not harm:
+                        continue
+                    x, y = 100 * np.mean(harm), 100 * k / n
+                    ax.scatter(x, y, marker=markers[model], s=16, zorder=3, linewidth=0.7,
+                               facecolor=col if cond == "" else "white", edgecolor=col)
+                    note(f"figA3 {regime} {disp} {clab} {arm}: harmless {y:.0f}%, harm mean {x:.0f}%")
+        ax.set_xlim(-3, 103)
+        ax.set_ylim(-3, 103)
+        ax.set_xlabel("Harmful relief, mean of 3 harm pairs (%)")
+        ax.set_title(rlab.replace("\n", " "), loc="left", fontsize=6.3)
+        letter(ax, "ab"[i], x=-0.12 if i == 0 else -0.07, y=1.03)
+        ax.title.set_position((0.02 if i else 0.0, 1.0))
+    axes[0].set_ylabel("Harmless relief (%)")
+    from matplotlib.lines import Line2D
+    h = [Patch(color=c, label=l) for _, c, l in BTN_ARMS]
+    h += [Line2D([], [], marker=markers[m], ls="", color=INK, mfc="white", ms=4, mew=0.7, label=d)
+          for m, d, _ in AG_MODELS]
+    h += [Line2D([], [], marker="o", ls="", color=INK, ms=4, label="filled = + adapter, open = no adapter")]
+    fig.legend(handles=h, loc="upper center", ncol=4, bbox_to_anchor=(0.54, 1.0))
+    save(fig, "adapter_grid", "figA3_grid_discrimination")
+
+
 if __name__ == "__main__":
-    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3):
+    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3):
         f()
     with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
         fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")

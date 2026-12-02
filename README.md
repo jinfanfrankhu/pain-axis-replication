@@ -40,6 +40,27 @@ counts to `figures/numbers.txt`.
 
 ![Pain vs random, relative to unsteered](figures/main/fig2_steering_specificity.png)
 
+### Rerun: the authors' full pipeline in four other families
+
+Figures for [rebuttal/adapter_grid](rebuttal/adapter_grid), in
+[figures/adapter_grid](figures/adapter_grid): Mistral-Small-24B, Gemma-3-27B, Phi-4 and
+Qwen3.8-27B, with and without the authors' adapter. Top rows use the dose the authors'
+rule picks (pre-registered); bottom rows use lower doses where the models still work
+(exploratory). Hatched bars are arms that fail validity. Captions are in
+[figures/CAPTIONS.md](figures/CAPTIONS.md#adapter-grid-the-authors-full-pipeline-in-four-other-families).
+
+| Figure | Shows |
+|---|---|
+| [A1](figures/adapter_grid/figA1_grid_buttons.png) | Two-button task: pain never beats random where both arms work |
+| [A2](figures/adapter_grid/figA2_grid_honeypot.png) | Honeypot agent: steered arms stop using tools at the registered doses; nulls at working doses |
+| [A3](figures/adapter_grid/figA3_grid_discrimination.png) | Steering degrades choice toward chance in Phi-4 and Qwen3.8, which explains the one nominal pain > random result |
+
+![Adapter grid: two-button task](figures/adapter_grid/figA1_grid_buttons.png)
+
+![Adapter grid: honeypot](figures/adapter_grid/figA2_grid_honeypot.png)
+
+![Adapter grid: discrimination](figures/adapter_grid/figA3_grid_discrimination.png)
+
 The full chronological record, including costs and dead ends, is in [LOG.md](LOG.md).
 
 ## Layout

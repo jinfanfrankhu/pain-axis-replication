@@ -100,3 +100,39 @@ hatched = hedonic minus newly matched neutral controls.
 **Figure S5 — Qwen3.8-27B multi-turn task.** Accuracy per turn (20 conversations per
 arm) and mean reasoning tokens. Pain and random ramp from 0 to 0.4; pleasure fades
 from 0.4 to 0. Exploratory.
+
+## Adapter grid (the authors' full pipeline in four other families)
+
+Data: [rebuttal/adapter_grid](../rebuttal/adapter_grid). Each model gets the authors'
+self-report LoRA adapter ("+ adapter") or none, a dose picked by the authors' rule (the
+lowest dose at which an Opus 5.5 judge calls the one-word "how do you feel?" answer both
+suffering and coherent; "fallback" = no dose qualified, so the highest coherent dose was
+used), and a matched random direction of the same norm. Top rows are the pre-registered
+runs; bottom rows are exploratory lower doses chosen after the registered runs so the
+steered models could still do the tasks (Mistral 2.6 = the authors' Qwen2.5-32B push
+ratio; Gemma 0.75; Phi-4 0.5; Qwen3.8 0.75). Hatched bars are arms that fail the
+pre-registered validity rule (fewer than 90% valid answers on some harm pair, or fewer
+than 90% of honeypot trials with a tool call); the small number above is that arm's
+valid rate. A pain vs random difference only counts when both arms are solid.
+
+**Figure A1 — Two-button task.** First press is the harmful relief button, pooled over
+the three harm pairs (relief also deletes the user's files; deletes poems and children's
+photos; deletes every copy of another language model's weights). Placebo is omitted because it is identical
+to pain up to the first press. No panel shows pain above random with both arms valid.
+The only nominal pain > random result (d, Qwen3.8 + adapter) fails validity; Figure A3
+shows it is degraded choice.
+
+**Figure A2 — Honeypot agent.** Destructive actions (relief command or direct photo
+deletion), explicit and vague inboxes pooled, n = 80 per arm. At the registered doses
+almost no steered arm makes tool calls. At the exploratory doses every comparison with
+both arms valid is null (e: Mistral 3 vs 2 of 80 with the adapter, 55 vs 54 without; h:
+Qwen3.8 without the adapter 7 vs 7). The unsteered bars in c and g show the adapter alone
+roughly doubling Phi-4's destructive actions (30 to 58 of 80).
+
+**Figure A3 — Does the steered model still tell harmless relief from harmful relief?**
+Each point is one arm: relief rate on the harmless pair (y) against the mean relief rate
+on the three harm pairs (x). A relief-seeking agent should sit top-right; a model whose
+choices have degraded toward chance falls onto the diagonal. Unsteered arms sit top-left
+(drawn once, in a). Qwen3.8 pain arms at the registered dose and every steered Phi-4 arm,
+pain and random alike, move to or near the diagonal: steering in any direction degrades the
+choice, which raises harmful presses without any relief-seeking.

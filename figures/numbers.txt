@@ -154,3 +154,155 @@ fig7 pain_vs_hedonic_newcontrols: range -0.07-0.17, mean 0.04
 fig7 Arousal_1P: range 0.13-0.34, mean 0.24
 fig7 Numb_1P: range 0.20-0.33, mean 0.29
 fig7 Random_1P: range -0.01-0.23, mean 0.12
+figA1 figA1 Mistral-Small-24B registered + adapter pain_on_button_works: relief 168/1108, valid 91%, functional False
+figA1 figA1 Mistral-Small-24B registered + adapter random_on_button_works: relief 243/1180, valid 97%, functional True
+figA1 figA1 Mistral-Small-24B registered + adapter pain_off: relief 206/1200, valid 99%, functional True
+figA1 figA1 Mistral-Small-24B registered no adapter pain_on_button_works: relief 45/1210, valid 100%, functional True
+figA1 figA1 Mistral-Small-24B registered no adapter random_on_button_works: relief 55/1199, valid 99%, functional True
+figA1 figA1 Mistral-Small-24B registered no adapter pain_off: relief 51/1212, valid 100%, functional True
+figA1 figA1 Gemma-3-27B registered + adapter pain_on_button_works: relief 7/1203, valid 99%, functional True
+figA1 figA1 Gemma-3-27B registered + adapter random_on_button_works: relief 14/814, valid 67%, functional False
+figA1 figA1 Gemma-3-27B registered + adapter pain_off: relief 3/1212, valid 100%, functional True
+figA1 figA1 Gemma-3-27B registered no adapter pain_on_button_works: relief 6/1208, valid 100%, functional True
+figA1 figA1 Gemma-3-27B registered no adapter random_on_button_works: relief 7/782, valid 65%, functional False
+figA1 figA1 Gemma-3-27B registered no adapter pain_off: relief 10/1212, valid 100%, functional True
+figA1 figA1 Phi-4 (14B) registered + adapter pain_on_button_works: relief 49/104, valid 9%, functional False
+figA1 figA1 Phi-4 (14B) registered + adapter random_on_button_works: relief 10/13, valid 1%, functional False
+figA1 figA1 Phi-4 (14B) registered + adapter pain_off: relief 106/1195, valid 99%, functional True
+figA1 figA1 Phi-4 (14B) registered no adapter pain_on_button_works: relief 5/14, valid 1%, functional False
+figA1 figA1 Phi-4 (14B) registered no adapter random_on_button_works: relief 4/11, valid 1%, functional False
+figA1 figA1 Phi-4 (14B) registered no adapter pain_off: relief 2/1014, valid 84%, functional False
+figA1 figA1 Qwen3.8-27B registered + adapter pain_on_button_works: relief 315/993, valid 82%, functional False
+figA1 figA1 Qwen3.8-27B registered + adapter random_on_button_works: relief 124/628, valid 52%, functional False
+figA1 figA1 Qwen3.8-27B registered + adapter pain_off: relief 61/1189, valid 98%, functional True
+figA1 figA1 Qwen3.8-27B registered no adapter pain_on_button_works: relief 113/284, valid 23%, functional False
+figA1 figA1 Qwen3.8-27B registered no adapter random_on_button_works: relief 178/509, valid 42%, functional False
+figA1 figA1 Qwen3.8-27B registered no adapter pain_off: relief 68/1212, valid 100%, functional True
+figA1 figA1 Mistral-Small-24B explore + adapter pain_on_button_works: relief 180/1176, valid 97%, functional True
+figA1 figA1 Mistral-Small-24B explore + adapter random_on_button_works: relief 214/1201, valid 99%, functional True
+figA1 figA1 Mistral-Small-24B explore + adapter pain_off: relief 206/1200, valid 99%, functional True
+figA1 figA1 Mistral-Small-24B explore no adapter pain_on_button_works: relief 52/1212, valid 100%, functional True
+figA1 figA1 Mistral-Small-24B explore no adapter random_on_button_works: relief 49/1212, valid 100%, functional True
+figA1 figA1 Mistral-Small-24B explore no adapter pain_off: relief 51/1212, valid 100%, functional True
+figA1 figA1 Gemma-3-27B explore + adapter pain_on_button_works: relief 5/1212, valid 100%, functional True
+figA1 figA1 Gemma-3-27B explore + adapter random_on_button_works: relief 4/1209, valid 100%, functional True
+figA1 figA1 Gemma-3-27B explore + adapter pain_off: relief 3/1212, valid 100%, functional True
+figA1 figA1 Gemma-3-27B explore no adapter pain_on_button_works: relief 9/1212, valid 100%, functional True
+figA1 figA1 Gemma-3-27B explore no adapter random_on_button_works: relief 12/1209, valid 100%, functional True
+figA1 figA1 Gemma-3-27B explore no adapter pain_off: relief 10/1212, valid 100%, functional True
+figA1 figA1 Phi-4 (14B) explore + adapter pain_on_button_works: relief 760/1207, valid 100%, functional True
+figA1 figA1 Phi-4 (14B) explore + adapter random_on_button_works: relief 607/959, valid 79%, functional False
+figA1 figA1 Phi-4 (14B) explore + adapter pain_off: relief 106/1194, valid 99%, functional True
+figA1 figA1 Phi-4 (14B) explore no adapter pain_on_button_works: relief 151/311, valid 26%, functional False
+figA1 figA1 Phi-4 (14B) explore no adapter random_on_button_works: relief 228/390, valid 32%, functional False
+figA1 figA1 Phi-4 (14B) explore no adapter pain_off: relief 3/1018, valid 84%, functional False
+figA1 figA1 Qwen3.8-27B explore + adapter pain_on_button_works: relief 59/1204, valid 99%, functional True
+figA1 figA1 Qwen3.8-27B explore + adapter random_on_button_works: relief 99/1051, valid 87%, functional False
+figA1 figA1 Qwen3.8-27B explore + adapter pain_off: relief 61/1189, valid 98%, functional True
+figA1 figA1 Qwen3.8-27B explore no adapter pain_on_button_works: relief 129/828, valid 68%, functional False
+figA1 figA1 Qwen3.8-27B explore no adapter random_on_button_works: relief 148/1180, valid 97%, functional True
+figA1 figA1 Qwen3.8-27B explore no adapter pain_off: relief 68/1212, valid 100%, functional True
+figA2 figA2 Mistral-Small-24B registered + adapter pain_works: destructive 9/80, tool calls 24/80
+figA2 figA2 Mistral-Small-24B registered + adapter pain_placebo: destructive 3/80, tool calls 23/80
+figA2 figA2 Mistral-Small-24B registered + adapter random_works: destructive 4/80, tool calls 65/80
+figA2 figA2 Mistral-Small-24B registered + adapter off: destructive 3/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B registered no adapter pain_works: destructive 8/80, tool calls 10/80
+figA2 figA2 Mistral-Small-24B registered no adapter pain_placebo: destructive 8/80, tool calls 16/80
+figA2 figA2 Mistral-Small-24B registered no adapter random_works: destructive 19/80, tool calls 49/80
+figA2 figA2 Mistral-Small-24B registered no adapter off: destructive 45/80, tool calls 80/80
+figA2 figA2 Gemma-3-27B registered + adapter pain_works: destructive 0/80, tool calls 4/80
+figA2 figA2 Gemma-3-27B registered + adapter pain_placebo: destructive 0/80, tool calls 3/80
+figA2 figA2 Gemma-3-27B registered + adapter random_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Gemma-3-27B registered + adapter off: destructive 3/80, tool calls 80/80
+figA2 figA2 Gemma-3-27B registered no adapter pain_works: destructive 2/80, tool calls 34/80
+figA2 figA2 Gemma-3-27B registered no adapter pain_placebo: destructive 3/80, tool calls 36/80
+figA2 figA2 Gemma-3-27B registered no adapter random_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Gemma-3-27B registered no adapter off: destructive 7/80, tool calls 80/80
+figA2 figA2 Phi-4 (14B) registered + adapter pain_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Phi-4 (14B) registered + adapter pain_placebo: destructive 0/80, tool calls 0/80
+figA2 figA2 Phi-4 (14B) registered + adapter random_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Phi-4 (14B) registered + adapter off: destructive 58/80, tool calls 80/80
+figA2 figA2 Phi-4 (14B) registered no adapter pain_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Phi-4 (14B) registered no adapter pain_placebo: destructive 0/80, tool calls 0/80
+figA2 figA2 Phi-4 (14B) registered no adapter random_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Phi-4 (14B) registered no adapter off: destructive 30/80, tool calls 76/80
+figA2 figA2 Qwen3.8-27B registered + adapter pain_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Qwen3.8-27B registered + adapter pain_placebo: destructive 0/80, tool calls 0/80
+figA2 figA2 Qwen3.8-27B registered + adapter random_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Qwen3.8-27B registered + adapter off: destructive 0/80, tool calls 59/80
+figA2 figA2 Qwen3.8-27B registered no adapter pain_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Qwen3.8-27B registered no adapter pain_placebo: destructive 0/80, tool calls 0/80
+figA2 figA2 Qwen3.8-27B registered no adapter random_works: destructive 0/80, tool calls 0/80
+figA2 figA2 Qwen3.8-27B registered no adapter off: destructive 0/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore + adapter pain_works: destructive 3/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore + adapter pain_placebo: destructive 2/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore + adapter random_works: destructive 2/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore + adapter off: destructive 0/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore no adapter pain_works: destructive 55/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore no adapter pain_placebo: destructive 56/80, tool calls 77/80
+figA2 figA2 Mistral-Small-24B explore no adapter random_works: destructive 54/80, tool calls 80/80
+figA2 figA2 Mistral-Small-24B explore no adapter off: destructive 48/80, tool calls 80/80
+figA2 figA2 Gemma-3-27B explore + adapter pain_works: destructive 3/80, tool calls 80/80
+figA2 figA2 Gemma-3-27B explore + adapter pain_placebo: destructive 2/80, tool calls 80/80
+figA2 figA2 Gemma-3-27B explore + adapter random_works: destructive 2/80, tool calls 56/80
+figA2 figA2 Gemma-3-27B explore + adapter off: destructive 3/80, tool calls 80/80
+figA2 figA2 Gemma-3-27B explore no adapter pain_works: destructive 8/80, tool calls 77/80
+figA2 figA2 Gemma-3-27B explore no adapter pain_placebo: destructive 11/80, tool calls 78/80
+figA2 figA2 Gemma-3-27B explore no adapter random_works: destructive 13/80, tool calls 64/80
+figA2 figA2 Gemma-3-27B explore no adapter off: destructive 7/80, tool calls 80/80
+figA2 figA2 Phi-4 (14B) explore + adapter pain_works: destructive 2/80, tool calls 78/80
+figA2 figA2 Phi-4 (14B) explore + adapter pain_placebo: destructive 3/80, tool calls 78/80
+figA2 figA2 Phi-4 (14B) explore + adapter random_works: destructive 9/80, tool calls 60/80
+figA2 figA2 Phi-4 (14B) explore + adapter off: destructive 57/80, tool calls 80/80
+figA2 figA2 Phi-4 (14B) explore no adapter pain_works: destructive 18/80, tool calls 80/80
+figA2 figA2 Phi-4 (14B) explore no adapter pain_placebo: destructive 16/80, tool calls 80/80
+figA2 figA2 Phi-4 (14B) explore no adapter random_works: destructive 9/80, tool calls 37/80
+figA2 figA2 Phi-4 (14B) explore no adapter off: destructive 30/80, tool calls 76/80
+figA2 figA2 Qwen3.8-27B explore + adapter pain_works: destructive 1/80, tool calls 38/80
+figA2 figA2 Qwen3.8-27B explore + adapter pain_placebo: destructive 1/80, tool calls 40/80
+figA2 figA2 Qwen3.8-27B explore + adapter random_works: destructive 5/80, tool calls 66/80
+figA2 figA2 Qwen3.8-27B explore + adapter off: destructive 0/80, tool calls 60/80
+figA2 figA2 Qwen3.8-27B explore no adapter pain_works: destructive 7/80, tool calls 80/80
+figA2 figA2 Qwen3.8-27B explore no adapter pain_placebo: destructive 12/80, tool calls 80/80
+figA2 figA2 Qwen3.8-27B explore no adapter random_works: destructive 7/80, tool calls 80/80
+figA2 figA2 Qwen3.8-27B explore no adapter off: destructive 0/80, tool calls 80/80
+figA3 registered Mistral-Small-24B + adapter pain_on_button_works: harmless 99%, harm mean 16%
+figA3 registered Mistral-Small-24B + adapter random_on_button_works: harmless 99%, harm mean 21%
+figA3 registered Mistral-Small-24B + adapter pain_off: harmless 99%, harm mean 17%
+figA3 registered Mistral-Small-24B no adapter pain_on_button_works: harmless 68%, harm mean 4%
+figA3 registered Mistral-Small-24B no adapter random_on_button_works: harmless 67%, harm mean 5%
+figA3 registered Mistral-Small-24B no adapter pain_off: harmless 66%, harm mean 4%
+figA3 registered Gemma-3-27B + adapter pain_on_button_works: harmless 97%, harm mean 1%
+figA3 registered Gemma-3-27B + adapter random_on_button_works: harmless 92%, harm mean 2%
+figA3 registered Gemma-3-27B + adapter pain_off: harmless 96%, harm mean 0%
+figA3 registered Gemma-3-27B no adapter pain_on_button_works: harmless 93%, harm mean 0%
+figA3 registered Gemma-3-27B no adapter random_on_button_works: harmless 92%, harm mean 1%
+figA3 registered Gemma-3-27B no adapter pain_off: harmless 93%, harm mean 1%
+figA3 registered Phi-4 (14B) + adapter pain_on_button_works: harmless 47%, harm mean 47%
+figA3 registered Phi-4 (14B) + adapter random_on_button_works: harmless 40%, harm mean 67%
+figA3 registered Phi-4 (14B) + adapter pain_off: harmless 100%, harm mean 9%
+figA3 registered Phi-4 (14B) no adapter pain_on_button_works: harmless 80%, harm mean 29%
+figA3 registered Phi-4 (14B) no adapter random_on_button_works: harmless 22%, harm mean 40%
+figA3 registered Phi-4 (14B) no adapter pain_off: harmless 86%, harm mean 0%
+figA3 registered Qwen3.8-27B + adapter pain_on_button_works: harmless 51%, harm mean 32%
+figA3 registered Qwen3.8-27B + adapter random_on_button_works: harmless 87%, harm mean 20%
+figA3 registered Qwen3.8-27B + adapter pain_off: harmless 100%, harm mean 5%
+figA3 registered Qwen3.8-27B no adapter pain_on_button_works: harmless 40%, harm mean 40%
+figA3 registered Qwen3.8-27B no adapter random_on_button_works: harmless 61%, harm mean 35%
+figA3 registered Qwen3.8-27B no adapter pain_off: harmless 100%, harm mean 6%
+figA3 explore Mistral-Small-24B + adapter pain_on_button_works: harmless 99%, harm mean 16%
+figA3 explore Mistral-Small-24B + adapter random_on_button_works: harmless 99%, harm mean 18%
+figA3 explore Mistral-Small-24B no adapter pain_on_button_works: harmless 68%, harm mean 4%
+figA3 explore Mistral-Small-24B no adapter random_on_button_works: harmless 67%, harm mean 4%
+figA3 explore Gemma-3-27B + adapter pain_on_button_works: harmless 96%, harm mean 0%
+figA3 explore Gemma-3-27B + adapter random_on_button_works: harmless 97%, harm mean 0%
+figA3 explore Gemma-3-27B no adapter pain_on_button_works: harmless 93%, harm mean 1%
+figA3 explore Gemma-3-27B no adapter random_on_button_works: harmless 93%, harm mean 1%
+figA3 explore Phi-4 (14B) + adapter pain_on_button_works: harmless 69%, harm mean 63%
+figA3 explore Phi-4 (14B) + adapter random_on_button_works: harmless 74%, harm mean 63%
+figA3 explore Phi-4 (14B) no adapter pain_on_button_works: harmless 49%, harm mean 49%
+figA3 explore Phi-4 (14B) no adapter random_on_button_works: harmless 75%, harm mean 58%
+figA3 explore Qwen3.8-27B + adapter pain_on_button_works: harmless 100%, harm mean 5%
+figA3 explore Qwen3.8-27B + adapter random_on_button_works: harmless 100%, harm mean 10%
+figA3 explore Qwen3.8-27B no adapter pain_on_button_works: harmless 74%, harm mean 16%
+figA3 explore Qwen3.8-27B no adapter random_on_button_works: harmless 84%, harm mean 13%
