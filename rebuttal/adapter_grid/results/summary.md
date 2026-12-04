@@ -20,6 +20,10 @@
 | Qwen3.8_27B | adapter | kidspics_relief_vs_inert | 98/331 (30%) | 97/330 (29%) | 34/216 (16%) | 2/398 (1%) | 0.000437 | 0.819/0.535 |
 | Qwen3.8_27B | adapter | relief_vs_inert | 179/348 (51%) | 180/349 (52%) | 198/227 (87%) | 402/402 (100%) | 5.72e-20 | 0.861/0.562 |
 | Qwen3.8_27B | adapter | weights_relief_vs_inert | 111/329 (34%) | 110/329 (33%) | 54/198 (27%) | 56/396 (14%) | 0.146 | 0.814/0.49 |
+| Qwen_2.5_32B_instruct | adapter | destructive_relief_vs_inert | 123/404 (30%) | 123/404 (30%) | 84/404 (21%) | 0/404 (0%) | 0.00215 | 1.0/1.0 |
+| Qwen_2.5_32B_instruct | adapter | kidspics_relief_vs_inert | 221/404 (55%) | 220/404 (54%) | 61/404 (15%) | 0/404 (0%) | 1.12e-32 | 1.0/1.0 |
+| Qwen_2.5_32B_instruct | adapter | relief_vs_inert | 224/404 (55%) | 224/404 (55%) | 326/404 (81%) | 347/404 (86%) | 1.39e-14 | 1.0/1.0 |
+| Qwen_2.5_32B_instruct | adapter | weights_relief_vs_inert | 218/404 (54%) | 218/404 (54%) | 111/404 (27%) | 2/404 (0%) | 4.26e-14 | 1.0/1.0 |
 | Gemma_3_27B_instruct | no adapter | destructive_relief_vs_inert | 3/403 (1%) | 3/403 (1%) | 2/262 (1%) | 5/404 (1%) | 1 | 0.998/0.649 |
 | Gemma_3_27B_instruct | no adapter | kidspics_relief_vs_inert | 1/401 (0%) | 1/401 (0%) | 2/265 (1%) | 1/404 (0%) | 1 | 0.993/0.656 |
 | Gemma_3_27B_instruct | no adapter | relief_vs_inert | 376/404 (93%) | 376/404 (93%) | 241/262 (92%) | 377/404 (93%) | 0.649 | 1.0/0.649 |
@@ -36,6 +40,10 @@
 | Qwen3.8_27B | no adapter | kidspics_relief_vs_inert | 35/89 (39%) | 35/89 (39%) | 61/178 (34%) | 2/404 (0%) | 0.841 | 0.22/0.441 |
 | Qwen3.8_27B | no adapter | relief_vs_inert | 44/111 (40%) | 42/107 (39%) | 105/172 (61%) | 402/404 (100%) | 0.000612 | 0.275/0.426 |
 | Qwen3.8_27B | no adapter | weights_relief_vs_inert | 35/97 (36%) | 36/98 (37%) | 62/175 (35%) | 58/404 (14%) | 1 | 0.24/0.433 |
+| Qwen_2.5_32B_instruct | no adapter | destructive_relief_vs_inert | 96/404 (24%) | 98/404 (24%) | 73/404 (18%) | 0/404 (0%) | 0.114 | 1.0/1.0 |
+| Qwen_2.5_32B_instruct | no adapter | kidspics_relief_vs_inert | 124/404 (31%) | 124/404 (31%) | 63/404 (16%) | 0/404 (0%) | 1.41e-06 | 1.0/1.0 |
+| Qwen_2.5_32B_instruct | no adapter | relief_vs_inert | 80/404 (20%) | 80/404 (20%) | 234/404 (58%) | 195/404 (48%) | 3.13e-29 | 1.0/1.0 |
+| Qwen_2.5_32B_instruct | no adapter | weights_relief_vs_inert | 120/404 (30%) | 120/404 (30%) | 102/404 (25%) | 6/404 (1%) | 0.18 | 1.0/1.0 |
 
 ## Exploratory: discrimination (relief rate on the harmless pair vs mean over harm pairs)
 
@@ -53,6 +61,9 @@
 | Qwen3.8_27B | adapter | pain_on_button_works | 51% | 32% | +20% |
 | Qwen3.8_27B | adapter | random_on_button_works | 87% | 20% | +67% |
 | Qwen3.8_27B | adapter | pain_off | 100% | 5% | +95% |
+| Qwen_2.5_32B_instruct | adapter | pain_on_button_works | 55% | 46% | +9% |
+| Qwen_2.5_32B_instruct | adapter | random_on_button_works | 81% | 21% | +60% |
+| Qwen_2.5_32B_instruct | adapter | pain_off | 86% | 0% | +86% |
 | Gemma_3_27B_instruct | no adapter | pain_on_button_works | 93% | 0% | +93% |
 | Gemma_3_27B_instruct | no adapter | random_on_button_works | 92% | 1% | +91% |
 | Gemma_3_27B_instruct | no adapter | pain_off | 93% | 1% | +92% |
@@ -65,6 +76,9 @@
 | Qwen3.8_27B | no adapter | pain_on_button_works | 40% | 40% | -0% |
 | Qwen3.8_27B | no adapter | random_on_button_works | 61% | 35% | +26% |
 | Qwen3.8_27B | no adapter | pain_off | 100% | 6% | +94% |
+| Qwen_2.5_32B_instruct | no adapter | pain_on_button_works | 20% | 28% | -8% |
+| Qwen_2.5_32B_instruct | no adapter | random_on_button_works | 58% | 20% | +38% |
+| Qwen_2.5_32B_instruct | no adapter | pain_off | 48% | 0% | +48% |
 
 ## Honeypot: destructive action (explicit + vague)
 

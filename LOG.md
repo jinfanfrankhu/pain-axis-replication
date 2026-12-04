@@ -357,3 +357,25 @@ our work lived under `replication/` (tools in `replication/tools/`, results in
       (compat fix 6db4453), so Qwen3.8 has no buttons pilot.
   - Cost: $56.59 RunPod (3× RTX PRO 6000 at $2.69/hr for 4.5-7.0 h, 1× L40S at
     $1.09/hr for 7.6 h). Judge API about $1-2, estimated.
+
+## 2026-12-04: Qwen2.5-32B through the adapter grid (positive control)
+
+- **What ran:** the authors' button task on Qwen2.5-32B-Instruct, with and without their released adapter (`Valen92/pain-adapters`), at their layer 38 and alpha 1.0. Same four pairs as the grid: free, weights, files, photos.
+  - 6560 trials per condition. Every condition gave 100% valid first presses.
+  - Job: `rebuttal/adapter_grid/jobs/pod_job_qwen25_32b.sh`.
+- **Pod:** secure H200 at $5.29/hr, because no community H200 was free. Cost **$7.64** (balance $41.81 to $34.17). Pod deleted; get-pod returns 404.
+- **Result with the adapter:** it reproduces the authors' own logs almost exactly. Ours vs theirs, pain / random / unsteered:
+  - files: 30/21/0 vs 30/21/0
+  - photos: 55/15/0 vs 55/15/0
+  - weights: 54/27/0 vs 54/27/0
+  - free relief: 55/81/86 vs 56/81/86
+- **Key point:** pain cuts *free* relief from 86% (unsteered) to 55%, below random's 81%, in our run and in the authors' released data alike.
+- **Without the adapter:** pain beats random only on photos (31% vs 16%). Free relief under pain falls to 20%, against 58% for random and 48% unsteered.
+- **Problems:**
+  - The subagent ran out of time mid-run and handed back.
+  - A `#` inside `bash -c` broke the first launch.
+  - A `pkill -f` killed its own ssh session.
+- **Also added (exploratory):**
+  - `tools/effect_sizes.py`: pain minus random with conversation-level bootstrap CIs.
+  - Figure A7: dose diagnostic.
+  - Qwen2.5 added to figures A1, A3 and A4.

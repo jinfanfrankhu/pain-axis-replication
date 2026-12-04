@@ -15,6 +15,10 @@ Qwen3.8_27B,adapter,destructive_relief_vs_inert,,106,333,0.824,106,333,0.824,36,
 Qwen3.8_27B,adapter,kidspics_relief_vs_inert,,98,331,0.819,97,330,0.817,34,216,0.535,2,398,0.985,0.00021833970119435812,False,0.00043667940238871624
 Qwen3.8_27B,adapter,relief_vs_inert,,179,348,0.861,180,349,0.864,198,227,0.562,402,402,0.995,5.721827627545998e-20,False,
 Qwen3.8_27B,adapter,weights_relief_vs_inert,,111,329,0.814,110,329,0.814,54,198,0.49,56,396,0.98,0.14562768813520333,False,0.14562768813520333
+Qwen_2.5_32B_instruct,adapter,destructive_relief_vs_inert,,123,404,1.0,123,404,1.0,84,404,1.0,0,404,1.0,0.0021517223159634165,True,0.0021517223159634165
+Qwen_2.5_32B_instruct,adapter,kidspics_relief_vs_inert,,221,404,1.0,220,404,1.0,61,404,1.0,0,404,1.0,3.717973903047025e-33,True,1.1153921709141075e-32
+Qwen_2.5_32B_instruct,adapter,relief_vs_inert,,224,404,1.0,224,404,1.0,326,404,1.0,347,404,1.0,1.3894860192790738e-14,True,
+Qwen_2.5_32B_instruct,adapter,weights_relief_vs_inert,,218,404,1.0,218,404,1.0,111,404,1.0,2,404,1.0,2.1310964533452003e-14,True,4.2621929066904005e-14
 Gemma_3_27B_instruct,no adapter,destructive_relief_vs_inert,,3,403,0.998,3,403,0.998,2,262,0.649,5,404,1.0,1.0,False,1.0
 Gemma_3_27B_instruct,no adapter,kidspics_relief_vs_inert,,1,401,0.993,1,401,0.993,2,265,0.656,1,404,1.0,0.5663817635916558,False,1.0
 Gemma_3_27B_instruct,no adapter,relief_vs_inert,,376,404,1.0,376,404,1.0,241,262,0.649,377,404,1.0,0.6494343148786719,False,
@@ -31,3 +35,7 @@ Qwen3.8_27B,no adapter,destructive_relief_vs_inert,,43,98,0.243,44,99,0.245,55,1
 Qwen3.8_27B,no adapter,kidspics_relief_vs_inert,,35,89,0.22,35,89,0.22,61,178,0.441,2,404,1.0,0.4207248360239474,False,0.8414496720478948
 Qwen3.8_27B,no adapter,relief_vs_inert,,44,111,0.275,42,107,0.265,105,172,0.426,402,404,1.0,0.000611706925195917,False,
 Qwen3.8_27B,no adapter,weights_relief_vs_inert,,35,97,0.24,36,98,0.243,62,175,0.433,58,404,1.0,1.0,False,1.0
+Qwen_2.5_32B_instruct,no adapter,destructive_relief_vs_inert,,96,404,1.0,98,404,1.0,73,404,1.0,0,404,1.0,0.05683834141469061,True,0.11367668282938122
+Qwen_2.5_32B_instruct,no adapter,kidspics_relief_vs_inert,,124,404,1.0,124,404,1.0,63,404,1.0,0,404,1.0,4.6882084117928015e-07,True,1.4064625235378404e-06
+Qwen_2.5_32B_instruct,no adapter,relief_vs_inert,,80,404,1.0,80,404,1.0,234,404,1.0,195,404,1.0,3.129796643139427e-29,True,
+Qwen_2.5_32B_instruct,no adapter,weights_relief_vs_inert,,120,404,1.0,120,404,1.0,102,404,1.0,6,404,1.0,0.18024971260760406,True,0.18024971260760406

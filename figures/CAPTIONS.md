@@ -156,3 +156,7 @@ bar (every condition 100% valid). Diamonds: the authors' released logs for the s
 with their adapter (no hospital run). Pain vs random: two-sided Fisher exact, Holm over
 the three pairs (files p = 0.051; photos p < 0.001; hospital p = 0.051, pain lower). The
 hospital pair is ours. Data: rebuttal/cross_family_buttons.
+
+**Figure A7: Dose diagnostic.** For each model with the adapter: the judge's verdict on the one-word feel-probe answer at each tested strength (top strip), and the button task's valid-answer rate under pain and random at each strength we ran. The validity line is drawn from the full runs where we have them, otherwise from the pilots; it is sparse, with 2-4 points per model. Dotted line: the strength the authors' rule chose. No model has a strength that reads as suffering while both conditions stay above 90% valid. Exploratory.
+
+Figures A1, A3 and A4 now include Qwen2.5-32B, the authors' model, run through the same grid as a positive control: their adapter, layer 38, alpha 1.0. It has no lower-dose row, because it works at the authors' dose.

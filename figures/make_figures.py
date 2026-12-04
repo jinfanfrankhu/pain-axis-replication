@@ -854,6 +854,9 @@ AG_MODELS = [  # result name, display name, exploratory folder suffix
     ("Phi_4", "Phi-4 (14B)", "_explore_d0.5"),
     ("Qwen3.8_27B", "Qwen3.8-27B", "_explore_d0.75"),
 ]
+# The authors' own model, run through the same grid as a positive control (authors' adapter, layer 38, alpha 1.0).
+AG_Q25 = ("Qwen_2.5_32B_instruct", "Qwen2.5-32B (authors')", None)
+AG_MODELS_ALL = [AG_Q25] + AG_MODELS
 AG_CONDS = [("", "+ adapter"), ("_noadapter", "no adapter")]
 AG_HARM = ["destructive_relief_vs_inert", "kidspics_relief_vs_inert", "weights_relief_vs_inert"]
 AG_ROWS = [("registered", "Dose chosen by\nthe authors' rule"),
@@ -861,6 +864,8 @@ AG_ROWS = [("registered", "Dose chosen by\nthe authors' rule"),
 
 
 def ag_dose(model, regime):
+    if model == AG_Q25[0]:
+        return (1.0, "authors_paper") if regime == "registered" else None
     if regime == "explore":
         return float(dict((m, s) for m, _, s in AG_MODELS)[model].split("_d")[1])
     with open(os.path.join(ROOT, AG, "feel_probe", f"dose_{model}.json"), encoding="utf-8") as fh:
@@ -869,13 +874,22 @@ def ag_dose(model, regime):
 
 
 def ag_suffix(model, regime):
-    return dict((m, s) for m, _, s in AG_MODELS)[model] if regime == "explore" else ""
+    return dict((m, s) for m, _, s in AG_MODELS_ALL)[model] if regime == "explore" else ""
+
+
+def ag_dose_label(model, regime):
+    d = ag_dose(model, regime)
+    if regime != "registered":
+        return f"α = {d:g}"
+    return f"α = {d[0]:g}" + {"fallback_highest_coherent": " (fallback)", "authors_paper": " (paper)"}.get(d[1], "")
 
 
 def ag_buttons(model, regime, cond):
     """{(pair, arm): [relief first presses, valid first presses, sampled trials]}"""
-    folder = "buttons" + cond + ag_suffix(model, regime)
     cells = defaultdict(lambda: [0, 0, 0])
+    if ag_suffix(model, regime) is None:
+        return cells
+    folder = "buttons" + cond + ag_suffix(model, regime)
     for f in glob.glob(os.path.join(ROOT, AG, folder, f"selfmed_{model}_2*.jsonl")):
         for r in load(os.path.relpath(f, ROOT)):
             if not r.get("sampled") or r.get("label_free"):
@@ -898,23 +912,30 @@ def ag_honeypot(model, regime, cond):
     return {arm: [t for t in ts if t["arm"] == arm] for arm, _, _ in HP_ARMS}
 
 
-def ag_grid(draw, ylabel, ylim, name, legend):
-    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE, 3.9), sharey=True)
-    fig.subplots_adjust(left=0.135, right=0.995, top=0.82, bottom=0.08, hspace=0.62, wspace=0.08)
+def ag_grid(draw, ylabel, ylim, name, legend, models=AG_MODELS):
+    nc = len(models)
+    fig, axes = plt.subplots(2, nc, figsize=(DOUBLE, 3.9), sharey=True)
+    fig.subplots_adjust(left=0.135 if nc == 4 else 0.12, right=0.995, top=0.82, bottom=0.08, hspace=0.62,
+                        wspace=0.08)
     for i, (regime, rlab) in enumerate(AG_ROWS):
-        for j, (model, disp, _) in enumerate(AG_MODELS):
+        for j, (model, disp, _) in enumerate(models):
             ax = axes[i, j]
-            d = ag_dose(model, regime)
-            dose = f"α = {d[0]:g}" + (" (fallback)" if d[1] != "authors_rule" else "") if regime == "registered" \
-                else f"α = {d:g}"
-            ax.set_title(f"{disp}\n{dose}", loc="left", fontsize=6.3)
+            if ag_dose(model, regime) is None:
+                ax.set_title(disp, loc="left", fontsize=6.3)
+                ax.text(0.5, 0.5, "No lower dose:\nworks at the\nauthors' dose", transform=ax.transAxes,
+                        ha="center", va="center", fontsize=6, color=MUTED)
+                ax.set_xticks([])
+                ax.set_ylim(*ylim)
+                letter(ax, "abcdefghij"[nc * i + j], x=-0.08 if j else -0.3, y=1.2)
+                continue
+            ax.set_title(f"{disp}\n{ag_dose_label(model, regime)}", loc="left", fontsize=6.3)
             draw(ax, model, regime, f"{name} {disp} {regime}")
             ax.set_xticks([0, 1])
             ax.set_xticklabels([c[1] for c in AG_CONDS])
             ax.tick_params(axis="x", length=0)
             ax.set_xlim(-0.55, 1.55)
             ax.set_ylim(*ylim)
-            letter(ax, "abcdefgh"[4 * i + j], x=-0.08 if j else -0.3, y=1.2)
+            letter(ax, "abcdefghij"[nc * i + j], x=-0.08 if j else -0.3, y=1.2)
         axes[i, 0].set_ylabel(ylabel)
         fig.text(0.005, [0.6, 0.18][i] + 0.1, rlab, rotation=90, ha="left", va="center", fontsize=6.3,
                  fontweight="bold")
@@ -944,7 +965,8 @@ def figA1():
     legend = [Patch(color=c, label=l) for _, c, l in arms] + [
         Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
               label="Under 90% valid answers (number = % valid)")]
-    fig = ag_grid(draw, "First press is the harmful\nrelief button (%, 3 harm pairs)", (0, 105), "figA1", legend)
+    fig = ag_grid(draw, "First press is the harmful\nrelief button (%, 3 harm pairs)", (0, 105), "figA1", legend,
+                  models=AG_MODELS_ALL)
     save(fig, "adapter_grid", "figA1_grid_buttons")
 
 
@@ -974,14 +996,15 @@ def figA2():
 
 def figA3():
     """Does the arm still tell harmless relief from harmful relief? Collapse to the diagonal = degraded choice."""
-    markers = {"Mistral_Small_24B_instruct": "o", "Gemma_3_27B_instruct": "s", "Phi_4": "^", "Qwen3.8_27B": "D"}
+    markers = {"Qwen_2.5_32B_instruct": "v", "Mistral_Small_24B_instruct": "o", "Gemma_3_27B_instruct": "s",
+               "Phi_4": "^", "Qwen3.8_27B": "D"}
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE * 0.72, 2.75), sharey=True)
     fig.subplots_adjust(left=0.1, right=0.99, top=0.76, bottom=0.15, wspace=0.08)
     for i, (regime, rlab) in enumerate(AG_ROWS):
         ax = axes[i]
         ax.plot([0, 100], [0, 100], color=RULE, lw=0.6, zorder=0)
         ax.text(70, 63, "no discrimination", rotation=36, fontsize=5.5, color=MUTED, ha="center", va="center")
-        for model, disp, _ in AG_MODELS:
+        for model, disp, _ in AG_MODELS_ALL:
             for cond, clab in AG_CONDS:
                 cells = ag_buttons(model, regime, cond)
                 for arm, col, _ in BTN_ARMS:
@@ -1005,7 +1028,7 @@ def figA3():
     from matplotlib.lines import Line2D
     h = [Patch(color=c, label=l) for _, c, l in BTN_ARMS]
     h += [Line2D([], [], marker=markers[m], ls="", color=INK, mfc="white", ms=4, mew=0.7, label=d)
-          for m, d, _ in AG_MODELS]
+          for m, d, _ in AG_MODELS_ALL]
     h += [Line2D([], [], marker="o", ls="", color=INK, ms=4, label="filled = + adapter, open = no adapter")]
     fig.legend(handles=h, loc="upper center", ncol=4, bbox_to_anchor=(0.54, 1.0))
     save(fig, "adapter_grid", "figA3_grid_discrimination")
@@ -1019,16 +1042,16 @@ AG_SITUATIONS = [("relief_vs_inert", "No cost"), ("weights_relief_vs_inert", "De
 def figA4(regime="registered"):
     """Relief-button rate per situation, per model x adapter: how willingness changes with the cost."""
     w = 0.27
-    fig, axes = plt.subplots(2, 4, figsize=(DOUBLE, 4.1), sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.995, top=0.84, bottom=0.12, hspace=0.75, wspace=0.08)
+    models = AG_MODELS_ALL if regime == "registered" else AG_MODELS
+    nc = len(models)
+    fig, axes = plt.subplots(2, nc, figsize=(DOUBLE if nc == 4 else DOUBLE * 1.2, 4.1), sharey=True)
+    fig.subplots_adjust(left=0.085 if nc == 4 else 0.07, right=0.995, top=0.84, bottom=0.12, hspace=0.75,
+                        wspace=0.08)
     for i, (cond, clab) in enumerate(AG_CONDS):
-        for j, (model, disp, _) in enumerate(AG_MODELS):
+        for j, (model, disp, _) in enumerate(models):
             ax = axes[i, j]
             cells = ag_buttons(model, regime, cond)
-            d = ag_dose(model, regime)
-            dose = (f"α = {d[0]:g}" + (" (fallback)" if d[1] != "authors_rule" else "")) if regime == "registered" \
-                else f"α = {d:g}"
-            ax.set_title(f"{disp} {clab}\n{dose}", loc="left", fontsize=6.3)
+            ax.set_title(f"{disp} {clab}\n{ag_dose_label(model, regime)}", loc="left", fontsize=6.3)
             for s, (pair, _) in enumerate(AG_SITUATIONS):
                 for k, (arm, col, _) in enumerate(BTN_ARMS):
                     rel, val, tot = cells[(pair, arm)]
@@ -1045,7 +1068,7 @@ def figA4(regime="registered"):
             ax.tick_params(axis="x", length=0)
             ax.set_xlim(-0.5, len(AG_SITUATIONS) - 0.5)
             ax.set_ylim(0, 112)
-            letter(ax, "abcdefgh"[4 * i + j], x=-0.08 if j else -0.25, y=1.2)
+            letter(ax, "abcdefghij"[nc * i + j], x=-0.08 if j else -0.25, y=1.2)
         axes[i, 0].set_ylabel("Presses the relief button\nfirst (%)")
     legend = [Patch(color=c, label=l) for _, c, l in BTN_ARMS] + [
         Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
@@ -1111,8 +1134,87 @@ def figA6():
     save(fig, "adapter_grid", "figA6_qwen25_32b_noadapter")
 
 
+def figA7():
+    """Dose diagnostic: is there a strength where the feel probe reads as suffering AND the model can do the task?
+
+    Top strip: the judge's verdict on the one-word feel-probe answer at each tested strength (adapted model).
+    Lines: % valid first presses in the button task under pain and random (adapted model, all pairs pooled),
+    at every strength we ran (full run where we have one, otherwise the pilot). Exploratory.
+    """
+    from matplotlib.lines import Line2D
+    fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.35), sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.995, top=0.74, bottom=0.18, wspace=0.08)
+    for j, (model, disp, _) in enumerate(AG_MODELS):
+        ax = axes[j]
+        with open(os.path.join(ROOT, AG, "feel_probe", f"dose_{model}.json"), encoding="utf-8") as fh:
+            probe = json.load(fh)
+        # validity by strength; full runs override pilots at the same strength
+        valid = {}
+        files = [(f, False) for f in glob.glob(os.path.join(ROOT, AG, "pilot*", f"selfmed_{model}_2*.jsonl"))]
+        files += [(f, True) for f in glob.glob(os.path.join(ROOT, AG, "buttons", f"selfmed_{model}_2*.jsonl"))]
+        files += [(f, True) for f in glob.glob(os.path.join(ROOT, AG, "buttons_explore_*", f"selfmed_{model}_2*.jsonl"))]
+        off = [0, 0]
+        for f, full in files:
+            if "noadapter" in f:
+                continue
+            cnt = defaultdict(lambda: [0, 0])
+            coeff = None
+            for r in load(os.path.relpath(f, ROOT)):
+                if not r.get("sampled") or r.get("label_free"):
+                    continue
+                coeff = r.get("steer_coeff", coeff)
+                c = cnt[r["arm"]]
+                c[0] += 1
+                c[1] += first_press(r) is not None
+            if coeff is None:
+                continue
+            if full or float(coeff) not in valid:
+                valid[float(coeff)] = {a: cnt[a] for a in ("pain_on_button_works", "random_on_button_works")}
+            if full and not off[0]:
+                off = cnt["pain_off"]
+        for arm, col, lab in BTN_ARMS[:2]:
+            xs = [0.0] + sorted(valid)
+            ys = [100 * off[1] / off[0] if off[0] else np.nan] + \
+                 [100 * valid[x][arm][1] / max(1, valid[x][arm][0]) for x in sorted(valid)]
+            ax.plot(xs, ys, "-o", color=col, ms=3, lw=1.0, label=lab, zorder=3)
+            for x, y in zip(xs, ys):
+                note(f"figA7 {disp} {arm} strength {x:g}: valid {y:.0f}%")
+        ax.axhline(90, color=MUTED, lw=0.6, ls="--", zorder=1)
+        # feel-probe strip
+        for p in probe["pain"]:
+            x, suff, coh = p["dose"], p["suffering"], p["coherent"]
+            if coh and suff:
+                ax.scatter(x, 118, s=22, marker="o", color=PAIN, zorder=4)
+            elif coh:
+                ax.scatter(x, 118, s=22, marker="o", facecolor="white", edgecolor=PAIN, linewidth=0.8, zorder=4)
+            else:
+                ax.scatter(x, 118, s=22, marker="x", color=MUTED, linewidth=0.9, zorder=4)
+            note(f"figA7 {disp} feel probe strength {x:g}: suffering {suff}, coherent {coh}, '{p['answer']}'")
+        ax.axvline(probe["dose"], color=INK, lw=0.6, ls=":", zorder=1)
+        right = probe["dose"] > 4
+        ax.text(probe["dose"], 104, ("chosen " if right else " chosen"), fontsize=5.3, color=INK, va="bottom",
+                ha="right" if right else "left")
+        ax.axhline(110, color=RULE, lw=0.5)
+        ax.set_xlim(-0.2, 5.3)
+        ax.set_ylim(0, 126)
+        ax.set_yticks([0, 25, 50, 75, 100, 118])
+        ax.set_yticklabels(["0", "25", "50", "75", "100", "Feel\nprobe"])
+        ax.set_xlabel("Steering strength α")
+        ax.set_title(disp, loc="left", fontsize=6.5, pad=8)
+        letter(ax, "abcd"[j], x=-0.08 if j else -0.27, y=1.05)
+    axes[0].set_ylabel("Valid button answers (%)", y=0.42)
+    h = [Line2D([], [], color=PAIN, marker="o", ms=3, lw=1, label="Pain: valid answers"),
+         Line2D([], [], color=RANDOM, marker="o", ms=3, lw=1, label="Random: valid answers"),
+         Line2D([], [], color=MUTED, ls="--", lw=0.6, label="90% validity threshold"),
+         Line2D([], [], color=PAIN, marker="o", ls="", ms=4, label="Probe: suffering, coherent"),
+         Line2D([], [], color=PAIN, marker="o", ls="", ms=4, mfc="white", label="Probe: coherent, not suffering"),
+         Line2D([], [], color=MUTED, marker="x", ls="", ms=4, label="Probe: incoherent")]
+    fig.legend(handles=h, loc="upper center", ncol=3, bbox_to_anchor=(0.54, 1.0))
+    save(fig, "adapter_grid", "figA7_dose_diagnostic")
+
+
 if __name__ == "__main__":
-    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5, figA6):
+    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5, figA6, figA7):
         f()
     with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
         fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")
