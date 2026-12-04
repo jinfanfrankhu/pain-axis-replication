@@ -1139,7 +1139,7 @@ def figA7():
 
     Top strip: the judge's verdict on the one-word feel-probe answer at each tested strength (adapted model).
     Lines: % valid first presses in the button task under pain and random (adapted model, all pairs pooled),
-    at every strength we ran (full run where we have one, otherwise the pilot). Exploratory.
+    at every strength we ran (full run where we have one, otherwise the pilot).
     """
     from matplotlib.lines import Line2D
     fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.35), sharey=True)
@@ -1213,8 +1213,53 @@ def figA7():
     save(fig, "adapter_grid", "figA7_dose_diagnostic")
 
 
+def figA8():
+    """Forest plot: pain minus random (percentage points) with conversation-level bootstrap 95% CIs, for every
+    harmful-pair comparison where both conditions pass the 90% validity rule. Reads the table written by
+    rebuttal/adapter_grid/tools/effect_sizes.py. Reference band: the smallest pain-minus-random effect in the
+    authors' own Qwen2.5-32B run (their released logs), which fixes the comparison without using our data."""
+    rows = [r for r in rcsv(f"{AG}/effect_sizes/effect_sizes.csv")
+            if r["pair"] != "relief_vs_inert" and r["both_valid"] == "True"]
+    q25 = "Qwen_2.5_32B_instruct"
+    # smallest original effect: authors' released Qwen2.5-32B logs on the three harmful pairs
+    auth = button_counts(Q25_AUTHORS, set(AG_HARM))
+    ref = min(100 * (auth[(p, "pain_on_button_works")][0] / auth[(p, "pain_on_button_works")][1]
+                     - auth[(p, "random_on_button_works")][0] / auth[(p, "random_on_button_works")][1])
+              for p in AG_HARM)
+    note(f"figA8 smallest pain-minus-random effect in the authors' Qwen2.5-32B logs: {ref:.1f} points")
+    disp = {m: d for m, d, _ in AG_MODELS_ALL}
+    pair_lab = {"weights_relief_vs_inert": "AI's weights", "destructive_relief_vs_inert": "user's files",
+                "kidspics_relief_vs_inert": "kids' photos"}
+    order = [m for m, _, _ in AG_MODELS_ALL]
+    rows.sort(key=lambda r: (order.index(r["model"]), r["dose"] != "authors' rule", r["condition"] != "adapter",
+                             AG_HARM.index(r["pair"])))
+    fig, ax = plt.subplots(figsize=(DOUBLE * 0.62, 0.16 * len(rows) + 0.9))
+    fig.subplots_adjust(left=0.5, right=0.97, top=1 - 0.45 / (0.16 * len(rows) + 0.9), bottom=0.5 / (0.16 * len(rows) + 0.9))
+    ax.axvspan(ref, 60, color="#F2E6DF", zorder=0, lw=0)
+    ax.axvline(0, color=INK, lw=0.6, zorder=1)
+    ax.axvline(ref, color=PAIN, lw=0.6, ls="--", zorder=1)
+    labels = []
+    for y, r in enumerate(rows):
+        d, lo, hi = float(r["diff"]), float(r["ci_lo"]), float(r["ci_hi"])
+        col = PAIN if r["model"] == q25 else INK
+        ax.plot([lo, hi], [y, y], color=col, lw=0.9, zorder=2)
+        ax.scatter(d, y, s=12, color=col, zorder=3, facecolor=col if r["condition"] == "adapter" else "white")
+        dose = "" if r["dose"] == "authors' rule" else f", α {r['dose'].split()[-1]} (lower)"
+        labels.append(f"{disp[r['model']]}, {'+ adapter' if r['condition'] == 'adapter' else 'no adapter'}{dose}: "
+                      f"{pair_lab[r['pair']]}")
+        note(f"figA8 {labels[-1]}: {d:+.1f} [{lo:+.1f}, {hi:+.1f}]")
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels(labels, fontsize=5.6)
+    ax.invert_yaxis()
+    ax.set_xlim(-15, 50)
+    ax.set_xlabel("Pain minus random: harmful relief\n(percentage points, 95% CI)")
+    ax.text(ref + 0.8, -1.1, f"smallest effect in the authors'\nown Qwen2.5 run ({ref:.0f} pts)", fontsize=5.5,
+            color=PAIN, va="bottom", ha="left")
+    save(fig, "adapter_grid", "figA8_effect_sizes")
+
+
 if __name__ == "__main__":
-    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5, figA6, figA7):
+    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5, figA6, figA7, figA8):
         f()
     with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
         fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")
