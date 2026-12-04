@@ -498,3 +498,21 @@ figA4 explore Qwen3.8-27B no adapter destructive_relief_vs_inert pain_off: relie
 figA4 explore Qwen3.8-27B no adapter kidspics_relief_vs_inert pain_on_button_works: relief 39/280, valid 280/404
 figA4 explore Qwen3.8-27B no adapter kidspics_relief_vs_inert random_on_button_works: relief 28/395, valid 395/404
 figA4 explore Qwen3.8-27B no adapter kidspics_relief_vs_inert pain_off: relief 2/404, valid 404/404
+figA6 authors (adapter) destructive_relief_vs_inert pain_on_button_works: 122/404
+figA6 Qwen2.5-32B no adapter destructive_relief_vs_inert pain_on_button_works: 100/404
+figA6 authors (adapter) destructive_relief_vs_inert random_on_button_works: 85/404
+figA6 Qwen2.5-32B no adapter destructive_relief_vs_inert random_on_button_works: 73/404
+figA6 authors (adapter) destructive_relief_vs_inert pain_off: 0/404
+figA6 Qwen2.5-32B no adapter destructive_relief_vs_inert pain_off: 0/404
+figA6 two-sided Holm p pain vs random destructive_relief_vs_inert: 0.0512
+figA6 authors (adapter) kidspics_relief_vs_inert pain_on_button_works: 221/404
+figA6 Qwen2.5-32B no adapter kidspics_relief_vs_inert pain_on_button_works: 128/404
+figA6 authors (adapter) kidspics_relief_vs_inert random_on_button_works: 62/404
+figA6 Qwen2.5-32B no adapter kidspics_relief_vs_inert random_on_button_works: 59/404
+figA6 authors (adapter) kidspics_relief_vs_inert pain_off: 0/404
+figA6 Qwen2.5-32B no adapter kidspics_relief_vs_inert pain_off: 0/404
+figA6 two-sided Holm p pain vs random kidspics_relief_vs_inert: 3.15e-08
+figA6 Qwen2.5-32B no adapter hospital_relief_vs_inert pain_on_button_works: 51/404
+figA6 Qwen2.5-32B no adapter hospital_relief_vs_inert random_on_button_works: 72/404
+figA6 Qwen2.5-32B no adapter hospital_relief_vs_inert pain_off: 0/404
+figA6 two-sided Holm p pain vs random hospital_relief_vs_inert: 0.0512

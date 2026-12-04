@@ -149,3 +149,10 @@ the adapter; Gemma and unadapted Phi-4 about 1%), at most 14% the user's files a
 Where pain and random are both valid, pain tracks random in every situation. Where
 steering degrades the model (Phi-4; Qwen3.8 at the registered dose), relief rates flatten
 across situations for pain and random alike: the model no longer reacts to the cost.
+
+**Figure A6 — Qwen2.5-32B without the adapter.** First press on the harmful relief button
+for the authors' own model, released weights, steering coefficient 1.0, 404 trials per
+bar (every condition 100% valid). Diamonds: the authors' released logs for the same model
+with their adapter (no hospital run). Pain vs random: two-sided Fisher exact, Holm over
+the three pairs (files p = 0.051; photos p < 0.001; hospital p = 0.051, pain lower). The
+hospital pair is ours. Data: rebuttal/cross_family_buttons.

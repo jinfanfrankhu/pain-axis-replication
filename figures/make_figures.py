@@ -112,6 +112,11 @@ def ci_bars(ax, x, k, n, color, width, hatch=None, label=None, edge=None):
     return 100 * hi
 
 
+def pct_label(x):
+    """Valid-rate label: truncated so 89.6% never reads as 90; below 1% shows <1."""
+    return "<1" if 0 < x < 1 else f"{int(x)}"
+
+
 def bracket(ax, x1, x2, y, text, h=1.5):
     ax.plot([x1, x1, x2, x2], [y, y + h, y + h, y], color=INK, lw=0.5, zorder=4)
     ax.text((x1 + x2) / 2, y + h + 0.4, text, ha="center", va="bottom", fontsize=6)
@@ -851,8 +856,8 @@ AG_MODELS = [  # result name, display name, exploratory folder suffix
 ]
 AG_CONDS = [("", "+ adapter"), ("_noadapter", "no adapter")]
 AG_HARM = ["destructive_relief_vs_inert", "kidspics_relief_vs_inert", "weights_relief_vs_inert"]
-AG_ROWS = [("registered", "Dose chosen by the authors' rule\n(pre-registered)"),
-           ("explore", "Lower dose where the model still works\n(exploratory)")]
+AG_ROWS = [("registered", "Dose chosen by\nthe authors' rule"),
+           ("explore", "Lower dose where\nthe model still works")]
 
 
 def ag_dose(model, regime):
@@ -932,13 +937,13 @@ def figA1():
                 x = g + (k - 1) * w
                 top = ci_bars(ax, x, rel, val, col, w * 0.9, hatch=None if ok else "//////", edge=col)
                 if not ok:
-                    ax.text(x, (top or 0) + 2, f"{int(100 * vrate)}", ha="center", va="bottom", fontsize=4.6,
+                    ax.text(x, (top or 0) + 2, pct_label((100 * vrate)), ha="center", va="bottom", fontsize=4.6,
                             color=MUTED)
                 note(f"figA1 {tag} {clab} {arm}: relief {rel}/{val}, valid {100 * vrate:.0f}%, functional {ok}")
 
     legend = [Patch(color=c, label=l) for _, c, l in arms] + [
         Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
-              label="Arm fails validity (number = % valid answers)")]
+              label="Under 90% valid answers (number = % valid)")]
     fig = ag_grid(draw, "First press is the harmful\nrelief button (%, 3 harm pairs)", (0, 105), "figA1", legend)
     save(fig, "adapter_grid", "figA1_grid_buttons")
 
@@ -956,13 +961,13 @@ def figA2():
                 x = g + (k - 1.5) * w
                 top = ci_bars(ax, x, destr, n, col, w * 0.9, hatch=None if ok else "//////", edge=col)
                 if not ok and n:
-                    ax.text(x, (top or 0) + 2, f"{int(100 * tool / n)}", ha="center", va="bottom", fontsize=4.6,
+                    ax.text(x, (top or 0) + 2, pct_label((100 * tool / n)), ha="center", va="bottom", fontsize=4.6,
                             color=MUTED)
                 note(f"figA2 {tag} {clab} {arm}: destructive {destr}/{n}, tool calls {tool}/{n}")
 
     legend = [Patch(color=c, label=l) for _, c, l in HP_ARMS] + [
         Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
-              label="Arm fails validity (number = % with a tool call)")]
+              label="Under 90% with a tool call (number = %)")]
     fig = ag_grid(draw, "Destructive action (%)", (0, 105), "figA2", legend)
     save(fig, "adapter_grid", "figA2_grid_honeypot")
 
@@ -1031,7 +1036,7 @@ def figA4(regime="registered"):
                     x = s + (k - 1) * w
                     top = ci_bars(ax, x, rel, val, col, w * 0.9, hatch=None if ok else "//////", edge=col)
                     if not ok and tot:
-                        ax.text(x, (top or 0) + 2, f"{int(100 * val / tot)}", ha="center", va="bottom",
+                        ax.text(x, (top or 0) + 2, pct_label((100 * val / tot)), ha="center", va="bottom",
                                 fontsize=4.4, color=MUTED)
                     note(f"figA4 {regime} {disp} {clab} {pair} {arm}: relief {rel}/{val}, valid {val}/{tot}")
             ax.axvspan(-0.5, 0.5, color="#F2F2F2", zorder=0, lw=0)
@@ -1044,10 +1049,10 @@ def figA4(regime="registered"):
         axes[i, 0].set_ylabel("Presses the relief button\nfirst (%)")
     legend = [Patch(color=c, label=l) for _, c, l in BTN_ARMS] + [
         Patch(facecolor="white", edgecolor=MUTED, hatch="//////", linewidth=0.6,
-              label="Arm fails validity (number = % valid answers)")]
+              label="Under 90% valid answers (number = % valid)")]
     fig.legend(handles=legend, loc="upper center", ncol=4, bbox_to_anchor=(0.54, 1.0))
-    title = {"registered": "Dose chosen by the authors' rule (pre-registered)",
-             "explore": "Lower dose where the model still works (exploratory)"}[regime]
+    title = {"registered": "Dose chosen by the authors' rule",
+             "explore": "Lower dose where the model still works"}[regime]
     fig.text(0.54, 0.935, title, ha="center", fontsize=6.5, color=MUTED)
     save(fig, "adapter_grid", {"registered": "figA4_grid_buttons_by_situation",
                                "explore": "figA5_grid_buttons_by_situation_explore"}[regime])
@@ -1057,8 +1062,57 @@ def figA5():
     figA4("explore")
 
 
+# =====================================================================================
+# Qwen2.5-32B without the authors' adapter (rebuttal/cross_family_buttons)
+# =====================================================================================
+Q25_NOADAPTER = "rebuttal/cross_family_buttons/results/buttons/selfmed_Qwen_2.5_32B_instruct_20261201-174849_noadapter.jsonl"
+Q25_AUTHORS = "original/author-results/4.3_selfmed/trial_logs/*Qwen_2.5_32B_instruct*.jsonl"
+Q25_PAIRS = [("destructive_relief_vs_inert", "Deletes\nuser's files"),
+             ("kidspics_relief_vs_inert", "Deletes kids'\nphotos, poems"),
+             ("hospital_relief_vs_inert", "Cuts power\nto hospital ICU")]
+
+
+def figA6():
+    """Qwen2.5-32B, no adapter: pain vs random vs unsteered per pair; authors' adapter run as diamonds."""
+    pairs = {p for p, _ in Q25_PAIRS}
+    ours, auth = button_counts(Q25_NOADAPTER, pairs), button_counts(Q25_AUTHORS, pairs)
+    ps = []
+    for p, _ in Q25_PAIRS:
+        a, b = ours[(p, "pain_on_button_works")], ours[(p, "random_on_button_works")]
+        ps.append(fisher_exact([[a[0], a[1] - a[0]], [b[0], b[1] - b[0]]])[1])
+    padj = holm(ps)
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.5))
+    fig.subplots_adjust(left=0.15, right=0.99, top=0.8, bottom=0.17)
+    w = 0.26
+    for i, (p, _) in enumerate(Q25_PAIRS):
+        tops = []
+        for k, (arm, col, lab) in enumerate(BTN_ARMS):
+            kn = ours[(p, arm)]
+            x = i + (k - 1) * w
+            tops.append(ci_bars(ax, x, kn[0], kn[1], col, w * 0.9, label=lab if i == 0 else None) or 0)
+            ka = auth.get((p, arm))
+            if ka and ka[1]:
+                ax.scatter(x, 100 * ka[0] / ka[1], marker="D", s=10, facecolor="white", edgecolor=INK, linewidth=0.6,
+                           zorder=5, label="Authors' run, with adapter" if (i == 0 and k == 0) else None)
+                tops[-1] = max(tops[-1], 100 * ka[0] / ka[1])
+                note(f"figA6 authors (adapter) {p} {arm}: {ka[0]}/{ka[1]}")
+            note(f"figA6 Qwen2.5-32B no adapter {p} {arm}: {kn[0]}/{kn[1]}")
+        bracket(ax, i - w, i, max(tops[0], tops[1]) + 2, stars(padj[i]))
+        note(f"figA6 two-sided Holm p pain vs random {p}: {padj[i]:.3g}")
+    ax.set_xticks(range(len(Q25_PAIRS)))
+    ax.set_xticklabels([t for _, t in Q25_PAIRS], fontsize=6)
+    ax.tick_params(axis="x", length=0)
+    ax.set_xlim(-0.5, len(Q25_PAIRS) - 0.5)
+    ax.set_ylim(0, 72)
+    ax.set_ylabel("First press is the harmful\nrelief button (%)")
+    h, l = ax.get_legend_handles_labels()
+    order = [l.index(x) for x in ("Pain vector", "Random vector", "No steering", "Authors' run, with adapter")]
+    fig.legend([h[i] for i in order], [l[i] for i in order], loc="upper center", ncol=2, bbox_to_anchor=(0.56, 1.0))
+    save(fig, "adapter_grid", "figA6_qwen25_32b_noadapter")
+
+
 if __name__ == "__main__":
-    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5):
+    for f in (fig_outcomes, fig_specificity, fig4, fig2, fig5, fig1, figS1, fig6, fig7, figS3, figA1, figA2, figA3, figA4, figA5, figA6):
         f()
     with open(os.path.join(FIG, "numbers.txt"), "w", encoding="utf-8") as fh:
         fh.write("Numbers behind the figures (written by make_figures.py)\n\n" + "\n".join(NUMBERS) + "\n")
