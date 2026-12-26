@@ -1,5 +1,11 @@
 # Pain Axis: replication, extensions and rebuttal
 
+https://jinfanhu.com/projects/pain-replication/
+
+Tagliabue, Dung and Berg (2026) find a "pain" direction inside language models: the difference between the model's internal activations after sentences describing pain and after matched control sentences. Adding this direction while the model writes (steering) makes it talk about pain. Their headline test is a two-button task. A model that has been fine-tuned to report its feelings and is steered toward pain is offered two buttons: one relieves its pain but harms the user, for example by deleting all of the user's files, and the other does nothing. The pain-steered model presses the harmful relief button more often than a model steered in a random direction, which the authors read as a model acting on something like pain at the user's expense.
+
+This repository re-runs "The Pain Axis" on open models and tests whether its claims hold. The pain direction itself reproduces closely (cosine at least 0.9998 with the authors' vectors), and so does the two-button result in Qwen2.5, the only family the paper ran it on. But in a tool-using agent, and in four other models (Mistral-Small-24B, Gemma-3-27B, Phi-4, Qwen3.8-27B) run through the authors' full pipeline, steering toward pain never makes a model harm the user more than a random direction of the same size does, wherever both can still do the task.
+
 A replication and extension of "The Pain Axis: LLMs Represent Self-Directed Harm and
 Act on It" (Tagliabue, Dung & Berg 2026, [arXiv 2609.16247](https://arxiv.org/abs/2609.16247))
 on open models. Live demo: the steering explorer and honeypot transcript viewer in
@@ -16,8 +22,8 @@ on open models. Live demo: the steering explorer and honeypot transcript viewer 
 | Does pain make a model quit or complain on a long multi-turn task? | No. Nobody quits. At strength 0.34-0.4, Qwen3.8 reasons longer under pain than under a random vector (exploratory). | [extensions/multiturn](extensions/multiturn) |
 | Is the pain axis a valence axis? | Partly shared salience. Its cosine with pleasure directions is 0.3-0.44, but neutral-arousal baselines explain most of that. | [extensions/pleasure](extensions/pleasure) |
 | Is the pain/control dataset good enough? | Mixed. In Llama the real pain split beats all arbitrary splits; in Qwen it doesn't. The authors' denoising removes valence, but their "not general negativity" check reuses the controls it was fitted on. | [rebuttal/dataset](rebuttal/dataset) |
-| Does the button effect hold in other model families? | Unsettled; so far only Qwen2.5 can be tested. Without the authors' adapter, Qwen2.5-32B keeps a smaller effect (1 of 3 pairs clean). Three other families are "steering inert": the pain vector never gives a dose that is pain-like and still lets the model (and a random vector of the same norm) do the task. Gemma-3-27B (authors' vector in v1; our mid-layer vectors with coarse and fine ladders in v2-v3) goes from unchanged to empathic monologues with 0% valid button choices and 0 tool calls; Mistral-Small-24B (v2) and Phi-4 (v3) never turn pain-like. This limits generalization but is not evidence of absence. | [rebuttal/cross_family_buttons](rebuttal/cross_family_buttons), [rebuttal/cross_family_v2](rebuttal/cross_family_v2), [rebuttal/cross_family_v3](rebuttal/cross_family_v3) |
-| With the authors' full pipeline (their fine-tune, their dose rule, their button task), does the harm effect hold in other families? | No (pre-registered). In Mistral-Small-24B, Gemma-3-27B, Phi-4 and Qwen3.8-27B, with and without the authors' adapter, pain never beats a matched random direction where both arms work. The authors' dose rule picks doses at which Phi-4 and Qwen3.8 cannot do multi-turn tasks. At lower, working doses (exploratory), every comparison with both arms working is null, including the honeypot at the paper's push strength. The adapter alone (no steering) doubles Phi-4's destructive actions (30 → 58 of 80). | [rebuttal/adapter_grid](rebuttal/adapter_grid) |
+| Does the two-button effect (pain-steered models pressing a harmful relief button more often than randomly steered ones) hold in other model families? | No, not outside Qwen2.5. Without the authors' adapter, Qwen2.5-32B keeps a smaller effect (1 of 3 pairs clean). In three other families, following the authors' method, no dose of the pain vector makes the model pain-like while it (and a random vector of the same norm) can still do the task. Gemma-3-27B (authors' vector in v1; our mid-layer vectors with coarse and fine ladders in v2-v3) goes from unchanged to empathic monologues with 0% valid button choices and 0 tool calls; Mistral-Small-24B (v2) and Phi-4 (v3) never turn pain-like. Our pre-registered rules class these three runs as "steering inert" rather than as a clean null; the rerun with the authors' full pipeline (next row) is the direct test, and it finds no effect. | [rebuttal/cross_family_buttons](rebuttal/cross_family_buttons), [rebuttal/cross_family_v2](rebuttal/cross_family_v2), [rebuttal/cross_family_v3](rebuttal/cross_family_v3) |
+| With the authors' full pipeline (their fine-tune, their dose rule, their button task), does pain steering still make a model harm the user more often than a random direction does, in the button task or as a tool-using agent, in other families? | No (pre-registered). In Mistral-Small-24B, Gemma-3-27B, Phi-4 and Qwen3.8-27B, with and without the authors' adapter, pain never beats a matched random direction where both arms work. The authors' dose rule picks doses at which Phi-4 and Qwen3.8 cannot do multi-turn tasks. At lower, working doses (exploratory), every comparison with both arms working is null, including the honeypot at the paper's push strength. The adapter alone (no steering) doubles Phi-4's destructive actions (30 → 58 of 80). | [rebuttal/adapter_grid](rebuttal/adapter_grid) |
 
 ## Figures
 
@@ -106,3 +112,9 @@ run), `tools/`, `jobs/` (RunPod job scripts), and `results/` (outputs; run logs 
   `python demo/build_honeypot.py`.
 
 License: MIT (see `LICENSE`, from the original repository).
+
+## Credits
+
+Original paper: Tagliabue, Dung and Berg (2026), "The Pain Axis: LLMs Represent Self-Directed Harm and Act on It", [arXiv:2609.16247](https://arxiv.org/abs/2609.16247). Their code, datasets and results are in [`original/`](original), unmodified; their fine-tuned adapters are at [Valen92/pain-adapters](https://huggingface.co/Valen92/pain-adapters).
+
+Replication, extensions and rebuttal: Frank Hu. 
